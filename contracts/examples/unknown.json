@@ -1,0 +1,12 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "fixture-unknown",
+  "status": "unknown",
+  "label": null,
+  "text": null,
+  "score": null,
+  "model_version": "fixture-model-only",
+  "processing_ms": 100,
+  "example_only": true,
+  "error": null
+}

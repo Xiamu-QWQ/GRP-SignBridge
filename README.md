@@ -1,88 +1,95 @@
-# SignBridge Web
+# GRP SignBridge
 
-Team202606 的项目官网和双向交流界面框架。页面以英文呈现，适合课程展示。当前版本按确认后的范围实现页面与交互；识别模型、语音识别和真实 ASL 视频将在后续阶段接入。
+COMP2043 Software Engineering Group Project，Team202606。当前主线：**单个完整 ASL 词视频 → 识别候选 → 文字 → 用户确认**。目标词库为 80 词；实际支持范围以数据、模型和独立测试记录为准。
 
-## 开始使用
+仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
 
-不需要安装依赖。Node.js 20 或以上运行：
+## 从这里开始
 
-```sh
-node server.mjs
-```
+1. 阅读 [参与开发](CONTRIBUTING.md) 和 [三组协作说明](docs/team-workflow.md)。
+2. 在 Issues 领取一个可验收的小任务，从 `develop` 创建短分支。
+3. 先共同确认 [需求](docs/requirements.md)、[API](docs/api-contract.md) 和 [数据规范](data/README.md)。
+4. 通过 PR 提交实现、相应说明和实际验证；另一位成员复核后集成。
+5. 周五导师会使用 [会议模板](docs/meetings/TEMPLATE.md)，保留真实决定和行动项。
 
-浏览器访问 `http://127.0.0.1:4173`。如本机未配置 Node 命令，本次电脑的内置运行时为：
+完整索引：[文档中心](docs/README.md)。成员账号待补：[名单与职责](docs/team-roster.md)。
 
-```sh
-/Users/xiamu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node server.mjs
-```
+## 当前实际状态
 
-也可以在 `dist` 目录运行任意静态 HTTP 服务。不要直接双击 HTML 使用 `file://` 打开，浏览器可能禁止 ES 模块加载。
-
-## 页面
-
-| 地址 | 内容 |
+| 范围 | 状态 |
 | --- | --- |
-| `#/` | 品牌首页、项目愿景、两种交流方向、路线概览 |
-| `#/project` | 项目介绍、双向流程切换、模块架构、范围对照、FAQ |
-| `#/studio` | 双向交流工作台，摄像头预览与文本输入 |
-| `#/studio?direction=text` | 直接打开文本输入方向 |
-| `#/progress` | 六个里程碑、状态筛选、交付物与验收条件 |
-| `#/team` | 六位组员、导师、团队信息与协作原则 |
+| 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
+| 工作台：本地摄像头预览、样例确认、文字消息、复制/导出 | 已有交互原型；无录制、上传或识别 |
+| 数据规范、清单、划分说明 | 已建立模板；没有研究数据或确认的词表 |
+| 预测契约与手写示例 | 已有 schema/OpenAPI；不是可调用后端或实测结果 |
+| 核心算法、训练、预测服务、真实手语素材 | 待实现 |
+| 仓库/网页/契约检查 | 已建立，检查范围见下文 |
 
-## 已实现的交互
+不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
 
-- 响应式导航、当前页面标记、键盘跳转、手机菜单。
-- 工作台方向切换、快捷短句、500 字符限制、Ctrl/Command + Enter 发送。
-- 明确标注的样例消息与确认步骤；样例不是识别结果。
-- 消息历史、删除、复制、TXT 导出、带确认的清空。
-- 浏览器支持时可朗读消息；浏览器语音的处理方式取决于浏览器/系统，不承诺离线语音。
-- 用户主动授权后的本机摄像头预览，不启用麦克风、不录制、不上传。
-- 摄像头拒绝、缺失、被占用、不安全 HTTP 环境等错误提示；离页、切换方向、隐藏标签时释放摄像头。
-- 项目流程选项卡、里程碑筛选和详情、FAQ 展开。
-- 大字、高对比度、减少动态效果偏好。只持久保存显示偏好，不保存对话。
-
-当前对话存在工作台的内存中，离开工作台或刷新会清空，导出后才有本地文件。页面内已说明这一行为。
-
-## 文件结构
+## 三组工作区
 
 ```text
-dist/                   可直接部署的完整网站
-  index.html            网站外壳、静态课程信息、导航和页脚
-  styles.css            全局设计系统、首页、响应式与阅读设置
-  pages.css             项目、进度、团队页面样式
-  studio.css            工作台样式
-  js/app.js             路由、首页、全局弹窗与偏好
-  js/pages.js           项目内容、六个里程碑和团队名单
-  js/studio.js          工作台渲染和交互生命周期
-  assets/               本地图片、字体、品牌图形和字体许可
-server.mjs              无依赖本机预览服务
-scripts/check.mjs       静态完整性检查
-tests/studio.test.mjs    输入与导出安全测试
-.openai/hosting.json     Sites 托管标识
+dist/                  第一组：现有静态网站与工作台
+server.mjs             第一组：localhost 静态预览服务
+api/                   第一/三组：预测服务实现边界（待实现）
+data/                  第二组：词表、清单、来源、划分和质检规范
+recognition/           第三组：预处理、训练、评估与推理（待实现）
+contracts/             第一/三组共享：接口 schema 与手写示例
+tests/                 各模块测试、契约和仓库检查的回归用例
+docs/                  需求、架构、会议、实验、测试、决策、报告
+.github/               CI、Issue/PR 模板、审核分工与期望保护配置
 ```
 
-## 后续接入核心功能
+## 运行现有网站
 
-`renderStudio()` 返回工作台 HTML；`mountStudio(root, {notify})` 绑定交互并返回清理函数。主路由在离开页面时调用清理函数。保留这个生命周期，避免摄像头或模型任务泄漏。
-
-建议在 `dist/js/services/` 中实现独立服务，保持以下边界：
-
-1. **识别服务**：输入经过授权的帧/关键点；输出 `{label, confidence, status}`；`status` 区分 `ready`、`unknown`、`error`。将候选结果放入确认区，用户确认后再加入历史。不要复用目前的 `sample` 类型保存真实识别。
-2. **手语媒体服务**：输入已确认的文本，输出 `{clips, unsupportedTerms}`。每条素材应包含词条、来源、许可、版本和核验状态。输出区升级为真实播放器后才启用播放/重播。
-3. **语音输入服务**：独立权限和错误状态，不随摄像头自动申请麦克风。
-4. **持久化/后端**：本版未实现账户、云存储或数据采集。若新增，需同时更新页面中的数据处理说明。
-
-80 词是目标，不是当前覆盖率。模型接入后分别维护词表、识别支持、输出素材、独立测试四类数量。
-
-## 验证
+安装 Node.js 22（最低 20）后：
 
 ```sh
-node scripts/check.mjs
-node --test tests/*.test.mjs
+npm start
 ```
 
-浏览器验收及已知边界见 `QA.md`；部署说明见 `DEPLOYMENT.md`；图片和字体来源见 `ASSETS.md`。
+浏览器打开 `http://127.0.0.1:4173`。不需要安装 npm 依赖；不要用 `file://` 直接打开 HTML。
 
-## 团队
+| 页面 | 地址 |
+| --- | --- |
+| 首页 | `#/` |
+| 项目 | `#/project` |
+| 双向工作台 | `#/studio` |
+| 里程碑 | `#/progress` |
+| 团队 | `#/team` |
 
-Zhihan Yao、Zheyu Wang、Shuyi Li、Zhinan Zheng、Yunxi Dong、Chongji Zhao。导师：Kian Ming Lim。项目：P03 SignBridge — An AI-Powered Two-Way Sign Language Communication System。
+当前工作台的摄像头只本地预览、不录制和上传；离页会释放摄像头。样例明确标注；语音朗读由浏览器/系统支持，不承诺离线。消息只在当前工作台内存中，离开或刷新清空，需要时先导出。
+
+部署仅使用 `dist/`。学校地址、Sites 和 localhost 是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
+
+## 检查与记录
+
+```sh
+npm run check
+npm test
+python3 scripts/check_repository.py
+python3 -m unittest discover -s tests/repository -v
+```
+
+契约测试需先按 [CONTRIBUTING](CONTRIBUTING.md#首次使用) 安装 Python 开发依赖，然后执行：
+
+```sh
+python3 -m unittest discover -s tests/contracts -v
+```
+
+CI 的 `Web checks`、`Repository checks`、`Contract checks` 仅说明相应自动检查是否通过，不代表真实 API、ASL 正确性、模型准确率或伦理验收。浏览器人工检查见 [QA](QA.md)；新测试与实验使用 [测试模板](docs/testing/README.md) 和 [实验模板](docs/experiments/README.md)。
+
+## 分支与数据
+
+`main` 稳定发布，`develop` 日常集成；`team/web`、`team/data`、`team/ai-api` 提供三组首轮入口。日常从 `develop` 建短任务分支，经 review 合回 `develop`，阶段发布再进入 `main`。
+
+当前账号不支持私有仓库强制分支保护；协作规则和 CI 已准备，但不能宣称平台强制阻止绕过，详见 [管理状态](docs/repository-admin.md)。
+
+原始/处理后参与者视频、身份对照、签字材料、保密互评、模型权重和 API 密钥不进代码仓库。这里保存编号、说明和版本；实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
+
+## 来源与课程交付
+
+团队成员为 Zhihan Yao、Zheyu Wang、Shuyi Li、Zhinan Zheng、Yunxi Dong、Chongji Zhao。每人自己的提交和记录说明实际贡献，不以 commit 数替代贡献评价。
+
+第三方与辅助生成内容见 [来源说明](NOTICE.md) 和 [素材来源](ASSETS.md)。没有为所有源码和研究素材擅自授予开源许可。报告、正式纪要和测试附录按 [评分证据](docs/assessment-evidence.md) 整理；GitHub 不代替 Moodle 正式提交。

@@ -1,0 +1,28 @@
+name: 缺陷与失败
+description: 保留失败证据并安排复测
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 重现步骤、预期与实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: 环境与代码/数据/模型/配置/API版本
+      description: 不适用注明原因；不上传敏感影像和私有路径。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 原失败运行、日志或截图
+    validations:
+      required: true
+  - type: textarea
+    id: retest
+    attributes:
+      label: 修复与复测计划
+      description: 后续新运行关联原失败，不覆盖原记录。
