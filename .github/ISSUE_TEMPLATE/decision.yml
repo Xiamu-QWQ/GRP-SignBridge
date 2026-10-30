@@ -1,0 +1,27 @@
+name: 组间接口或重要决策
+description: 明确取舍、影响和需要参与的小组
+labels: ["type:decision"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题与约束
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 可选方案与证据
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响的小组、契约和验证方式
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: 实际决定与理由
+      description: 未讨论前留待定；重要决定确认后写入 docs/decisions。

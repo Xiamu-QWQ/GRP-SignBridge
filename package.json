@@ -1,0 +1,14 @@
+{
+  "name": "signbridge-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SignBridge project website and interactive web interface",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

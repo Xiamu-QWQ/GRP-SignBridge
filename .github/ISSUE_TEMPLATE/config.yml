@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 协作与记录说明
+    url: https://github.com/Xiamu-QWQ/GRP-SignBridge/blob/main/docs/README.md
+    about: 从这里查找需求、接口、数据、测试和会议模板。

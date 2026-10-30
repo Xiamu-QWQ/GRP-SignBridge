@@ -1,0 +1,12 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "fixture-recognized",
+  "status": "recognized",
+  "label": "THANK-YOU",
+  "text": "Thank you",
+  "score": 0.82,
+  "model_version": "fixture-model-only",
+  "processing_ms": 120,
+  "example_only": true,
+  "error": null
+}

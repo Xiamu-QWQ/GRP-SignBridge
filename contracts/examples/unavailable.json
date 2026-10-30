@@ -1,0 +1,15 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "fixture-unavailable",
+  "status": "error",
+  "label": null,
+  "text": null,
+  "score": null,
+  "model_version": null,
+  "processing_ms": 0,
+  "example_only": true,
+  "error": {
+    "code": "MODEL_UNAVAILABLE",
+    "message": "Recognition is not ready. Please try again later."
+  }
+}

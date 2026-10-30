@@ -1,0 +1,35 @@
+name: 开发或文档任务
+description: 一个可验收的小交付
+labels: ["type:task"]
+body:
+  - type: dropdown
+    id: group
+    attributes:
+      label: 主责小组
+      options: ["Web", "数据", "算法/API", "跨组/管理"]
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 问题与交付物
+      description: 写清这次具体产生什么；实际负责人使用 GitHub Assignees 设置。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收方式
+      description: 怎样由另一位成员判断完成；附对应需求编号。
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖、期限与未确定事项
+      description: 日期由执行者确认；等待数据/批准/API 时明确标记。
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 文档与测试证据位置
+      description: 填相对路径或 Issue/PR 链接，不上传真人视频或凭据。
