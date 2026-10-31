@@ -17,7 +17,7 @@
 
 | 编号 | 交付 | 阶段 |
 | --- | --- | --- |
-| [#1](https://github.com/Xiamu-QWQ/GRP-SignBridge/issues/1) | 确认六位成员账号、三组人员和轮值安排 | M1 |
+| [#1](https://github.com/Xiamu-QWQ/GRP-SignBridge/issues/1) | 开通成员统一写权限并提供Git操作指南 | M1 |
 | [#2](https://github.com/Xiamu-QWQ/GRP-SignBridge/issues/2) | 共同评审并冻结视频预测 v0.1 契约 | M1 |
 | [#3](https://github.com/Xiamu-QWQ/GRP-SignBridge/issues/3) | 确定首批5–10词及ASL动作核验和来源 | M1 |
 | [#4](https://github.com/Xiamu-QWQ/GRP-SignBridge/issues/4) | 完成小批试采、质检、manifest与开发划分 | M2 |
