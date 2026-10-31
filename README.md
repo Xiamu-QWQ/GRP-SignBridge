@@ -12,7 +12,9 @@ COMP2043 Software Engineering Group Project，Team202606。当前主线：**单�
 4. 通过 PR 提交实现、相应说明和实际验证；另一位成员复核后集成。
 5. 周五导师会使用 [会议模板](docs/meetings/TEMPLATE.md)，保留真实决定和行动项。
 
-完整索引：[文档中心](docs/README.md)。成员账号待补：[名单与职责](docs/team-roster.md)。
+新组员先读 [三组开工与 Git 操作](docs/groups/README.md)，按工作方向选择指南；所有协作者权限相同，不按人绑定小组。
+
+完整索引：[文档中心](docs/README.md)。账号记录：[成员与访问说明](docs/team-roster.md)。
 
 ## 当前实际状态
 

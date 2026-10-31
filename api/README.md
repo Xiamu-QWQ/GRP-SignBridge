@@ -1,5 +1,7 @@
 # 预测 API 工作区
 
+新成员操作见 [算法/API 组指南](../docs/groups/ai-api.md)；负责应用侧的同学可同时参考 [Web 组指南](../docs/groups/web.md)。
+
 本目录由 Web 组与算法/API 组共同确认边界。当前没有预测服务器；根目录 `server.mjs` 只提供静态网页预览。
 
 先读 [API 契约](../docs/api-contract.md) 和 [OpenAPI 草案](../contracts/openapi.json)。首个实现 Issue 应确定技术栈、视频限制、可运行入口及客户端适配；采用 Python 或 Node 都必须保持契约与测试一致。

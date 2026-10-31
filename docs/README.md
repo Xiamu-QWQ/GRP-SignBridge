@@ -5,6 +5,7 @@
 | 需要做什么 | 入口 |
 | --- | --- |
 | 查看里程碑和首轮任务 | [项目计划](project-plan.md) |
+| 新成员 clone、建分支、push/pull | [三组开工指南](groups/README.md) |
 | 领取任务、选择分支和交付 | [团队协作](team-workflow.md) |
 | 了解成员与待确认职责 | [团队名单](team-roster.md) |
 | 确定功能与验收 | [需求表](requirements.md) |
