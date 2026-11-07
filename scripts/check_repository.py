@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import json
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
@@ -39,7 +40,7 @@ class RepositoryError(RuntimeError):
     """The index could not be inspected reliably."""
 
 
-def check_path(path: str, size: int = 0) -> list[Finding]:
+def check_path(path: str, size: int = 0, public_lfs_paths: set[str] | None = None) -> list[Finding]:
     """Check a repository-relative path and its indexed blob size."""
     findings: list[Finding] = []
     item = PurePosixPath(path)
@@ -48,13 +49,56 @@ def check_path(path: str, size: int = 0) -> list[Finding]:
         findings.append(Finding(path, "path must stay inside the repository"))
     if parts[:2] in {("data", "raw"), ("data", "processed")} and item.name != ".gitkeep":
         findings.append(Finding(path, "research data belongs in approved restricted storage; keep only .gitkeep here"))
-    if item.suffix.lower() in VIDEO_SUFFIXES:
+    registered = path in (public_lfs_paths or set())
+    if item.suffix.lower() in VIDEO_SUFFIXES and not registered:
         findings.append(Finding(path, "video files require approved storage outside this repository"))
-    if item.suffix.lower() in MODEL_SUFFIXES:
+    if item.suffix.lower() in MODEL_SUFFIXES and not registered:
         findings.append(Finding(path, "model weights require approved storage outside this repository"))
     if size > MAX_FILE_BYTES:
         findings.append(Finding(path, "file exceeds 10 MiB; arrange approved storage instead of committing it"))
     return findings
+
+
+ASSET_LOCK = "recognition/configs/stage-a-assets.json"
+PUBLIC_BUNDLE = "artifacts/stage-a/"
+PUBLIC_REGISTRIES = {
+    ASSET_LOCK: PUBLIC_BUNDLE,
+    "data/public/how2sign-daily/manifest.json": "data/public/how2sign-daily/",
+    "data/public/how2sign-context/manifest.json": "data/public/how2sign-context/",
+}
+_LFS_POINTER = re.compile(
+    rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([1-9][0-9]*)\n"
+)
+
+
+def public_lfs_assets(content: bytes, bundle: str = PUBLIC_BUNDLE) -> dict[str, dict]:
+    """Only explicitly registered public ASL binaries may enter the index."""
+    try:
+        lock = json.loads(content)
+        if lock["dataset"] != "How2Sign" or lock["sign_language"] != "ASL":
+            raise ValueError("expected How2Sign ASL assets")
+        result = {}
+        for item in lock["downloads"] + lock["derived"]:
+            if not item.get("git_lfs"):
+                continue
+            path = PurePosixPath(item["path"])
+            if path.is_absolute() or ".." in path.parts or path.parts[0] not in {"assets", "samples"}:
+                raise ValueError("invalid public asset path")
+            if not re.fullmatch("[0-9a-f]{64}", item["sha256"]) or not isinstance(item["size"], int) or item["size"] < 1:
+                raise ValueError("invalid public asset identity")
+            result[bundle + str(path)] = item
+        return result
+    except (ValueError, KeyError, TypeError, IndexError) as error:
+        raise RepositoryError("invalid public ASL asset registry") from error
+
+
+def check_lfs_pointer(path: str, content: bytes, asset: dict) -> list[Finding]:
+    match = _LFS_POINTER.fullmatch(content)
+    if not match:
+        return [Finding(path, "registered public binary must be a Git LFS pointer in the index; install Git LFS before git add")]
+    if match[1].decode() != asset["sha256"] or int(match[2]) != asset["size"]:
+        return [Finding(path, "Git LFS pointer does not match the public asset SHA256/size registry")]
+    return []
 
 
 # Recognisable provider prefixes and credential assignments only. Broad entropy
@@ -205,12 +249,18 @@ def check_repository(root: Path) -> list[Finding]:
     paths = {item.decode("utf-8", errors="surrogateescape")
              for item in _git(root, "ls-files", "-z", "--cached").split(b"\x00") if item}
     findings: list[Finding] = []
+    assets = {}
+    for registry, bundle in PUBLIC_REGISTRIES.items():
+        if registry in paths:
+            assets.update(public_lfs_assets(_git(root, "cat-file", "blob", ":" + registry), bundle))
     for path in sorted(paths):
         size = int(_git(root, "cat-file", "-s", ":" + path).strip())
-        findings.extend(check_path(path, size))
+        findings.extend(check_path(path, size, set(assets)))
         if size > MAX_FILE_BYTES:
             continue
         content = _git(root, "cat-file", "blob", ":" + path)
+        if path in assets:
+            findings.extend(check_lfs_pointer(path, content, assets[path]))
         findings.extend(check_content(path, content))
         findings.extend(check_markdown_links(path, content, paths))
     return findings

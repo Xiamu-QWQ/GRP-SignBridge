@@ -1,6 +1,6 @@
 # GRP SignBridge
 
-COMP2043 Software Engineering Group Project，Team202606。当前主线：**单个完整 ASL 词视频 → 识别候选 → 文字 → 用户确认**。目标词库为 80 词；实际支持范围以数据、模型和独立测试记录为准。
+COMP2043 Software Engineering Group Project，Team202606。规划主线：**连续美国手语 ASL 视频 → 分段英文文字 → 用户确认**，首轮按约15秒延迟设计；技术路线见 [算法实施方案](docs/algorithm-plan.md)。原孤立词路径保留为基线，已有 v0.1 接口仍是标签契约，连续翻译尚未实现。目标词库为80词；实际支持范围以数据、模型和独立测试记录为准。
 
 仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
 
@@ -22,9 +22,9 @@ COMP2043 Software Engineering Group Project，Team202606。当前主线：**单�
 | --- | --- |
 | 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
 | 工作台：本地摄像头预览、样例确认、文字消息、复制/导出 | 已有交互原型；无录制、上传或识别 |
-| 数据规范、清单、划分说明 | 已建立模板；没有研究数据或确认的词表 |
+| 数据规范、清单、划分说明 | 已有30条日常表达候选、标注模板、公开短片／上下文测试包；正式80词词表与自采训练尚未完成 |
 | 预测契约与手写示例 | 已有 schema/OpenAPI；不是可调用后端或实测结果 |
-| 核心算法、训练、预测服务、真实手语素材 | 待实现 |
+| 核心算法、训练、预测服务 | 已运行阶段A ASL文件推理CLI；连续处理、训练与预测服务待实现，见 [复现说明](docs/stage-a-reproduction.md) |
 | 仓库/网页/契约检查 | 已建立，检查范围见下文 |
 
 不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
@@ -36,7 +36,7 @@ dist/                  第一组：现有静态网站与工作台
 server.mjs             第一组：localhost 静态预览服务
 api/                   第一/三组：预测服务实现边界（待实现）
 data/                  第二组：词表、清单、来源、划分和质检规范
-recognition/           第三组：预处理、训练、评估与推理（待实现）
+recognition/           第三组：已实现ASL文件推理；训练、连续处理与服务待实现
 contracts/             第一/三组共享：接口 schema 与手写示例
 tests/                 各模块测试、契约和仓库检查的回归用例
 docs/                  需求、架构、会议、实验、测试、决策、报告
@@ -88,7 +88,7 @@ CI 的 `Web checks`、`Repository checks`、`Contract checks` 仅说明相应自
 
 当前账号不支持私有仓库强制分支保护；协作规则和 CI 已准备，但不能宣称平台强制阻止绕过，详见 [管理状态](docs/repository-admin.md)。
 
-原始/处理后参与者视频、身份对照、签字材料、保密互评、模型权重和 API 密钥不进代码仓库。这里保存编号、说明和版本；实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
+原始/处理后参与者视频、身份对照、签字材料、保密互评和 API 密钥不进代码仓库。用户授权的公开资产包括 [Stage-A模型与样本](artifacts/stage-a/README.md)、[旧日常短片测试包](data/public/how2sign-daily/README.md)、[完整原片与多句上下文包](data/public/how2sign-context/README.md)，二进制由Git LFS管理。用户目前希望优先测试完整段落；旧短片保留对照。整个代码仓库的目录和文件职责见 [全仓架构](docs/architecture.md)，算法主流程见 [代码图解](docs/code-flow.md)。其他材料的实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
 
 ## 来源与课程交付
 

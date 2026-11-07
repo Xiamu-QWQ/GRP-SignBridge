@@ -1,0 +1,702 @@
+{
+  "analysis_date": "2026-11-07",
+  "kind": "post_run_evidence_review_not_accuracy_benchmark",
+  "source_run_id": "20261107T065108Z-cpu-float32",
+  "source_run_sha256": "01721f5d71b04cc9e51de055fbd46a7fa9bd6ea4f5e925b53245ac6f5a3bd9ac",
+  "source_manifest_sha256": "16c2351af3191f73fdae137c22905cd6e69886ba8f3c9e84da4ab6bc5b6e10bb",
+  "source_annotation_sha256": {
+    "how2sign_train.csv": "dcec3edab931833bdaeb8469c264d42aee5744a9a999a35a9f8ac15afa3376f1",
+    "how2sign_realigned_train.csv": "67a8f4fb6dc066f38006b89ac84c27a4b05d7fa07d5e6952f997042724d7a847"
+  },
+  "original_annotation_matches_official_download": true,
+  "run_config": {
+    "max_frames": 256,
+    "sampling": "upstream",
+    "seed": 42,
+    "num_beams": 4,
+    "max_new_tokens": 100,
+    "max_duration": 30.0,
+    "sample_limit": null
+  },
+  "model": {
+    "dataset": "How2Sign",
+    "language": "English",
+    "device": "cpu",
+    "precision": "float32",
+    "strict_checkpoint_loading": true,
+    "checkpoint_keys": 627,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mt5_initialization": "config_only_then_full_task_checkpoint_strict_load",
+    "upstream_autocast": "disabled_cuda_autocast_for_explicit_device_dtype"
+  },
+  "adapter_matches_saved_run": {
+    "stage_a.py": true,
+    "unisign_adapter.py": true
+  },
+  "basis": "Saved model outputs and hashed inputs; source annotation timing; cached pose statistics; visual frame inspection, with all frames inspected for D005 and D010.",
+  "limitation": "English-reference agreement is not expert ASL validation. Investigation priorities are observational, not proven causes. The original 16 inputs, references, weights and saved outputs were not changed or rerun for this audit; the separate full-context diagnostic is recorded in EXP-004.",
+  "summary": {
+    "samples": 16,
+    "reference_compatible_meaning": 7,
+    "reference_mismatch": 8,
+    "partial_omission": 1,
+    "assessments": {
+      "meaning_equivalent": 2,
+      "reference_exact": 4,
+      "reference_mismatch": 8,
+      "speaker_prefix_only": 1,
+      "partial_omission": 1
+    },
+    "investigation_priorities": {
+      "none": 7,
+      "data_first": 7,
+      "model_first": 1,
+      "uncertain_partial": 1
+    },
+    "all_frames_passed_to_model": true,
+    "max_selected_frames": 165
+  },
+  "samples": [
+    {
+      "sample_id": "D001",
+      "clip_id": "-0N0jbyBW6g_0-5-rgb_front.mp4",
+      "reference": "Hello.",
+      "prediction": "Hi!",
+      "english_reference_assessment": "meaning_equivalent",
+      "investigation_priority": "none",
+      "review_note_zh": "Hello与Hi保留问候含义；不按词面差异判内容错误。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 0.5000813802083334,
+      "decoded_frames": 12,
+      "selected_frames": 12,
+      "input_sha256": "38b4605a2e1bce56a94a396142280a3563dfd6af8f5e9ddc151cc1887fb817e9",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          0.58,
+          1.06
+        ],
+        "realigned_annotation_interval_seconds": [
+          1.79,
+          2.27
+        ],
+        "annotation_start_difference_seconds": 1.21,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8839836716651917,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 17.696304126915663,
+        "hand_frame_step_median_pixels": 4.51821410172793,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D002",
+      "clip_id": "-0daC3SWCPQ_0-5-rgb_front.mp4",
+      "reference": "Hello!",
+      "prediction": "Hi!",
+      "english_reference_assessment": "meaning_equivalent",
+      "investigation_priority": "none",
+      "review_note_zh": "Hello与Hi含义基本一致。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 0.416748046875,
+      "decoded_frames": 10,
+      "selected_frames": 10,
+      "input_sha256": "9948589d676f047ba3d1b79fcfdb27d61c898d7830bea259bddcc01bd87dbd61",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          2.45,
+          2.85
+        ],
+        "realigned_annotation_interval_seconds": [
+          0.66,
+          1.06
+        ],
+        "annotation_start_difference_seconds": -1.79,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.9177773594856262,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 21.501309816728195,
+        "hand_frame_step_median_pixels": 4.376503156122154,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D003",
+      "clip_id": "--8pSDeC-fg_0-5-rgb_front.mp4",
+      "reference": "Hi.",
+      "prediction": "Hi.",
+      "english_reference_assessment": "reference_exact",
+      "investigation_priority": "none",
+      "review_note_zh": "与完整原始参考英文一致。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 0.5,
+      "decoded_frames": 12,
+      "selected_frames": 12,
+      "input_sha256": "00a25ff3eea487a9cd1cffb6627e9335cad02d7579b5f4e83704bda6493d1e94",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          0.51,
+          0.99
+        ],
+        "realigned_annotation_interval_seconds": [
+          1.45,
+          1.93
+        ],
+        "annotation_start_difference_seconds": 0.94,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8978232741355896,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 16.766858822623483,
+        "hand_frame_step_median_pixels": 10.947983986208964,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D004",
+      "clip_id": "1xKU91ggLeI_2-5-rgb_front.mp4",
+      "reference": "How are you?",
+      "prediction": "My name is Robert Segundo.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "旧版切片，仅10帧；原始与重对齐标注窗口不重叠。先核对输入，具体人名也存在模型无依据扩写风险。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 0.4170833333333333,
+      "decoded_frames": 10,
+      "selected_frames": 10,
+      "input_sha256": "6d9a7bc4482e380d8c6845682e1f76389bddbffcb9f0f635d09dd133f891b94d",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          15.74,
+          16.07
+        ],
+        "realigned_annotation_interval_seconds": [
+          19.8,
+          20.87
+        ],
+        "annotation_start_difference_seconds": 4.06,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8146989345550537,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 19.546210961293212,
+        "hand_frame_step_median_pixels": 17.13232011105876,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D005",
+      "clip_id": "3bw1RCf2ZrY_0-3-rgb_front.mp4",
+      "reference": "How are you?",
+      "prediction": "Good.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "全部10帧中前段双手静置，尾部才开始抬手；两份时间表相同也不能证明完整ASL表达已覆盖。Good不能作为How are you的等义翻译。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 0.4166666666666667,
+      "decoded_frames": 10,
+      "selected_frames": 10,
+      "input_sha256": "3500065633608e8bd451f6d10d8ab95d2dfbf91f11a618a8abe36f131f677a11",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          0.46,
+          0.89
+        ],
+        "realigned_annotation_interval_seconds": [
+          0.46,
+          0.89
+        ],
+        "annotation_start_difference_seconds": 0.0,
+        "annotation_intersection_seconds": 0.43,
+        "annotation_interval_iou": 1.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8998435139656067,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 24.276301583225433,
+        "hand_frame_step_median_pixels": 9.693675660813064,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D006",
+      "clip_id": "fCF65sNmII8_2-3-rgb_front.mp4",
+      "reference": "How are you?",
+      "prediction": "That's a lot of money.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "旧版切片，原始与重对齐窗口不重叠；旧时间段邻近字幕涉及save some money，与输出money有关，但不能由此证明输出正确。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 0.4583333333333333,
+      "decoded_frames": 11,
+      "selected_frames": 11,
+      "input_sha256": "4e880d7bc0e5bfd404d8c516180ef78fb5bcfa9176b926dc9c7c143d40264693",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          5.82,
+          6.27
+        ],
+        "realigned_annotation_interval_seconds": [
+          9.78,
+          10.06
+        ],
+        "annotation_start_difference_seconds": 3.96,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8276304006576538,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 2.8286260668809367,
+        "hand_frame_step_median_pixels": 1.8588615668158661,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D007",
+      "clip_id": "cQBrXCcfDyc_22-5-rgb_front.mp4",
+      "reference": "Are you ready?",
+      "prediction": "Tell them a little bit about the counts.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "旧版切片，两份标注起点相差28.38秒且不重叠；仅16帧，先重建正确输入再检验模型。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 0.6666666666666666,
+      "decoded_frames": 16,
+      "selected_frames": 16,
+      "input_sha256": "a2847319623eca83ccba34b816ba1400ad0e26a7701d13aac2190e8bd2c0379a",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          70.19,
+          70.72
+        ],
+        "realigned_annotation_interval_seconds": [
+          98.57,
+          99.5
+        ],
+        "annotation_start_difference_seconds": 28.38,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8872484564781189,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 15.440606815517512,
+        "hand_frame_step_median_pixels": 10.125110646007828,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D008",
+      "clip_id": "0psMj0gsJjs_8-5-rgb_front.mp4",
+      "reference": "Teri: Are you ready?",
+      "prediction": "Teri: Are you ready?",
+      "english_reference_assessment": "reference_exact",
+      "investigation_priority": "none",
+      "review_note_zh": "完整字符串一致；Teri:是说话人标记，不据此声称模型从视频识别了该姓名。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 1.2083333333333333,
+      "decoded_frames": 29,
+      "selected_frames": 29,
+      "input_sha256": "6c893f9794ab29c4683076874902775d8614611e558431a5a90abd29057d3e14",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          53.25,
+          53.64
+        ],
+        "realigned_annotation_interval_seconds": [
+          68.95,
+          70.15
+        ],
+        "annotation_start_difference_seconds": 15.7,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.861828625202179,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 16.24813631031713,
+        "hand_frame_step_median_pixels": 9.740318879991861,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D009",
+      "clip_id": "-0N0jbyBW6g_11-5-rgb_front.mp4",
+      "reference": "Thank you.",
+      "prediction": "Thank you.",
+      "english_reference_assessment": "reference_exact",
+      "investigation_priority": "none",
+      "review_note_zh": "原始参考与输出均为Thank you。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 0.8334147135416666,
+      "decoded_frames": 20,
+      "selected_frames": 20,
+      "input_sha256": "d184ba8f0e54b289892c9c1e16a9e896f862ee82265ce8e9620fdac2413bb952",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          67.49,
+          67.97
+        ],
+        "realigned_annotation_interval_seconds": [
+          90.54,
+          91.35
+        ],
+        "annotation_start_difference_seconds": 23.05,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.9276464581489563,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 12.680194051518724,
+        "hand_frame_step_median_pixels": 2.92442566419793,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D010",
+      "clip_id": "-8tIt1vEinQ_25-8-rgb_front.mp4",
+      "reference": "Thank you.",
+      "prediction": "Okay.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "虽属重对齐镜像，全部11帧均见双手基本静置，未见明显致谢手部过程。优先复核素材/标签；不能单凭该输入认定模型分不清Thank you与Okay。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 0.4583333333333333,
+      "decoded_frames": 11,
+      "selected_frames": 11,
+      "input_sha256": "8a920f3aebc490cc7b848d88ea4a9d36ab22d9635caf4b7a3a8f72c599c1e195",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          112.15,
+          112.53
+        ],
+        "realigned_annotation_interval_seconds": [
+          113.54,
+          113.98
+        ],
+        "annotation_start_difference_seconds": 1.39,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8735617399215698,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 2.252368821067116,
+        "hand_frame_step_median_pixels": 1.5487156791304184,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D011",
+      "clip_id": "0psMj0gsJjs_34-5-rgb_front.mp4",
+      "reference": "Teri: Sorry.",
+      "prediction": "Sorry.",
+      "english_reference_assessment": "speaker_prefix_only",
+      "investigation_priority": "none",
+      "review_note_zh": "仅省略Teri:说话人前缀，保留Sorry的道歉含义。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 1.875,
+      "decoded_frames": 45,
+      "selected_frames": 45,
+      "input_sha256": "de730e89e61ce91feb75a8a5c8f9b0979dddb14116808fff3f27cf0760b9884b",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          102.1,
+          103.12
+        ],
+        "realigned_annotation_interval_seconds": [
+          134.98,
+          136.87
+        ],
+        "annotation_start_difference_seconds": 32.88,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8561294078826904,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 8.914295985048245,
+        "hand_frame_step_median_pixels": 6.914780662528509,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D012",
+      "clip_id": "-BKq3iOBB9k_19-3-rgb_front.mp4",
+      "reference": "All you have to say is, excuse me just a minute, and if you're funny you can make a joke.",
+      "prediction": "What we're going to tell you is, excuse me a minute, if you're a dog that can make jokes.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "model_first",
+      "review_note_zh": "重对齐6.875秒连续动作，165帧全送入；funny被替换为a dog，并改变开头句义。优先检查姿态表示/翻译解码，但仍需ASL参考核验。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 6.875,
+      "decoded_frames": 165,
+      "selected_frames": 165,
+      "input_sha256": "a980b40ad23cbc4b633ef2b4aef0145d48bb3e43793324a1d87ab5a77724074c",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          95.96,
+          102.14
+        ],
+        "realigned_annotation_interval_seconds": [
+          96.98,
+          103.85
+        ],
+        "annotation_start_difference_seconds": 1.02,
+        "annotation_intersection_seconds": 5.16,
+        "annotation_interval_iou": 0.653992,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8824141025543213,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 11.69888762472277,
+        "hand_frame_step_median_pixels": 6.775318243652085,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D013",
+      "clip_id": "1El9Lb_fT68_21-5-rgb_front.mp4",
+      "reference": "See you soon.",
+      "prediction": "I don't know.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "旧版切片；两份时间表起点相差126.63秒且不重叠，无法以旧切片检验See you soon。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 0.6666666666666666,
+      "decoded_frames": 16,
+      "selected_frames": 16,
+      "input_sha256": "8c7a10fc596777f53e0c359f4ded6cfcb8ef84c6ab16269f469eaec16005a3ac",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          129.79,
+          130.29
+        ],
+        "realigned_annotation_interval_seconds": [
+          256.42,
+          257.77
+        ],
+        "annotation_start_difference_seconds": 126.63,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.9312903881072998,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 8.249179896009364,
+        "hand_frame_step_median_pixels": 3.2876266825743863,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D014",
+      "clip_id": "atQrRCf_Xxw_15-8-rgb_front.mp4",
+      "reference": "Thank you and have a good day.",
+      "prediction": "Have a nice day.",
+      "english_reference_assessment": "partial_omission",
+      "investigation_priority": "uncertain_partial",
+      "review_note_zh": "Have a nice day与have a good day基本等义，但遗漏Thank you。两份窗口高度重合，粗略错位证据较弱；需核对句首感谢动作后区分模型漏译与标签/边界。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 1.5416666666666667,
+      "decoded_frames": 37,
+      "selected_frames": 37,
+      "input_sha256": "adba65b5400f805b14f98d4ef570ca2a6b0c89b98d12248a9eeab047bce914ed",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          110.28,
+          111.89
+        ],
+        "realigned_annotation_interval_seconds": [
+          110.25,
+          111.39
+        ],
+        "annotation_start_difference_seconds": -0.03,
+        "annotation_intersection_seconds": 1.11,
+        "annotation_interval_iou": 0.676829,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8372706770896912,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 20.687797774208217,
+        "hand_frame_step_median_pixels": 14.228495387658478,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D015",
+      "clip_id": "0ybfW9vFAZ4_12-5-rgb_front.mp4",
+      "reference": "I understand that, I just don't do it.",
+      "prediction": "One, two, three, four.",
+      "english_reference_assessment": "reference_mismatch",
+      "investigation_priority": "data_first",
+      "review_note_zh": "旧版切片，起点相差45.49秒且窗口不重叠；先校正输入。数数的流利输出不能作为正确理解的证据。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": false,
+      "decoded_duration_seconds": 2.5833333333333335,
+      "decoded_frames": 62,
+      "selected_frames": 62,
+      "input_sha256": "9f3d04d1a55241c3f18b7ec69538868f5a5e0673dcf2d25e3a33f5a5db5e7259",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          140.44,
+          142.35
+        ],
+        "realigned_annotation_interval_seconds": [
+          185.93,
+          189.17
+        ],
+        "annotation_start_difference_seconds": 45.49,
+        "annotation_intersection_seconds": 0,
+        "annotation_interval_iou": 0.0,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.7991717457771301,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 10.937063218857487,
+        "hand_frame_step_median_pixels": 5.03953581061785,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    },
+    {
+      "sample_id": "D016",
+      "clip_id": "-BKq3iOBB9k_8-3-rgb_front.mp4",
+      "reference": "I'm ready to go.",
+      "prediction": "I'm ready to go.",
+      "english_reference_assessment": "reference_exact",
+      "investigation_priority": "none",
+      "review_note_zh": "与完整原始参考英文一致。",
+      "causal_attribution_proven": false,
+      "realigned_mirror_video": true,
+      "decoded_duration_seconds": 1.2916666666666667,
+      "decoded_frames": 31,
+      "selected_frames": 31,
+      "input_sha256": "0e5722c321c33c902b4b404c7ed6c333e8f67d072b1920043a0f17114a1e6ddd",
+      "input_file_verified": true,
+      "source_timing": {
+        "original_annotation_interval_seconds": [
+          36.95,
+          39.8
+        ],
+        "realigned_annotation_interval_seconds": [
+          36.27,
+          37.58
+        ],
+        "annotation_start_difference_seconds": -0.68,
+        "annotation_intersection_seconds": 0.63,
+        "annotation_interval_iou": 0.17847,
+        "current_mp4_absolute_source_start_measured": false,
+        "note": "Annotation-table difference is evidence of temporal risk; it is not a measured absolute crop offset of this standalone MP4."
+      },
+      "pose_observations": {
+        "missing_person_frames": 0,
+        "multiple_person_frames": 0,
+        "mean_hand_landmark_confidence": 0.8786760568618774,
+        "hand_points_above_0_3_ratio": 1.0,
+        "hand_frame_step_mean_pixels": 18.87511464745761,
+        "hand_frame_step_median_pixels": 12.63645058534425,
+        "note": "Landmark confidence is not translation correctness; low motion alone is not a general no-ASL test."
+      }
+    }
+  ]
+}

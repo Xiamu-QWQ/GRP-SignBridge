@@ -2,6 +2,8 @@
 
 契约版本 `0.1.0`。本目录用于两组提前联调，**没有部署 API，也没有实现识别模型**。API 技术栈由第一组、第三组通过 Issue/决策记录确认；以下约定变化需同步 schema、示例和客户端。
 
+连续 ASL到文字的会话与分段结果规划见 [算法实施方案](algorithm-plan.md) 和 [DEC-001](decisions/DEC-001-continuous-asl-route.md)。本页及当前 schema/OpenAPI 仍定义 v0.1 单词标签接口，未新增连续翻译端点，也未扩大下述输入限制。
+
 ## 请求
 
 `POST /api/v1/predict`，`multipart/form-data`，字段 `video`。

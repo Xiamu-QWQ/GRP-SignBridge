@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "dataset": "How2Sign",
+  "sign_language": "ASL",
+  "upstream": {
+    "url": "https://github.com/ZechengLi19/Uni-Sign.git",
+    "commit": "eed438bcb49e30405cd6ccdfcccca330c134e830"
+  },
+  "checkpoint": {
+    "path": "assets/how2sign_pose_only_slt.pth",
+    "url": "https://huggingface.co/ZechengLi19/Uni-Sign/resolve/eab251b7fe7e8521afc0e67be98add670ea40a0d/how2sign_pose_only_slt.pth?download=true",
+    "size": 1186925007,
+    "sha256": "1bfd5f3312f04e4736f0a52f4ef9535916e6de9676a2a0d00c708748683fb00d",
+    "checksum_authority": "provider Hugging Face LFS metadata"
+  },
+  "mt5_revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+  "sample_selection": "first matching public training clips with <=16 reference words; prefer distinct parent videos; selected before inference",
+  "downloads": [
+    {
+      "path": "assets/how2sign_pose_only_slt.pth",
+      "url": "https://huggingface.co/ZechengLi19/Uni-Sign/resolve/eab251b7fe7e8521afc0e67be98add670ea40a0d/how2sign_pose_only_slt.pth?download=true",
+      "size": 1186925007,
+      "sha256": "1bfd5f3312f04e4736f0a52f4ef9535916e6de9676a2a0d00c708748683fb00d",
+      "checksum_authority": "provider Hugging Face LFS metadata",
+      "git_lfs": true
+    },
+    {
+      "path": "assets/mt5-base/config.json",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/config.json",
+      "sha256": "7ce360bdccf5b665dbb8c32f6912f1d8fd394aa553c133863283a16503d6d550",
+      "size": 702
+    },
+    {
+      "path": "assets/mt5-base/generation_config.json",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/generation_config.json",
+      "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+      "size": 147
+    },
+    {
+      "path": "assets/mt5-base/spiece.model",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/spiece.model",
+      "sha256": "ef78f86560d809067d12bac6c09f19a462cb3af3f54d2b8acbba26e1433125d6",
+      "size": 4309802,
+      "git_lfs": true
+    },
+    {
+      "path": "assets/mt5-base/special_tokens_map.json",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/special_tokens_map.json",
+      "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4",
+      "size": 65
+    },
+    {
+      "path": "assets/mt5-base/tokenizer_config.json",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/tokenizer_config.json",
+      "sha256": "3be4bbd24c65845b1dc86186f3c7d1d61ac2e29154cb0d71133753562f8d1959",
+      "size": 376
+    },
+    {
+      "path": "assets/pose/yolox_tiny.zip",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_tiny_8xb8-300e_humanart-6f3252f9.zip",
+      "sha256": "36e09ca555916253fa1b5d51bec01e48e98e1f0af966c51ce3e844d8c8fc4cfc",
+      "size": 18887737,
+      "optional_after_extract": true
+    },
+    {
+      "path": "assets/pose/rtmw_lightweight.zip",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-l-m_simcc-cocktail14_270e-256x192_20231122.zip",
+      "sha256": "a6d08a575c9d8b8da7ce6c13e1c7341047fca35594a6d35de04b739eba51139c",
+      "size": 120002068,
+      "optional_after_extract": true
+    },
+    {
+      "path": "samples/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "sha256": "b6308bd9768352bea898bcbbb58251c4a1b4d653336ce415fdac4079996391fc",
+      "size": 1465544,
+      "git_lfs": true
+    },
+    {
+      "path": "samples/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "sha256": "24fcc2d051e725039ed84cee454ceb4bb1c79a1c487e247dfdc060fc1d12c59f",
+      "size": 637859,
+      "git_lfs": true
+    },
+    {
+      "path": "samples/--dANj_01AU_10-5-rgb_front.mp4",
+      "url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--dANj_01AU_10-5-rgb_front.mp4",
+      "sha256": "5f586b57a6a42a57c532c6592305bfb4ca716973fe12333b6fbc474b896d9c2b",
+      "size": 859253,
+      "git_lfs": true
+    }
+  ],
+  "derived": [
+    {
+      "path": "assets/pose/yolox_tiny.onnx",
+      "source_archive": "assets/pose/yolox_tiny.zip",
+      "archive_member": "20230928/yolox_onnx/yolox_tiny_8xb8-300e_humanart-6f3252f9/end2end.onnx",
+      "sha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250",
+      "size": 20283006,
+      "git_lfs": true
+    },
+    {
+      "path": "assets/pose/rtmw_lightweight.onnx",
+      "source_archive": "assets/pose/rtmw_lightweight.zip",
+      "archive_member": "end2end.onnx",
+      "sha256": "68db326c5c6f3273456f803eae0faf5440478369f2c3ee67258d2f36512e8d76",
+      "size": 128976616,
+      "git_lfs": true
+    }
+  ],
+  "samples": [
+    {
+      "clip_id": "--7E2sU6zP4_13-5-rgb_front.mp4",
+      "path": "samples/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "reference": "This is all the you know, take off on the idea of the acanthus leaf.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "sha256": "b6308bd9768352bea898bcbbb58251c4a1b4d653336ce415fdac4079996391fc",
+      "size": 1465544
+    },
+    {
+      "clip_id": "--8pSDeC-fg_1-5-rgb_front.mp4",
+      "path": "samples/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "reference": "My name is Dr. Art Bowler.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "sha256": "24fcc2d051e725039ed84cee454ceb4bb1c79a1c487e247dfdc060fc1d12c59f",
+      "size": 637859
+    },
+    {
+      "clip_id": "--dANj_01AU_10-5-rgb_front.mp4",
+      "path": "samples/--dANj_01AU_10-5-rgb_front.mp4",
+      "reference": "I lift it up enough to make sure that I'm comfortable.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--dANj_01AU_10-5-rgb_front.mp4",
+      "sha256": "5f586b57a6a42a57c532c6592305bfb4ca716973fe12333b6fbc474b896d9c2b",
+      "size": 859253
+    }
+  ],
+  "scope": "Three original-label-matched public training clips for functional reproduction only; not an independent accuracy benchmark."
+}
