@@ -45,7 +45,7 @@ export function renderHome() {
               <strong>Typing partner</strong>
             </div>
           </div>
-          <figcaption><span class="prototype-key">Prototype</span> Try a sample sign message or type a reply. Recognition and ASL playback are planned.</figcaption>
+          <figcaption><span class="prototype-key">Prototype</span> Import or record a short ASL video, review its translation, and type a reply. ASL playback is planned.</figcaption>
         </figure>
       </section>
 

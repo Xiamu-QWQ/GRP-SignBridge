@@ -7,6 +7,8 @@
 | 内容 | 来源与许可 |
 | --- | --- |
 | 既有 Web 图片、字体、图标 | 见 [ASSETS](ASSETS.md)，字体许可全文随资源保存 |
+| 最新Web与视频工作台 | 蓝色网站基于组员2026-11-07提交 `bf14af1` 的dist；本轮录制、裁剪、v2后端、模型长驻和测试由Codex辅助实现。浏览器录制使用标准MediaRecorder API；未复制第三方录制控件 |
+| Web/API运行依赖 | [FastAPI](https://github.com/fastapi/fastapi)、[Uvicorn](https://github.com/Kludex/uvicorn)、[python-multipart](https://github.com/Kludex/python-multipart)、[filelock](https://github.com/tox-dev/filelock)、[imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) 来自官方PyPI发行包；版本见api/requirements.txt。FFmpeg随该包分发，具体构建组件条款随发行物；这些组件不改变任务模型和数据各自授权 |
 | 预测 schema、手写 fixture、管理模板 | 本次辅助搭建；不是模型结果、研究数据或真实会议 |
 | `jsonschema` 测试工具 | python-jsonschema，MIT，固定版本见 requirements-dev.txt；未复制其实现源码 |
 | CI Actions | GitHub 官方 actions，workflow 固定具体 commit，仍适用各自仓库许可 |

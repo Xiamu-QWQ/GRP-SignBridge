@@ -1,6 +1,6 @@
 # GRP SignBridge
 
-COMP2043 Software Engineering Group Project，Team202606。规划主线：**连续美国手语 ASL 视频 → 分段英文文字 → 用户确认**，首轮按约15秒延迟设计；技术路线见 [算法实施方案](docs/algorithm-plan.md)。原孤立词路径保留为基线，已有 v0.1 接口仍是标签契约，连续翻译尚未实现。目标词库为80词；实际支持范围以数据、模型和独立测试记录为准。
+COMP2043 Software Engineering Group Project，Team202606。规划主线：**连续美国手语 ASL 视频 → 分段英文文字 → 用户确认**，首轮按约15秒延迟设计；技术路线见 [算法实施方案](docs/algorithm-plan.md)。原孤立词路径保留为基线，已有 v0.1 接口仍是标签契约，完整片段翻译已接入本机Web，自动连续断句/字幕尚未实现。目标词库为80词；实际支持范围以数据、模型和独立测试记录为准。
 
 仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
 
@@ -21,10 +21,10 @@ COMP2043 Software Engineering Group Project，Team202606。规划主线：**连�
 | 范围 | 状态 |
 | --- | --- |
 | 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
-| 工作台：本地摄像头预览、样例确认、文字消息、复制/导出 | 已有交互原型；无录制、上传或识别 |
+| 工作台：视频导入、三秒倒计时录制、保存裁剪、翻译确认、文字对话 | 已接本机真实ASL模型；沿用组员最新蓝色dist版本 |
 | 数据规范、清单、划分说明 | 已有30条日常表达候选、标注模板、公开短片／上下文测试包；正式80词词表与自采训练尚未完成 |
-| 预测契约与手写示例 | 已有 schema/OpenAPI；不是可调用后端或实测结果 |
-| 核心算法、训练、预测服务 | 已运行阶段A ASL文件推理CLI；连续处理、训练与预测服务待实现，见 [复现说明](docs/stage-a-reproduction.md) |
+| 预测契约 | 原v0.1标签草案保留；新v2完整片段文字API已实现，见 [说明](docs/video-translation-api.md) |
+| 核心算法、训练、预测服务 | 阶段A文件CLI与长驻Web推理服务已实现；自采训练及自动连续处理待实现，见 [复现说明](docs/stage-a-reproduction.md) |
 | 仓库/网页/契约检查 | 已建立，检查范围见下文 |
 
 不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
@@ -33,10 +33,10 @@ COMP2043 Software Engineering Group Project，Team202606。规划主线：**连�
 
 ```text
 dist/                  第一组：现有静态网站与工作台
-server.mjs             第一组：localhost 静态预览服务
-api/                   第一/三组：预测服务实现边界（待实现）
+server.mjs             同源Web/API启动器；静态预览在scripts/serve-web.mjs
+api/                   第一/三组：v2 HTTP、队列、裁剪、取消及临时媒体清理
 data/                  第二组：词表、清单、来源、划分和质检规范
-recognition/           第三组：已实现ASL文件推理；训练、连续处理与服务待实现
+recognition/           第三组：ASL文件CLI、长驻模型适配；训练和自动连续处理待实现
 contracts/             第一/三组共享：接口 schema 与手写示例
 tests/                 各模块测试、契约和仓库检查的回归用例
 docs/                  需求、架构、会议、实验、测试、决策、报告
@@ -45,7 +45,7 @@ docs/                  需求、架构、会议、实验、测试、决策、报
 
 ## 运行现有网站
 
-安装 Node.js 22（最低 20）后：
+先按 [视频工作台运行说明](docs/web-video-workflow.md) 准备阶段A环境并安装 `api/requirements.txt`，再安装Node.js 22（最低20）：
 
 ```sh
 npm start
@@ -61,9 +61,9 @@ npm start
 | 里程碑 | `#/progress` |
 | 团队 | `#/team` |
 
-当前工作台的摄像头只本地预览、不录制和上传；离页会释放摄像头。样例明确标注；语音朗读由浏览器/系统支持，不承诺离线。消息只在当前工作台内存中，离开或刷新清空，需要时先导出。
+工作台支持导入视频，或摄像头三秒倒计时录制、保存后人工裁剪；点击Translate才发送到本机ASL后端。结果可编辑确认后加入对话。临时媒体任务结束删除，文本服务内存15分钟过期；离页释放摄像头。消息在当前工作台内存中，离开或刷新清空，需要时先导出。
 
-部署仅使用 `dist/`。学校地址、Sites 和 localhost 是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
+只看网页用 `npm run web`。学校仅上传 `dist/` 只能提供静态页面，完整翻译需要Python后端与合适的HTTPS同源部署。学校地址、Sites和localhost是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
 
 ## 检查与记录
 

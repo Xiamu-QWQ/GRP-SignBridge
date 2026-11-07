@@ -13,7 +13,8 @@
 | 了解成员与待确认职责 | [团队名单](team-roster.md) |
 | 确定功能与验收 | [需求表](requirements.md) |
 | 理解整个仓库目录、文件职责与模块衔接 | [全仓代码架构](architecture.md) |
-| 接入视频预测 | [API 约定](api-contract.md) |
+| 运行视频导入、摄像头录制、人工裁剪与真实翻译 | [Web工作台](web-video-workflow.md)、[联调实测](testing/WEB-001-video-workflow.md) |
+| 接入视频预测 | [v2文字接口](video-translation-api.md)、[原v0.1标签草案](api-contract.md) |
 | 准备、核验及版本化数据 | [数据说明](../data/README.md)、[数据治理](data-governance.md) |
 | 建立日常ASL自采训练集 | [详细建库方案](dataset-plan.md)、[30条表达及标注模板](../data/continuous/README.md) |
 | 运行How2Sign日常表达测试 | [16段公开视频、原文及测试命令](../data/public/how2sign-daily/README.md) |

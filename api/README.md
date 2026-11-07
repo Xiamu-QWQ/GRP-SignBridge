@@ -1,11 +1,12 @@
-# 预测 API 工作区
+# 视频翻译API工作区
 
-新成员操作见 [算法/API 组指南](../docs/groups/ai-api.md)；负责应用侧的同学可同时参考 [Web 组指南](../docs/groups/web.md)。
+已实现v2完整ASL片段到英文服务，与最新dist工作台同源运行。入口 `npm start` 或模型环境 `python -m api.server`；静态预览改用 `npm run web`。
 
-本目录由 Web 组与算法/API 组共同确认边界。当前没有预测服务器；根目录 `server.mjs` 只提供静态网页预览。
+- [运行及数据生命周期](../docs/web-video-workflow.md)
+- [v2请求、状态、取消与响应](../docs/video-translation-api.md)
+- [生成的OpenAPI](../contracts/openapi-v2.json)
+- [跨组决策](../docs/decisions/DEC-002-web-video-workflow.md)
 
-先读 [API 契约](../docs/api-contract.md) 和 [OpenAPI 草案](../contracts/openapi.json)。首个实现 Issue 应确定技术栈、视频限制、可运行入口及客户端适配；采用 Python 或 Node 都必须保持契约与测试一致。
+`server.py`负责HTTP与请求限制，`jobs.py`负责单worker和临时任务，`video.py`负责真实裁剪，`schemas.py`定义响应。算法适配在 `recognition/service.py`，复用原Uni-Sign适配器。模型未ready返回503，不返回固定成功词；测试fixture明确标记example_only。
 
-建议把输入校验、视频处理、模型适配和 HTTP 响应分开。模型未就绪时返回清楚的不可用状态，不返回固定成功词。真实识别与 fixture 不能混淆。
-
-交付包括另一名成员能运行的服务、依赖和环境说明、适用的接口测试、失败处理及与 Web 联调结果。API 密钥仅由服务器环境提供，不放入前端或仓库。处理、日志和删除视频的方式按批准方案落实。
+原 [v0.1孤立词草案](../docs/api-contract.md) 未实现，其路径和schema保留，不与v2文字接口混用。Web组与算法/API组需共同复核接口与部署；参与者素材不进Git、日志或外部服务。

@@ -244,7 +244,12 @@ def load_pose_model(assets: Path, source: Path):
     return wholebody
 
 
-def extract_pose(video: Path, wholebody, maximum_duration: float, preview: Path | None):
+class InferenceCancelled(Exception):
+    """Cooperative cancellation between decoded frames (no partial translation)."""
+
+
+def extract_pose(video: Path, wholebody, maximum_duration: float, preview: Path | None,
+                 *, progress=None, cancelled=None):
     import cv2
     import numpy as np
 
@@ -265,6 +270,8 @@ def extract_pose(video: Path, wholebody, maximum_duration: float, preview: Path 
     index = 0
     try:
         while True:
+            if cancelled is not None and cancelled():
+                raise InferenceCancelled()
             ok, frame = capture.read()
             if not ok:
                 break
@@ -289,6 +296,8 @@ def extract_pose(video: Path, wholebody, maximum_duration: float, preview: Path 
                 best_score = quality
                 best_frame = frame.copy()
             index += 1
+            if progress is not None and (index % 8 == 0 or index == count):
+                progress(index, count)
             if index % 60 == 0:
                 print(f"  pose frames {index}/{count or '?'}", flush=True)
     finally:

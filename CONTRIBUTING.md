@@ -16,13 +16,13 @@ git switch develop
 
 ASL功能分支包含Git LFS管理的公开模型与视频，完整资产约2.65GB；运行算法前安装Git LFS并执行 `git lfs install`、`git lfs pull`。只查看代码时可用 `GIT_LFS_SKIP_SMUDGE=1 git clone ...` 跳过大文件，推理前再下载所需资产；指针文本不能代替模型或视频。运行环境和官方源码准备见 [阶段A说明](docs/stage-a-reproduction.md)。
 
-运行现有网站需要 Node.js 22（最低 20）：
+运行完整工作台需要 Node.js 22（最低 20）和已准备的阶段A模型环境，先按 [视频工作台说明](docs/web-video-workflow.md) 安装 API 依赖：
 
 ```sh
 npm start
 ```
 
-打开终端给出的 localhost 地址。现有网站不需要安装 npm 依赖；开发 API 或模型前先阅读 [API 边界](api/README.md) 和 [算法边界](recognition/README.md)。
+打开终端给出的 localhost 地址。仅预览静态网页用 `npm run web`，不需要模型环境或 npm 依赖；开发 API 或模型前先阅读 [API 边界](api/README.md) 和 [算法边界](recognition/README.md)。
 
 契约检查使用 Python 3.12（兼容 3.11+）：
 
