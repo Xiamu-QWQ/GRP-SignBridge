@@ -150,6 +150,8 @@ How2Sign 本身有 train/validation/test；上游 Uni-Sign 的现有 loader 没�
 
 ## 6 接口和模块交付
 
+用户提出接近摄像头连续低延迟展示后，当前官方源码核查及模块复用边界见 [Uni-Sign实时处理评估](unisign-realtime-review.md)。当前官方main与固定版本相同；摄像头姿态demo可参考，但官方文字demo仍先读取完整视频。本节流式模块为后续实现边界，不表示已有可用摄像头翻译服务。
+
 以下为待实现的组织方式，只随真实代码创建相应模块，不预先添加假模型或空服务：
 
 ```text

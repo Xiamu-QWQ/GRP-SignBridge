@@ -20,6 +20,7 @@
 | 测试包含完整语句的上下文段落 | [7段完整原片、8个连续段落和完整英文](../data/public/how2sign-context/README.md) |
 | 分析16段运行中的模型与切片问题 | [逐条错误分析](experiments/EXP-003-how2sign-daily-error-analysis.md) |
 | 对比完整8段结果及下一步优化 | [完整段落复核、单句对照与自采验证](experiments/EXP-005-context-full-review.md) |
+| 理解Uni-Sign并规划摄像头低延迟翻译 | [当前源码核查、可复用模块与持续处理设计](unisign-realtime-review.md) |
 | 保存测试用例和运行结果 | [测试记录](testing/README.md) |
 | 记录模型或 API 实验 | [实验记录](experiments/README.md) |
 | 准备导师会 | [会议记录](meetings/README.md) |
