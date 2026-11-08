@@ -12,7 +12,7 @@ cd signbridge
 npm start
 ```
 
-打开 `http://127.0.0.1:4173/#/studio`。模型后台加载一次，界面显示ready后可翻译。准备视频和录制不需要等待模型加载完成。启动失败到终端看实际原因，前端不会用固定词替代失败。
+推荐在仓库根目录用 `npm run studio` 自动打开 `http://127.0.0.1:4174/#/studio`，若已有本机服务会复用。原 `npm start` 仍默认使用 `http://127.0.0.1:4173/#/studio`。模型后台加载一次，界面显示ready后可翻译。准备视频和录制不需要等待模型加载完成。启动失败到终端看实际原因，前端不会用固定词替代失败。
 
 仅维护网页可运行 `npm run web`；此模式没有翻译服务，界面明确显示离线。两个模式默认占用同一端口，应关闭前一个再启动另一个。端口可用 `PORT` 调整。
 
@@ -27,13 +27,25 @@ npm start
 
 同一runtime一次只运行一个模型服务，文件锁防止另一进程清理正在使用的任务。不要启动多个Uvicorn workers。服务不包含自动下载、训练或云端模型调用。
 
+Windows PowerShell首次准备示例（尚未在Windows设备实测；需要已安装Python3.12、Node、Git与curl）：
+
+```powershell
+py -3.12 -m venv ..\runtime\unisign-stage-a\.venv
+..\runtime\unisign-stage-a\.venv\Scripts\python.exe -m pip install -r recognition/requirements-stage-a.txt -r api/requirements.txt
+..\runtime\unisign-stage-a\.venv\Scripts\python.exe -m recognition.stage_a prepare
+..\runtime\unisign-stage-a\.venv\Scripts\python.exe -m recognition.stage_a verify
+npm run studio
+```
+
+准备环境后用根目录 [test_videoSample/](../test_videoSample/README.md) 的可读标签视频试跑；首次clone先按README切到完整功能分支并拉取LFS文件。
+
 ## 两条用户流程
 
 **已有视频：**Import a video／拖放 → 完整预览 → 必要时Adjust trim → Translate video → 查看、编辑英文 → Add to conversation。超过30秒必须自行选择完整句子，不自动取最前面的30秒。
 
-**现场录制：**Record with camera → 浏览器摄像头权限 → 3、2、1倒计时 → 做完整ASL动作 → Save recording → 自动弹出裁剪窗口 → 滑杆或秒数确定起止 → Preview selection → Use this clip → Translate video → 结果确认。
+**现场录制：**Record with camera → 浏览器摄像头权限 → 本地预览、调整位置 → **Start recording** → 3、2、1倒计时 → 做完整ASL动作 → Save recording → 自动弹出裁剪窗口 → 滑杆或秒数确定起止 → Preview selection → Use this clip → Translate video → 结果确认。
 
-录制最长60秒，到时自动保存，之后选择不超过30秒的区间。只请求视频，不请求麦克风；现场预览用CSS镜像，保存和模型输入保持原始方向。选中片段使用contain完整展示，不裁掉画面两侧的手。取消、切换文字输入、离页和后台隐藏会停止现场摄像头；保存后也停止全部轨道。
+进入摄像头只显示预览，等待多久都不会自动录制；只有点击Start recording才开始三秒倒计时。录制最长60秒，到时自动保存，之后选择不超过30秒的区间。只请求视频，不请求麦克风；现场预览用CSS镜像，保存和模型输入保持原始方向。选中片段使用contain完整展示，不裁掉画面两侧的手。取消、切换文字输入、离页和后台隐藏会停止现场摄像头；保存后也停止全部轨道。
 
 短句应包含完整起落手动作，面部、上半身与双手保持入镜，一次尽量一名签者。裁剪是用户判断句界，当前没有自动断句或摄像头连续字幕。Text → Sign只保留原来的文字对话与待接入说明。
 

@@ -38,8 +38,17 @@ function fixture(overrides = {}) {
   return { capture, tick, track, stream, events, timers };
 }
 
-test('three full seconds elapse before any camera frames are recorded', async () => {
-  const f = fixture(); await f.capture.start();
+test('camera preview can remain open without starting a countdown or recording', async () => {
+  const f = fixture(); await f.capture.open(); f.tick(120000);
+  assert.equal(f.capture.state, 'preview');
+  assert.equal(f.timers.size, 0);
+  assert.equal(f.events.some(event => ['countdown', 'start', 'saved'].includes(event[0])), false);
+  f.capture.cancel();
+  assert.equal(f.track.stopped, true);
+});
+
+test('only an explicit Start recording action begins a three-second countdown', async () => {
+  const f = fixture(); await f.capture.open(); f.capture.start();
   assert.equal(f.capture.state, 'countdown');
   f.tick(2999); assert.equal(f.capture.recorder, undefined);
   f.tick(1); assert.deepEqual(f.events.find(event => event[0] === 'start'), ['start', 3000]);
@@ -49,8 +58,18 @@ test('three full seconds elapse before any camera frames are recorded', async ()
   assert.equal(f.timers.size, 0);
 });
 
+test('repeated Start clicks cannot create a second countdown or bypass camera preview', async () => {
+  const f = fixture(); f.capture.start();
+  assert.equal(f.capture.state, 'idle');
+  await f.capture.open(); f.capture.start(); f.capture.start();
+  assert.equal(f.timers.size, 1);
+  f.tick(3000);
+  assert.equal(f.events.filter(event => event[0] === 'start').length, 1);
+  f.capture.cancel();
+});
+
 test('cancelling during countdown releases the stream and never produces a recording', async () => {
-  const f = fixture(); await f.capture.start(); f.tick(1500); f.capture.cancel(); f.tick(4000);
+  const f = fixture(); await f.capture.open(); f.capture.start(); f.tick(1500); f.capture.cancel(); f.tick(4000);
   assert.equal(f.track.stopped, true);
   assert.equal(f.events.some(event => ['start', 'saved'].includes(event[0])), false);
 });
@@ -59,13 +78,13 @@ test('late camera permission after cancellation cannot leave a live track', asyn
   let resolve;
   const pending = new Promise(done => { resolve = done; });
   const f = fixture({ getMedia: () => pending });
-  const start = f.capture.start(); f.capture.cancel(); resolve(f.stream); await start;
+  const start = f.capture.open(); f.capture.cancel(); resolve(f.stream); await start;
   assert.equal(f.track.stopped, true);
   assert.equal(f.capture.state, 'idle');
 });
 
 test('cancelling an active recording discards its bytes and clears timers', async () => {
-  const f = fixture(); await f.capture.start(); f.tick(4000); f.capture.cancel();
+  const f = fixture(); await f.capture.open(); f.capture.start(); f.tick(4000); f.capture.cancel();
   assert.equal(f.track.stopped, true);
   assert.equal(f.events.some(event => event[0] === 'saved'), false);
   assert.equal(f.timers.size, 0);

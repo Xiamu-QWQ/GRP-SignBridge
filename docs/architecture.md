@@ -37,7 +37,7 @@ flowchart TD
 | `dist/js/home.js`、`project.js`、`pages.js` | 组员新版首页、项目、进度及团队内容 |
 | `dist/js/studio.js` | 对话、译文确认、文字输入、朗读及导出 |
 | `dist/js/video-flow.js` | 视频导入、预览、裁剪弹窗、上传、轮询、错误及结果审阅 |
-| `dist/js/capture.js` | 摄像头授权、三秒倒计时、录制、保存、取消、轨道释放 |
+| `dist/js/capture.js` | 摄像头授权、预览、手动开始后三秒倒计时、录制、保存、取消、轨道释放 |
 | `dist/*.css`、`dist/assets/` | 原蓝色主题、字体、素材；新增video-flow.css匹配现有风格 |
 | `api/server.py`、`schemas.py` | HTTP v2、请求限制、状态/响应校验、同源限制、静态网页 |
 | `api/jobs.py`、`video.py` | 单worker队列、独占runtime、取消/过期/文件清理、真实裁剪 |

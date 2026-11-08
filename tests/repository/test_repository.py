@@ -107,6 +107,18 @@ class PublicAssetChecks(unittest.TestCase):
         self.assertEqual(set(assets), {prefix + "samples/public.mp4"})
         self.assertTrue(CHECKER.check_path(prefix + "samples/participant.mp4", 100, set(assets)))
 
+    def test_root_sample_folder_allows_only_explicit_flat_mp4_entries(self):
+        import json
+        registry = {"dataset": "How2Sign", "sign_language": "ASL", "derived": [],
+                    "downloads": [dict(self.asset, path="Thank you very much.mp4", git_lfs=True)]}
+        assets = CHECKER.public_lfs_assets(json.dumps(registry).encode(), "test_videoSample/")
+        self.assertEqual(set(assets), {"test_videoSample/Thank you very much.mp4"})
+        self.assertTrue(CHECKER.check_path("test_videoSample/private.mp4", 100, set(assets)))
+        for invalid in ["../private.mp4", "raw/private.mp4", "/private.mp4", "weights.pth"]:
+            registry["downloads"][0]["path"] = invalid
+            with self.subTest(path=invalid), self.assertRaises(CHECKER.RepositoryError):
+                CHECKER.public_lfs_assets(json.dumps(registry).encode(), "test_videoSample/")
+
     def test_context_sources_require_registered_lfs_pointers(self):
         import json
         prefix = "data/public/how2sign-context/"

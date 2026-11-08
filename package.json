@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
+    "studio": "node scripts/open-studio.mjs",
     "web": "node scripts/serve-web.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs"

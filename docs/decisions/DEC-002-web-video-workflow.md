@@ -11,3 +11,5 @@
 采用原因：现有文件推理可直接复用；长驻模型避免每次重载，任务轮询能显示真实阶段并取消，手动裁剪符合用户当前要求，也能保留完整动作。单进程和同源部署便于团队复现；多用户、HTTPS反向代理和GPU加速以后根据实际部署单独验证。
 
 接口见 [v2说明](../video-translation-api.md)，运行见 [Web工作台](../web-video-workflow.md)，验证见 [WEB-001](../testing/WEB-001-video-workflow.md)。目标句尾1–3秒尚需实测，手动裁剪时间不包括在模型处理指标内；完整片段方案也不等同于连续流式字幕。
+
+2026-11-08用户明确修正摄像头交互：选择摄像头只进入预览，用户点击独立Start recording按钮才开始三秒倒计时。已按此修改，增加README顶部测试入口和 `npm run studio`；用户另授权根目录 `test_videoSample/` 存放只重命名的完整发布句子文件。复核见 [WEB-002](../testing/WEB-002-preview-and-labelled-samples.md)。

@@ -19,7 +19,7 @@ ASL功能分支包含Git LFS管理的公开模型与视频，完整资产约2.65
 运行完整工作台需要 Node.js 22（最低 20）和已准备的阶段A模型环境，先按 [视频工作台说明](docs/web-video-workflow.md) 安装 API 依赖：
 
 ```sh
-npm start
+npm run studio
 ```
 
 打开终端给出的 localhost 地址。仅预览静态网页用 `npm run web`，不需要模型环境或 npm 依赖；开发 API 或模型前先阅读 [API 边界](api/README.md) 和 [算法边界](recognition/README.md)。
@@ -82,6 +82,6 @@ python3 -m unittest discover -s tests/contracts -v
 - 适用检查完成，结果和失败证据可追溯；未运行写明原因。
 - 涉及数据/模型的运行记录包含代码、数据划分、模型、配置和 API 版本。
 - 至少一位其他组员复核；接口改动请使用方参与。
-- 不包含参与者影像、身份记录和凭据。用户授权的公开资产限于 `artifacts/stage-a/`、`data/public/how2sign-daily/`、`data/public/how2sign-context/`，二进制通过各自清单的Git LFS和锁定哈希检查；其他研究材料仍按数据规范保存。
+- 不包含参与者影像、身份记录和凭据。用户授权的公开资产限于 `artifacts/stage-a/`、`data/public/how2sign-daily/`、`data/public/how2sign-context/`、根目录 `test_videoSample/`，二进制通过各自清单的Git LFS和锁定哈希检查；其他研究材料仍按数据规范保存。
 
 平台强制分支保护的实际状态见 [管理状态](docs/repository-admin.md)。CI 通过不等于功能、语言准确性、研究伦理或课程验收全部通过。

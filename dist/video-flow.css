@@ -28,7 +28,8 @@
 .video-countdown>span{font-size:90px;font-weight:700;line-height:1}
 .video-countdown>p{font-size:15px}
 .video-record-controls{display:flex;align-items:center;gap:9px;margin-top:15px;flex-wrap:wrap}
-.video-record-clock{margin-right:auto;font-variant-numeric:tabular-nums;font-size:12px;color:#a33b4d}
+.video-record-clock{margin-right:auto;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.video-record-controls.is-recording .video-record-clock{color:#a33b4d}
 .video-selection{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .video-selection>div{flex:1;min-width:0}
 .video-selection .studio-small-label{display:block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}

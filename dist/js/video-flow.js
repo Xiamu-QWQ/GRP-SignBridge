@@ -8,7 +8,7 @@ export function renderVideoFlow() {
     <div class="video-service"><span class="video-service-dot" data-service-dot></span><span data-service-label>Connecting to translation service…</span><button type="button" class="studio-text-button" data-video-action="reconnect" hidden>Retry</button></div>
     <div class="video-sources" aria-label="Video source">
       <button class="video-source is-selected" type="button" data-video-action="choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg><span>Import a video<small>MP4, MOV or WebM</small></span><span aria-hidden="true">↗</span></button>
-      <button class="video-source" type="button" data-video-action="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="3"/><path d="m15 9 6-4v14l-6-4"/></svg><span>Record with camera<small>3-second countdown</small></span><span aria-hidden="true">↗</span></button>
+      <button class="video-source" type="button" data-video-action="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="3"/><path d="m15 9 6-4v14l-6-4"/></svg><span>Record with camera<small>Preview before recording</small></span><span aria-hidden="true">↗</span></button>
       <input type="file" data-video-file accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" aria-label="Import ASL video" hidden>
     </div>
     <div class="video-stage" data-drop-zone>
@@ -17,7 +17,7 @@ export function renderVideoFlow() {
       <div class="video-empty" data-video-empty><div class="video-viewfinder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="14"/><path d="M25 84V69a25 25 0 0 1 50 0v15M34 82V68m32 14V68M10 27V10h17m46 0h17v17M10 73v17h17m46 0h17V73"/></svg></div><h3>A few signs. A shared meaning.</h3><p>Drop a video here, or record a short sentence.<br>Keep your face, upper body and both hands in view.</p></div>
       <div class="video-countdown" data-video-countdown aria-live="assertive" hidden><span data-countdown-value>3</span><p>Get ready to sign</p></div>
     </div>
-    <div class="video-record-controls" data-record-controls hidden><span class="video-record-clock" data-record-clock></span><button type="button" class="studio-btn studio-btn-primary" data-video-action="save" hidden>■ Save recording</button><button type="button" class="studio-btn studio-btn-outline" data-video-action="cancel-record">Cancel</button></div>
+    <div class="video-record-controls" data-record-controls hidden><span class="video-record-clock" data-record-clock></span><button type="button" class="studio-btn studio-btn-primary" data-video-action="start-record" hidden>● Start recording</button><button type="button" class="studio-btn studio-btn-primary" data-video-action="save" hidden>■ Save recording</button><button type="button" class="studio-btn studio-btn-outline" data-video-action="cancel-record">Close camera</button></div>
     <div class="video-selection" data-video-selection hidden><div><span class="studio-small-label" data-video-name></span><strong data-video-range></strong></div><button type="button" class="studio-text-button" data-video-action="trim">✂ Adjust trim</button><button type="button" class="studio-text-button" data-video-action="remove">Remove</button></div>
     <div class="video-analyze-row"><button type="button" class="studio-btn studio-btn-primary" data-video-action="analyze" disabled>Translate video <span aria-hidden="true">→</span></button><span>One complete sentence · up to 30s</span></div>
     <p class="video-feedback" data-video-feedback role="status" aria-live="polite"></p>
@@ -36,7 +36,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   const trimVideo = $('[data-trim-preview]');
   const trimDialog = $('[data-trim-dialog]');
   let alive = true, selected = null, videoURL = null, modelReady = false;
-  let captureBusy = false, busy = false, jobID = null, generation = 0, mediaGeneration = 0;
+  let captureBusy = false, captureState = 'idle', busy = false, jobID = null, generation = 0, mediaGeneration = 0;
   let pollTimer, serviceTimer, requestAbort, submittedAt, modelText = '', statusText = '', trimStart = 0, trimEnd = 0;
   const feedback = (text, error = false) => {
     if (!alive) return;
@@ -47,9 +47,13 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     if (!alive) return;
     $('[data-video-action="analyze"]').disabled = busy || captureBusy || !modelReady || !selected ||
       !!validateTrim(selected.start, selected.end, selected.duration);
-    for (const name of ['choose', 'record', 'trim', 'remove']) {
+    for (const name of ['record', 'trim', 'remove']) {
       $('[data-video-action="'+name+'"]').disabled = busy || captureBusy;
     }
+    $('[data-video-action="choose"]').disabled = busy || !['idle', 'preview'].includes(captureState);
+    const cameraSelected = captureBusy || selected?.sourceType === 'recording';
+    $('[data-video-action="record"]').classList.toggle('is-selected', !!cameraSelected);
+    $('[data-video-action="choose"]').classList.toggle('is-selected', !cameraSelected);
   }
   async function jsonFetch(url, options = {}) {
     const response = await fetch(url, options);
@@ -92,9 +96,10 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     controls();
   }
   async function selectVideo(file, sourceType = 'upload', durationHint = null) {
-    if (busy || captureBusy) return;
+    if (busy || !['idle', 'preview'].includes(captureState)) return;
     if (!file || !file.size) return feedback('Choose a video containing a complete ASL sentence.', true);
     if (file.size > MAX_BYTES) return feedback('Choose a video smaller than 128 MiB.', true);
+    if (captureState === 'preview') capture.cancel();
     cancelJob();
     releaseVideo();
     const version = ++mediaGeneration;
@@ -174,15 +179,21 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   }
   function captureChanged(state, detail) {
     if (!alive) return;
+    captureState = state;
     captureBusy = state !== 'idle';
+    if (state === 'preview') feedback('Camera preview is ready. Adjust your position, then choose Start recording for the 3-second countdown.');
+    if (state === 'countdown') feedback('Recording starts after 3, 2, 1. Get ready to sign.');
     if (state === 'recording') feedback('Recording now. Finish your complete sentence, then choose Save recording.');
     $('[data-record-controls]').hidden = !captureBusy;
+    $('[data-record-controls]').classList.toggle('is-recording', state === 'recording');
     $('[data-video-countdown]').hidden = state !== 'countdown';
+    $('[data-video-action="start-record"]').hidden = state !== 'preview';
     $('[data-video-action="save"]').hidden = state !== 'recording';
-    const labels = { requesting: 'Waiting for camera permission…', countdown: 'Get ready…', recording: 'Recording', saving: 'Saving…' };
+    $('[data-video-action="cancel-record"]').textContent = ['requesting', 'preview'].includes(state) ? 'Close camera' : 'Cancel';
+    const labels = { requesting: 'Waiting for camera permission…', preview: 'Live preview · not recording', countdown: 'Get ready…', recording: 'Recording', saving: 'Saving…' };
     $('[data-record-clock]').textContent = state === 'recording' ? `● ${timeLabel(detail.elapsed)} / 1:00` : labels[state] || '';
     if (state === 'countdown') $('[data-countdown-value]').textContent = detail.remaining;
-    if (captureBusy) $('[data-video-badge]').textContent = state === 'recording' ? '● RECORDING' : 'CAMERA';
+    if (captureBusy) $('[data-video-badge]').textContent = state === 'recording' ? '● RECORDING' : state === 'preview' ? 'CAMERA PREVIEW' : 'CAMERA';
     else preview.srcObject = null;
     controls();
   }
@@ -207,9 +218,9 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     if (!captureDependencies.getMedia && (!isSecureContext || !navigator.mediaDevices?.getUserMedia || !globalThis.MediaRecorder)) {
       feedback('Camera recording needs HTTPS or localhost and a browser supporting MediaRecorder. You can import a video instead.', true); return;
     }
-    releaseVideo(); $('[data-video-result]').hidden = true;
-    feedback('Allow camera access. Recording begins after the 3-second countdown; no audio is captured.');
-    await capture.start();
+    cancelJob(); releaseVideo(); $('[data-video-result]').hidden = true;
+    feedback('Allow camera access to preview and adjust your position. Choose Start recording when you are ready; no audio is captured.');
+    await capture.open();
   }
   function finishJob() {
     busy = false; $('[data-job-spinner]').hidden = true;
@@ -292,10 +303,16 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     const button = event.target.closest('[data-video-action]');
     if (!button || button.disabled) return;
     switch (button.dataset.videoAction) {
-      case 'choose': $('[data-video-file]').click(); break;
+      case 'choose':
+        if (captureState === 'preview') { capture.cancel(); releaseVideo(); feedback('Choose an ASL video to import.'); }
+        $('[data-video-file]').click(); break;
       case 'record': record(); break;
+      case 'start-record': capture.start(); break;
       case 'save': capture.save(); break;
-      case 'cancel-record': capture.cancel(); releaseVideo(); feedback('Recording cancelled.'); break;
+      case 'cancel-record': {
+        const wasPreview = ['requesting', 'preview'].includes(captureState);
+        capture.cancel(); releaseVideo(); feedback(wasPreview ? 'Camera closed.' : 'Recording cancelled.'); break;
+      }
       case 'trim': openTrim(); break;
       case 'close-trim': trimDialog.close(); break;
       case 'preview-trim': trimVideo.currentTime = trimStart; trimVideo.play().catch(() => feedback('Preview playback was blocked. Use the video play button.')); break;
@@ -321,9 +338,9 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     }
   });
   on($('[data-video-file]'), 'change', event => { const file = event.target.files[0]; if (file) selectVideo(file); event.target.value = ''; });
-  on($('[data-drop-zone]'), 'dragover', event => { event.preventDefault(); if (!busy && !captureBusy) $('[data-drop-zone]').classList.add('is-dragover'); });
+  on($('[data-drop-zone]'), 'dragover', event => { event.preventDefault(); if (!busy && ['idle', 'preview'].includes(captureState)) $('[data-drop-zone]').classList.add('is-dragover'); });
   on($('[data-drop-zone]'), 'dragleave', () => $('[data-drop-zone]').classList.remove('is-dragover'));
-  on($('[data-drop-zone]'), 'drop', event => { event.preventDefault(); $('[data-drop-zone]').classList.remove('is-dragover'); if (!busy && !captureBusy) selectVideo(event.dataTransfer.files[0]); });
+  on($('[data-drop-zone]'), 'drop', event => { event.preventDefault(); $('[data-drop-zone]').classList.remove('is-dragover'); if (!busy && ['idle', 'preview'].includes(captureState)) selectVideo(event.dataTransfer.files[0]); });
   for (const [selector, field] of [['[data-trim-start]', 'start'], ['[data-start-number]', 'start'], ['[data-trim-end]', 'end'], ['[data-end-number]', 'end']]) {
     on($(selector), 'input', event => {
       if (field === 'start') trimStart = event.target.valueAsNumber; else trimEnd = event.target.valueAsNumber;

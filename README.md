@@ -1,5 +1,45 @@
 # GRP SignBridge
 
+## ▶ 视频转文字测试入口
+
+**在仓库根目录运行 `npm run studio`，自动打开 [ASL 视频测试工作台](http://127.0.0.1:4174/#/studio)。**
+
+> 当前完整测试版在 [`feat/asl-web-video-workflow` 分支](https://github.com/Xiamu-QWQ/GRP-SignBridge/tree/feat/asl-web-video-workflow)。localhost链接指向你自己的电脑，需要先启动服务；GitHub页面和学校静态网站不运行模型。
+
+已经准备好阶段A环境的组员：
+
+```sh
+git fetch origin
+git switch feat/asl-web-video-workflow
+git pull --ff-only
+git lfs pull
+npm run studio
+```
+
+保持启动终端打开。脚本会复用已运行的本机服务，避免重复加载模型；网页显示 **ASL translation ready** 后即可翻译。
+
+| 想测试什么 | 操作 |
+| --- | --- |
+| 导入现成样本 | 打开根目录 [test_videoSample/](test_videoSample/README.md)，按英文含义选择MP4 → Import a video → Translate video |
+| 现场录制 | Record with camera → 允许摄像头并调整位置（此时只预览）→ **Start recording** → 3秒倒计时 → Save recording → 裁剪完整动作 → Use this clip → Translate video |
+| 只看网页样式 | `npm run web`，打开 [静态预览](http://127.0.0.1:4173/#/studio)；此命令没有识别服务 |
+
+首次运行需要Node.js 20+、Git LFS、Python3.12和模型环境。macOS/Linux在仓库目录准备：
+
+```sh
+git lfs install
+git lfs pull
+python3.12 -m venv ../runtime/unisign-stage-a/.venv
+../runtime/unisign-stage-a/.venv/bin/python -m pip install -r recognition/requirements-stage-a.txt -r api/requirements.txt
+../runtime/unisign-stage-a/.venv/bin/python -m recognition.stage_a prepare
+../runtime/unisign-stage-a/.venv/bin/python -m recognition.stage_a verify
+npm run studio
+```
+
+完整模型/公开资产约2.65GB，首次准备需联网并留出环境空间。Windows及自定义Python路径见 [环境说明](docs/web-video-workflow.md)。录制最多60秒，选取单个完整句子≤30秒；样本文件名是原英文含义，识别结果仍需对照检查，不代表模型必然正确。
+
+---
+
 COMP2043 Software Engineering Group Project，Team202606。规划主线：**连续美国手语 ASL 视频 → 分段英文文字 → 用户确认**，首轮按约15秒延迟设计；技术路线见 [算法实施方案](docs/algorithm-plan.md)。原孤立词路径保留为基线，已有 v0.1 接口仍是标签契约，完整片段翻译已接入本机Web，自动连续断句/字幕尚未实现。目标词库为80词；实际支持范围以数据、模型和独立测试记录为准。
 
 仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
@@ -34,6 +74,7 @@ COMP2043 Software Engineering Group Project，Team202606。规划主线：**连�
 ```text
 dist/                  第一组：现有静态网站与工作台
 server.mjs             同源Web/API启动器；静态预览在scripts/serve-web.mjs
+test_videoSample/      按英文句义命名的公开ASL视频，直接导入工作台测试
 api/                   第一/三组：v2 HTTP、队列、裁剪、取消及临时媒体清理
 data/                  第二组：词表、清单、来源、划分和质检规范
 recognition/           第三组：ASL文件CLI、长驻模型适配；训练和自动连续处理待实现
@@ -61,7 +102,7 @@ npm start
 | 里程碑 | `#/progress` |
 | 团队 | `#/team` |
 
-工作台支持导入视频，或摄像头三秒倒计时录制、保存后人工裁剪；点击Translate才发送到本机ASL后端。结果可编辑确认后加入对话。临时媒体任务结束删除，文本服务内存15分钟过期；离页释放摄像头。消息在当前工作台内存中，离开或刷新清空，需要时先导出。
+工作台支持导入视频，或摄像头预览、手动开始后三秒倒计时录制、保存后人工裁剪；点击Translate才发送到本机ASL后端。结果可编辑确认后加入对话。临时媒体任务结束删除，文本服务内存15分钟过期；离页释放摄像头。消息在当前工作台内存中，离开或刷新清空，需要时先导出。
 
 只看网页用 `npm run web`。学校仅上传 `dist/` 只能提供静态页面，完整翻译需要Python后端与合适的HTTPS同源部署。学校地址、Sites和localhost是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
 

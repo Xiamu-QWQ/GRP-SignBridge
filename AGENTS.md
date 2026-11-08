@@ -14,3 +14,5 @@ This is the COMP2043 GRP Team202606 project. Read README.md, CONTRIBUTING.md and
 - Do not force-push shared branches, rewrite history, publish the private repository, invite unconfirmed usernames or trigger deployment as part of routine edits.
 
 The small team has limited weekly time. Prefer a clear module boundary, a small PR and reproducible evidence over additional process or infrastructure.
+
+On 2026-11-08 the user explicitly requested a root `test_videoSample/` folder of readable, labelled public ASL test videos. This narrow exception is registered in `test_videoSample/manifest.json`: unchanged published How2Sign sentence files, renamed by their original English meaning, with exact LFS paths and provider hashes. It does not permit participant footage or arbitrary new media in this folder.

@@ -30,7 +30,8 @@ test('export preserves multiline content and distinguishes reviewed ASL from typ
 test('initial UI does not present unimplemented recognition or media as usable', () => {
   const html = renderStudio();
   assert.match(html, /Sign video not connected/);
-  assert.match(html, /3-second countdown/);
+  assert.match(html, /Preview before recording/);
+  assert.match(html, /data-video-action="start-record" hidden/);
   assert.match(html, /data-trim-dialog/);
   assert.match(html, /only when you choose Translate/);
   assert.match(html, /aria-selected="true"/);

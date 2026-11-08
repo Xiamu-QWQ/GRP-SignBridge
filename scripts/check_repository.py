@@ -65,6 +65,7 @@ PUBLIC_REGISTRIES = {
     ASSET_LOCK: PUBLIC_BUNDLE,
     "data/public/how2sign-daily/manifest.json": "data/public/how2sign-daily/",
     "data/public/how2sign-context/manifest.json": "data/public/how2sign-context/",
+    "test_videoSample/manifest.json": "test_videoSample/",
 }
 _LFS_POINTER = re.compile(
     rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([1-9][0-9]*)\n"
@@ -82,7 +83,8 @@ def public_lfs_assets(content: bytes, bundle: str = PUBLIC_BUNDLE) -> dict[str, 
             if not item.get("git_lfs"):
                 continue
             path = PurePosixPath(item["path"])
-            if path.is_absolute() or ".." in path.parts or path.parts[0] not in {"assets", "samples"}:
+            allowed_location = (len(path.parts) == 1 and path.suffix == ".mp4") if bundle == "test_videoSample/" else path.parts[0] in {"assets", "samples"}
+            if path.is_absolute() or ".." in path.parts or not allowed_location:
                 raise ValueError("invalid public asset path")
             if not re.fullmatch("[0-9a-f]{64}", item["sha256"]) or not isinstance(item["size"], int) or item["size"] < 1:
                 raise ValueError("invalid public asset identity")

@@ -18,7 +18,7 @@ export class CaptureSession {
     this.state = 'idle';
   }
   emit(state, detail = {}) { this.state = state; this.changed(state, detail); }
-  async start() {
+  async open() {
     if (this.state !== 'idle') return;
     const version = ++this.version;
     this.emit('requesting');
@@ -34,16 +34,21 @@ export class CaptureSession {
       }, { once: true });
       await this.preview(stream);
       if (version !== this.version) return;
-      let remaining = 3;
-      this.emit('countdown', { remaining });
-      this.timer = this.clock.every(() => {
-        if (--remaining > 0) this.emit('countdown', { remaining });
-        else { this.clock.clear(this.timer); this.timer = null; this.record(version); }
-      }, 1000);
+      this.emit('preview');
     } catch (error) {
       if (version !== this.version) return;
       this.cancel(); this.failed(error);
     }
+  }
+  start() {
+    if (this.state !== 'preview' || !this.stream) return;
+    const version = this.version;
+    let remaining = 3;
+    this.emit('countdown', { remaining });
+    this.timer = this.clock.every(() => {
+      if (--remaining > 0) this.emit('countdown', { remaining });
+      else { this.clock.clear(this.timer); this.timer = null; this.record(version); }
+    }, 1000);
   }
   record(version) {
     try {

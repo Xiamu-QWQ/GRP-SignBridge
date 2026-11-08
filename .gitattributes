@@ -45,3 +45,19 @@ data/public/how2sign-context/samples/paragraphs/C004.mp4 filter=lfs diff=lfs mer
 data/public/how2sign-context/samples/paragraphs/C005.mp4 filter=lfs diff=lfs merge=lfs -text
 data/public/how2sign-context/samples/paragraphs/C006.mp4 filter=lfs diff=lfs merge=lfs -text
 data/public/how2sign-context/samples/paragraphs/C007.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# User-authorized readable How2Sign sample folder, 2026-11-08.
+"test_videoSample/Hi, this is Sean Hobson.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Hi, I'm Jeanette Welker.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/My name is Dr. Art Bowler.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Thank you very much.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Thank you for listening.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Stay safe, and we'll see you next time.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/You ready to give it a try.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Let's do that one more time.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Let's go over there.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/How do you feel about yourself.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/What kind of jobs have you had before.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/Can you show us some sit-ups, please.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/I am not doing that again.mp4" filter=lfs diff=lfs merge=lfs -text
+"test_videoSample/The water should be warm not cold, not hot.mp4" filter=lfs diff=lfs merge=lfs -text
