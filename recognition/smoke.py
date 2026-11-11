@@ -18,7 +18,7 @@ from recognition.unisign_adapter import read_sample_manifest, require_external_r
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def request(port, method, path, body=None, headers=None):
+def request(port, method, path, body=None, headers=None, *, decode_json=True):
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=15)
     try:
         connection.request(method, path, body=body, headers=headers or {})
@@ -26,7 +26,7 @@ def request(port, method, path, body=None, headers=None):
         payload = response.read()
         if not 200 <= response.status < 300:
             raise RuntimeError(f"Local API returned HTTP {response.status}: {payload[:300].decode(errors='replace')}")
-        return json.loads(payload)
+        return json.loads(payload) if decode_json else payload
     finally:
         connection.close()
 
@@ -108,7 +108,13 @@ def main(argv=None):
             if time.monotonic() > deadline:
                 raise TimeoutError("Model startup timed out. See the server log and npm run doctor.")
             time.sleep(.5)
-        print("Model ready. Submitting the complete public ASL sample…", flush=True)
+        web_files = ["index.html", "js/app.js", "js/studio.js", "js/video-flow.js", "js/capture.js", "video-flow.css"]
+        for relative in web_files:
+            served = request(args.port, "GET", "/" if relative == "index.html" else "/" + relative, decode_json=False)
+            if served != (ROOT / "dist" / relative).read_bytes():
+                raise ValueError(f"The server is serving another web version: {relative}. Use a free PORT for this checkout.")
+        report["web_files_verified"] = web_files
+        print("Model and current web assets ready. Submitting the complete public ASL sample…", flush=True)
         body, headers = multipart(sample)
         started = time.perf_counter()
         job = request(args.port, "POST", "/api/v2/translations", body, headers)
