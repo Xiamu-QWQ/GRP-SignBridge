@@ -36,6 +36,13 @@ def read_lock():
     return lock
 
 
+def full_frame_counts(samples):
+    counts = [sample.get("video", {}).get("frames", sample.get("frames", 0)) for sample in samples]
+    if not counts or not all(type(count) is int and count > 0 for count in counts):
+        raise ValueError("Full-frame samples need verified positive frame counts")
+    return counts
+
+
 def prepare(runtime: Path, assets: Path, lock: dict):
     runtime.mkdir(parents=True, exist_ok=True)
     assets.mkdir(parents=True, exist_ok=True)
@@ -127,9 +134,7 @@ def infer(args, runtime: Path, assets: Path, lock: dict):
     if args.limit is not None:
         samples = samples[:args.limit]
     if require_full_frames:
-        counts = [sample.get("video", {}).get("frames", 0) for sample in samples]
-        if not all(isinstance(count, int) and count > 0 for count in counts):
-            raise ValueError("Full-frame context samples need verified frame counts")
+        counts = full_frame_counts(samples)
         if max(counts) > args.max_frames:
             raise ValueError(f"This context collection requires all frames; select --max-frames {MAX_FRAME_LIMIT} instead of sampling")
     verify_assets(assets, lock, samples)

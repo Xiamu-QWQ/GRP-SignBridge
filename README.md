@@ -1,42 +1,33 @@
 # GRP SignBridge
 
-## ▶ 视频转文字测试入口
+## ▶ 完整功能：前端＋后端＋ASL模型
 
-**在仓库根目录运行 `npm run studio`，自动打开 [ASL 视频测试工作台](http://127.0.0.1:4174/#/studio)。**
-
-> 当前完整测试版在 [`feat/asl-web-video-workflow` 分支](https://github.com/Xiamu-QWQ/GRP-SignBridge/tree/feat/asl-web-video-workflow)。localhost链接指向你自己的电脑，需要先启动服务；GitHub页面和学校静态网站不运行模型。
-
-已经准备好阶段A环境的组员：
+**组员请直接克隆这个完整功能分支：**
 
 ```sh
-git fetch origin
-git switch feat/asl-web-video-workflow
-git pull --ff-only
-git lfs pull
+git clone --branch feat/asl-web-video-workflow --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+cd GRP-SignBridge
+npm run setup
 npm run studio
 ```
 
-保持启动终端打开。脚本会复用已运行的本机服务，避免重复加载模型；网页显示 **ASL translation ready** 后即可翻译。
+**[打开本机视频转文字工作台](http://127.0.0.1:4174/#/studio)** · [新电脑完整安装指南](docs/team-quickstart.md) · [整体架构图](docs/architecture.md) · [14段日常ASL测试视频](test_videoSample/README.md)
 
-| 想测试什么 | 操作 |
+首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
+
+> 完整版本目前在 `feat/asl-web-video-workflow`。默认 `main` 仍是学校静态网站版本。localhost指你自己的电脑；先启动服务，再打开链接。GitHub和学校只上传dist均不会运行Python模型。
+
+| 命令／测试 | 行为 |
 | --- | --- |
-| 导入现成样本 | 打开根目录 [test_videoSample/](test_videoSample/README.md)，按英文含义选择MP4 → Import a video → Translate video |
-| 现场录制 | Record with camera → 允许摄像头并调整位置（此时只预览）→ **Start recording** → 3秒倒计时 → Save recording → 裁剪完整动作 → Use this clip → Translate video |
-| 只看网页样式 | `npm run web`，打开 [静态预览](http://127.0.0.1:4173/#/studio)；此命令没有识别服务 |
+| `npm run setup` | 首次安装完整环境；模型和测试资源使用仓库固定版本 |
+| `npm run doctor` | 检查Python版本、模型/API依赖、模型哈希、固定源码和FFmpeg |
+| `npm run test:local` | 自动启动本机后端（或复用已有服务），用真实公开ASL视频验证完整英文输出；检查后关闭自己启动的临时服务 |
+| `npm run studio` | 启动完整Web/API，自动打开浏览器；保持终端运行 |
+| 导入视频 | Import a video → 根目录 `test_videoSample/` 选择按英文含义命名的MP4 → Translate video |
+| 摄像头 | Record with camera → 预览调整位置 → **Start recording** → 3秒倒计时 → Save recording → 裁剪 → Use this clip → Translate video |
+| `npm run web` | 只预览静态网页，地址4173；没有识别服务 |
 
-首次运行需要Node.js 20+、Git LFS、Python3.12和模型环境。macOS/Linux在仓库目录准备：
-
-```sh
-git lfs install
-git lfs pull
-python3.12 -m venv ../runtime/unisign-stage-a/.venv
-../runtime/unisign-stage-a/.venv/bin/python -m pip install -r recognition/requirements-stage-a.txt -r api/requirements.txt
-../runtime/unisign-stage-a/.venv/bin/python -m recognition.stage_a prepare
-../runtime/unisign-stage-a/.venv/bin/python -m recognition.stage_a verify
-npm run studio
-```
-
-完整模型/公开资产约2.65GB，首次准备需联网并留出环境空间。Windows及自定义Python路径见 [环境说明](docs/web-video-workflow.md)。录制最多60秒，选取单个完整句子≤30秒；样本文件名是原英文含义，识别结果仍需对照检查，不代表模型必然正确。
+首次功能资源约1.4GB，建议预留10GB以上空闲空间；完整历史公开语料约2.66GB，可另用 `git lfs pull` 拉齐。当前默认CPU推理，录制最多60秒，分析完整句子≤30秒。macOS已实测；Windows/Linux安装分支和路径已提供，实际设备仍需复核。
 
 ---
 

@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const runtime = process.env.SIGNBRIDGE_RUNTIME || resolve(root, '../runtime/unisign-stage-a');
 const python = process.env.SIGNBRIDGE_PYTHON || resolve(runtime, process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python');
 if (!existsSync(python)) {
-  console.error('Inference environment not found. Follow docs/web-video-workflow.md or set SIGNBRIDGE_PYTHON. Use npm run web for a static preview.');
+  console.error('Inference environment not found. Run npm run setup first; then npm run doctor. See docs/team-quickstart.md or set SIGNBRIDGE_PYTHON for a prepared environment.');
   process.exit(1);
 }
 const child = spawn(python, ['-m', 'api.server'], {

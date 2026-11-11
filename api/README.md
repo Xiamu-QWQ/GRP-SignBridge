@@ -1,5 +1,7 @@
 # 视频翻译API工作区
 
+新电脑先按 [完整组员指南](../docs/team-quickstart.md) 执行 `npm run setup`，再用 `npm run doctor` 和 `npm run test:local` 检查。
+
 已实现v2完整ASL片段到英文服务，与最新dist工作台同源运行。入口 `npm start` 或模型环境 `python -m api.server`；静态预览改用 `npm run web`。
 
 - [运行及数据生命周期](../docs/web-video-workflow.md)

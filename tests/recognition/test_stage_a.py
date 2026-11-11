@@ -111,6 +111,13 @@ class PublicManifestBoundary(unittest.TestCase):
 
 
 class ContextFrameBudget(unittest.TestCase):
+    def test_full_frame_counts_support_both_published_manifest_shapes(self):
+        from recognition.stage_a import full_frame_counts
+        self.assertEqual(full_frame_counts([{"video": {"frames": 611}}, {"frames": 42}]), [611, 42])
+        for samples in [[], [{}], [{"frames": True}], [{"frames": 0}]]:
+            with self.subTest(samples=samples), self.assertRaises(ValueError):
+                full_frame_counts(samples)
+
     def test_context_cli_accepts_1024_and_preserves_all_611_frames(self):
         from recognition.stage_a import main
         with patch("recognition.stage_a.infer", return_value=0) as infer:

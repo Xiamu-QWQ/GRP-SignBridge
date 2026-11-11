@@ -4,6 +4,7 @@
 
 | 需要做什么 | 入口 |
 | --- | --- |
+| 组员新电脑从GitHub运行完整前后端与模型 | [完整安装与自检](team-quickstart.md)、[独立环境复现记录](testing/WEB-003-team-reproduction.md) |
 | 查看里程碑和首轮任务 | [项目计划](project-plan.md) |
 | 实现连续ASL视频到文字及15秒级输出 | [算法实施方案](algorithm-plan.md)、[路线与跨组影响](decisions/DEC-001-continuous-asl-route.md) |
 | 运行阶段A ASL文件推理与查看实测结果 | [复现说明](stage-a-reproduction.md)、[EXP-001](experiments/EXP-001-asl-stage-a.md) |

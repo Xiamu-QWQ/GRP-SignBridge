@@ -1,6 +1,8 @@
 # SignBridge 代码仓库与系统架构
 
-2026-11-07状态：组员最新蓝色 `dist/` 已与本地ASL推理接通。网页支持导入视频，以及三秒倒计时录制、保存、人工裁剪和译文确认。自动连续断句、无停顿字幕、自采训练尚未实现。原文件CLI继续可独立运行。
+2026-11-11状态：组员最新蓝色 `dist/` 已与本地ASL推理接通。网页支持导入视频，以及摄像头预览、手动开始后三秒倒计时录制、保存、人工裁剪和译文确认。自动连续断句、无停顿字幕、自采训练尚未实现。原文件CLI继续可独立运行。
+
+完整新电脑准备、自检及真实API检查见 [组员运行指南](team-quickstart.md)。`npm run setup` 重建仓外环境；`npm run doctor` 检查依赖、源码与资源；`npm run test:local` 验证实际视频输出。
 
 ## 全仓模块关系
 
@@ -30,7 +32,10 @@ flowchart TD
 
 | 文件／目录 | 具体职责与当前边界 |
 | --- | --- |
-| `package.json`、`server.mjs` | 启动仓外Python环境中的同源Web/API服务 |
+| `package.json`、`server.mjs` | setup/doctor/test:local/studio入口；启动仓外Python环境中的同源Web/API服务 |
+| `scripts/runtime.mjs`、`team_runtime.py` | 自动选择Python3.12、建立隔离环境、安装依赖及拉取固定资源 |
+| `requirements-runtime.txt` | 合并模型和HTTP依赖的安装入口 |
+| `recognition/readiness.py`、`smoke.py` | 环境/资源自检及完整公开视频到真实英文的HTTP功能检查 |
 | `scripts/serve-web.mjs` | 仅静态预览，无模型和预测接口 |
 | `dist/index.html` | 页面外壳、导航、主容器和CSS/JS入口 |
 | `dist/js/app.js` | Hash路由、动态加载、页面生命周期、提示及显示偏好 |

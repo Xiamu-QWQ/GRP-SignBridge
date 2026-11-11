@@ -1,6 +1,5 @@
 # Actual stage-A environment: Python 3.12, macOS arm64, 2026-11-04.
 # Install these into a dedicated environment, not the web/dev environment.
-WARNING: The directory '/Users/xiamu/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
 certifi==2026.10.23
 charset-normalizer==3.5.2
 coloredlogs==15.0.1

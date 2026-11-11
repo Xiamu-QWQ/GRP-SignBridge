@@ -1,5 +1,7 @@
 # 核心算法工作区
 
+新电脑运行完整Web/API与模型，使用 [组员安装指南](../docs/team-quickstart.md)：`npm run setup`、`npm run doctor`、`npm run test:local`。固定源码由准备脚本重建，不需要组长的本地路径或环境副本。
+
 建分支、同步、提交及推送的具体操作见 [算法/API 组指南](../docs/groups/ai-api.md)。
 
 已选定的算法执行基线为 RTMW＋Uni-Sign Pose 的 How2Sign ASL权重，面向连续视频到英文句子及约15秒级输出；完整设计见 [算法实施方案](../docs/algorithm-plan.md)。阶段A已实现并运行本地文件推理CLI，使用三个公开How2Sign训练样本，见 [代码流程图解](../docs/code-flow.md)、[复现说明](../docs/stage-a-reproduction.md) 和 [实际实验](../docs/experiments/EXP-001-asl-stage-a.md)。连续缓冲、模型适配和Web预测服务尚未实现，15秒目标未验收。公开模型及三个样本已按用户要求保存到 [artifacts/stage-a](../artifacts/stage-a/README.md)，二进制使用Git LFS。
