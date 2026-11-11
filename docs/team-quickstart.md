@@ -66,7 +66,7 @@ $env:SIGNBRIDGE_SETUP_PYTHON = 'C:\path\to\Python312\python.exe'
 npm run setup
 ```
 
-Windows/Linux的路径和CPU安装流程已实现，但没有在对应实体设备完成整模型复现；当前本机验证范围和新克隆证据见 [交付记录](testing/WEB-003-team-reproduction.md)。
+Windows/Linux的路径和CPU安装流程已实现，但没有在对应实体设备完成整模型复现；已在同一台macOS电脑的新克隆和全新环境完成真实HTTP输出，验证范围和证据见 [交付记录](testing/WEB-003-team-reproduction.md)。
 
 ## 仓库与部署边界
 
