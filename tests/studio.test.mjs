@@ -34,8 +34,8 @@ test('initial UI does not present unimplemented recognition or media as usable',
   assert.match(html, /data-video-action="start-record" hidden/);
   assert.match(html, /data-trim-dialog/);
   assert.match(html, /only when you start analysis/);
-  assert.match(html, /name="signbridge-mode" value="sentence" checked/);
-  assert.match(html, /name="signbridge-mode" value="vocabulary"/);
+  assert.doesNotMatch(html, /signbridge-mode|Recognition mode/);
+  assert.equal((html.match(/data-video-action="analyze"/g) || []).length, 1);
   assert.match(html, /aria-selected="true"/);
   assert.match(html, /data-video-preview[^>]*hidden/);
   assert.doesNotMatch(html, /SCRIPTED SAMPLE/);

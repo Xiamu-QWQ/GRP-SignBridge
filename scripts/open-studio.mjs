@@ -12,11 +12,13 @@ const noOpen = process.argv.includes('--no-open');
 async function runningService() {
   try {
     const response = await fetch(`${base}/api/v2/status`, { signal: AbortSignal.timeout(1500) });
-    if (!response.ok) return false;
+    if (!response.ok) return null;
     const status = await response.json();
-    return status.api_version === '2.1.0' && status.sign_language === 'ASL' && status.example_only === false;
-  } catch { return false; }
+    return status.sign_language === 'ASL' && status.example_only === false ? status : null;
+  } catch { return null; }
 }
+
+const supportsStudio = status => status?.api_version === '2.2.0' && status.default_mode === 'auto';
 
 function openStudio() {
   console.log(`\nSignBridge video test: ${url}\nImport labelled samples from test_videoSample/, or open the camera and choose Start recording.\n`);
@@ -28,7 +30,11 @@ function openStudio() {
   browser.unref();
 }
 
-if (await runningService()) {
+const existing = await runningService();
+if (existing && !supportsStudio(existing)) {
+  console.error(`Stop the older SignBridge server on port ${port}, then run npm run studio to load automatic recognition.`);
+  process.exitCode = 1;
+} else if (existing) {
   console.log('Using the running local ASL service.');
   openStudio();
 } else {
@@ -41,7 +47,7 @@ if (await runningService()) {
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.kill(signal));
   const deadline = Date.now() + 20000;
   while (!exited && Date.now() < deadline) {
-    if (await runningService()) { openStudio(); break; }
+    if (supportsStudio(await runningService())) { openStudio(); break; }
     await new Promise(resolve => setTimeout(resolve, 250));
   }
   if (!exited && Date.now() >= deadline) console.error('The server is still starting. See the logs above and docs/web-video-workflow.md.');

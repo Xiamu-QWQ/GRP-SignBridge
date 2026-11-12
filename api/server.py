@@ -63,7 +63,7 @@ def create_app(engine=None, runtime=None, prepare=None):
         finally:
             await run_in_threadpool(manager.close)
 
-    app = FastAPI(title="SignBridge ASL Video Translation", version="2.1.0", lifespan=lifespan)
+    app = FastAPI(title="SignBridge ASL Video Translation", version="2.2.0", lifespan=lifespan)
     app.add_middleware(UploadLimit)
 
     @app.middleware("http")
@@ -84,7 +84,7 @@ def create_app(engine=None, runtime=None, prepare=None):
 
     @app.post("/api/v2/translations", status_code=202, response_model=TranslationJob)
     async def submit(video: UploadFile = File(...), start_ms: float = Form(...),
-                     end_ms: float = Form(...), source_type: str = Form("upload"), mode: Mode = Form("sentence")):
+                     end_ms: float = Form(...), source_type: str = Form("upload"), mode: Mode = Form("auto")):
         try:
             validate_range(start_ms, end_ms)
         except ValueError as error:

@@ -41,6 +41,8 @@ npm run studio
 
 ## 两条用户流程
 
+文件导入和摄像头录制都使用同一个 **Translate video** 按钮。后台按完整动作自动返回项目表达或句子译文，原有 `?mode=vocabulary` 网页链接也会进入统一工作台。[模型安装与混合视频实测](project-vocabulary.md)
+
 **已有视频：**Import a video／拖放 → 完整预览 → 必要时Adjust trim → Translate video → 查看、编辑英文 → Add to conversation。超过30秒必须自行选择完整句子，不自动取最前面的30秒。
 
 **现场录制：**Record with camera → 浏览器摄像头权限 → 本地预览、调整位置 → **Start recording** → 3、2、1倒计时 → 做完整ASL动作 → Save recording → 自动弹出裁剪窗口 → 滑杆或秒数确定起止 → Preview selection → Use this clip → Translate video → 结果确认。

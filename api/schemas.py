@@ -2,8 +2,8 @@
 from typing import Literal
 from pydantic import BaseModel
 
-Mode = Literal["sentence", "vocabulary"]
-Version = Literal["2.1.0"]
+Mode = Literal["auto", "sentence", "vocabulary"]
+Version = Literal["2.2.0"]
 
 
 class Selection(BaseModel):
@@ -96,6 +96,7 @@ class VocabularyStatus(BaseModel):
 
 class ServiceStatus(BaseModel):
     api_version: Version
+    default_mode: Literal["auto"]
     vocabulary: VocabularyStatus
     state: Literal["loading", "ready", "failed"]
     error: str | None

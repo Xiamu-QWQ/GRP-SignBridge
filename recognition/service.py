@@ -10,6 +10,18 @@ from recognition.unisign_adapter import (
     sha256_file, translate, verify_assets, verify_upstream,
 )
 
+# Calibrated on signer-held-out development predictions, WLASL dev negatives
+# and How2Sign sentences. Each bound clears the largest eligible false match
+# on that axis; the head's own two acceptance thresholds must also pass.
+AUTO_STRONG_MARGIN = 0.25
+AUTO_STRONG_SIMILARITY = 0.55
+
+
+def strong_expression_match(prediction):
+    return prediction["decision"] == "recognized" and (
+        prediction["margin"] >= AUTO_STRONG_MARGIN or prediction["similarity"] >= AUTO_STRONG_SIMILARITY
+    )
+
 
 class ASLEngine:
     example_only = False
@@ -41,10 +53,10 @@ class ASLEngine:
             except Exception:
                 logging.getLogger(__name__).exception("Could not load the optional ASL vocabulary model")
 
-    def infer(self, clip, progress, cancelled, mode="sentence"):
+    def infer(self, clip, progress, cancelled, mode="auto"):
         if cancelled():
             raise InferenceCancelled()
-        if mode not in ("sentence", "vocabulary"):
+        if mode not in ("auto", "sentence", "vocabulary"):
             raise ValueError("Unknown recognition mode.")
         if mode == "vocabulary" and not self.vocabulary_status["available"]:
             raise ValueError("Project vocabulary is unavailable on this computer.")
@@ -60,27 +72,33 @@ class ASLEngine:
         pose_seconds = time.perf_counter() - started
         if cancelled():
             raise InferenceCancelled()
-        progress("recognizing" if mode == "vocabulary" else "translating", pose_info["frames"], pose_info["frames"])
         started = time.perf_counter()
-        if mode == "vocabulary":
+        frames = pose_info["frames"]
+        result = None
+        if mode != "sentence" and self.vocabulary_status["available"]:
+            progress("recognizing", frames, frames)
             prediction = self.word_head.predict(self.word_encoder.features(inputs))
-            text = prediction["text"]
-            result = {"model": "Uni-Sign WLASL · project vocabulary", "model_revision": self.vocabulary_status["revision"],
-                      "decision": prediction["decision"], "label_id": prediction["label_id"], "token_count": 0,
-                      "warnings": [] if prediction["decision"] == "recognized" else
-                                  ["No supported expression matched reliably. Try one complete sign again."]}
-        else:
+            if mode == "vocabulary" or strong_expression_match(prediction):
+                result = {"model": "Uni-Sign WLASL · project vocabulary", "model_revision": self.vocabulary_status["revision"],
+                          "text": prediction["text"], "decision": prediction["decision"],
+                          "label_id": prediction["label_id"], "token_count": 0,
+                          "warnings": [] if prediction["decision"] == "recognized" else
+                                      ["No supported expression matched reliably. Try one complete sign again."]}
+        if result is None:
+            if cancelled():
+                raise InferenceCancelled()
+            progress("translating", frames, frames)
             text, tokens = translate(self.model, self.device, self.dtype, inputs, beams=4, maximum_tokens=256)
             if not text:
                 raise ValueError("The model returned no text. Check the complete action and try again.")
             result = {"model": "Uni-Sign How2Sign pose-only", "model_revision": self.lock["checkpoint"]["sha256"],
-                      "decision": "translated", "label_id": None, "token_count": len(tokens),
+                      "text": text, "decision": "translated", "label_id": None, "token_count": len(tokens),
                       "warnings": ["Machine translation: review meaning, negation, names and numbers before use."]}
         generation_seconds = time.perf_counter() - started
         if cancelled():
             raise InferenceCancelled()
         return {
-            "text": text, "sign_language": "ASL", "text_language": "en",
+            "sign_language": "ASL", "text_language": "en",
             **result, "example_only": False,
             "device": str(self.device), "frames": pose_info["frames"],
             "selected_frames": preparation["selected_frames"],

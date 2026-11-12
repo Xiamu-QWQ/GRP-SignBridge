@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SignBridge ASL Video Translation",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "paths": {
     "/api/v2/status": {
@@ -161,11 +161,12 @@
           "mode": {
             "type": "string",
             "enum": [
+              "auto",
               "sentence",
               "vocabulary"
             ],
             "title": "Mode",
-            "default": "sentence"
+            "default": "auto"
           }
         },
         "type": "object",
@@ -343,8 +344,13 @@
         "properties": {
           "api_version": {
             "type": "string",
-            "const": "2.1.0",
+            "const": "2.2.0",
             "title": "Api Version"
+          },
+          "default_mode": {
+            "type": "string",
+            "const": "auto",
+            "title": "Default Mode"
           },
           "vocabulary": {
             "$ref": "#/components/schemas/VocabularyStatus"
@@ -393,6 +399,7 @@
         "type": "object",
         "required": [
           "api_version",
+          "default_mode",
           "vocabulary",
           "state",
           "error",
@@ -441,12 +448,13 @@
         "properties": {
           "api_version": {
             "type": "string",
-            "const": "2.1.0",
+            "const": "2.2.0",
             "title": "Api Version"
           },
           "mode": {
             "type": "string",
             "enum": [
+              "auto",
               "sentence",
               "vocabulary"
             ],

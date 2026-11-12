@@ -27,7 +27,7 @@ class FixtureEngine:
     def warmup(self):
         self.loaded += 1
 
-    def infer(self, clip, progress, cancelled, mode="sentence"):
+    def infer(self, clip, progress, cancelled, mode="auto"):
         self.entered.set()
         progress('extracting', 8, 16)
         while self.hold:
@@ -104,7 +104,8 @@ class VideoAPITests(unittest.TestCase):
 
     def test_optional_vocabulary_never_falls_back_to_a_sentence_or_an_invented_word(self):
         self.assertEqual(self.submit(mode='vocabulary').status_code, 503)
-        self.assertEqual(self.submit().json()['mode'], 'sentence')
+        self.assertEqual(self.submit().json()['mode'], 'auto')
+        self.assertEqual(self.submit(mode='sentence').json()['mode'], 'sentence')
         self.engine.vocabulary_status['available'] = True
         job = self.terminal(self.submit(mode='vocabulary').json()['id'])
         self.assertEqual(job['mode'], 'vocabulary')

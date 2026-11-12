@@ -13,7 +13,7 @@ npm run setup
 npm run studio
 ```
 
-以上命令适用于macOS/Linux终端及Windows PowerShell，启动器会选取各平台的Python路径。网页地址：[http://127.0.0.1:4174/#/studio](http://127.0.0.1:4174/#/studio)。看到ASL translation ready后即可翻译；保持启动终端打开。
+以上命令适用于macOS/Linux终端及Windows PowerShell，启动器会选取各平台的Python路径。网页地址：[http://127.0.0.1:4174/#/studio](http://127.0.0.1:4174/#/studio)。工作台就绪后，使用 Translate video 处理自采动作或公开句子。运行期间保持终端打开。
 
 `setup`会创建仓外 `../runtime/unisign-stage-a/.venv`，从 [统一依赖入口](../requirements-runtime.txt) 安装模型和HTTP依赖，拉取 `artifacts/stage-a/` 与 `test_videoSample/` 的Git LFS资源，克隆固定Uni-Sign commit并检查模型/样本哈希。已有环境可以重复执行；非Python3.12或不完整的环境会保留原状并报错。
 

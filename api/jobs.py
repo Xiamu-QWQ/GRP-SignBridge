@@ -59,7 +59,7 @@ class JobManager:
     def status(self):
         with self.lock:
             self._clean_expired()
-            return {"api_version": "2.1.0", "state": self.state, "error": self.error,
+            return {"api_version": "2.2.0", "default_mode": "auto", "state": self.state, "error": self.error,
                     "vocabulary": self.engine.vocabulary_status,
                     "model": "Uni-Sign How2Sign pose-only", "sign_language": "ASL",
                     "example_only": self.engine.example_only,
@@ -67,7 +67,7 @@ class JobManager:
                     "limits": {"upload_bytes": 128 * 1024 * 1024, "clip_seconds": 30,
                                "frames": 1024, "jobs": 3, "result_ttl_seconds": self.ttl}}
 
-    def reserve(self, start_ms, end_ms, source_type, mode="sentence"):
+    def reserve(self, start_ms, end_ms, source_type, mode="auto"):
         with self.lock:
             self._clean_expired()
             if self.state != "ready":
@@ -101,7 +101,7 @@ class JobManager:
             if job is None:
                 return None
             return {key: value for key, value in job.items() if key not in {"cancel", "directory", "enqueued_perf"}} | {
-                "api_version": "2.1.0", "example_only": self.engine.example_only}
+                "api_version": "2.2.0", "example_only": self.engine.example_only}
 
     def cancel(self, identifier):
         with self.lock:

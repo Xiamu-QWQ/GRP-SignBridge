@@ -4,7 +4,7 @@
 
 建分支、同步、提交及推送的具体操作见 [算法/API 组指南](../docs/groups/ai-api.md)。
 
-现有网页按模式将完整 ASL 视频送给 How2Sign 句子翻译或自采 20 类词汇识别。词汇训练、私有分类头安装、按录制者开发验证与留出结果见 [项目词汇指南](../docs/project-vocabulary.md)。句子路线和原始文件 CLI 见 [算法实施方案](../docs/algorithm-plan.md)、[代码流程图解](../docs/code-flow.md)、[复现说明](../docs/stage-a-reproduction.md) 和 [实际实验](../docs/experiments/EXP-001-asl-stage-a.md)。在线连续缓冲与自动断句尚待实现。公开 Stage-A 资产和三个样本在 [artifacts/stage-a](../artifacts/stage-a/README.md)。
+现有网页通过同一入口识别完整 ASL 视频。明确匹配时返回词汇英文，其余输入使用 How2Sign 句子模型。词汇训练、私有分类头安装、按录制者开发验证与留出结果见 [项目词汇指南](../docs/project-vocabulary.md)。句子路线和原始文件 CLI 见 [算法实施方案](../docs/algorithm-plan.md)、[代码流程图解](../docs/code-flow.md)、[复现说明](../docs/stage-a-reproduction.md) 和 [实际实验](../docs/experiments/EXP-001-asl-stage-a.md)。在线连续缓冲与自动断句尚待实现。公开 Stage-A 资产和三个样本在 [artifacts/stage-a](../artifacts/stage-a/README.md)。
 
 第一轮优先复现一份 ASL句子翻译权重，再以少量真实连续短句验证；5–10词的孤立词实验可保留为对照。先与第二组核对 ASL动作、英文句义、视频／点位格式和划分。训练和预测必须复用相同预处理；保留时序，数据增强只用于训练。
 

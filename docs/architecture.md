@@ -1,6 +1,6 @@
 # SignBridge 代码仓库与系统架构
 
-2026-11-12状态：蓝色工作台支持导入或录制裁剪，选择 How2Sign 句子翻译或用自采素材训练的 20 类词汇识别。后者使用独立 WLASL 视觉权重和分类头。两种模式均按完整动作提交，自动连续断句尚待实现。
+工作台接受文件导入和摄像头录制裁剪，通过同一个按钮输出英文。后台结合自采 20 类词汇识别与 How2Sign 句子翻译，共享完整选区的关键点。当前提交单位是用户选定的片段。
 
 完整新电脑准备、自检及真实API检查见 [组员运行指南](team-quickstart.md)。`npm run setup` 重建仓外环境；`npm run doctor` 检查依赖、源码与资源；`npm run test:local` 验证实际视频输出。
 
@@ -16,12 +16,13 @@ flowchart TD
     A --> J[api/jobs.py 单worker队列/取消/清理]
     J --> F[api/video.py FFmpeg真实裁剪]
     F --> E[recognition/service.py 长驻ASL模型]
-    E --> R[unisign_adapter.py RTMW/四部位GCN/mT5]
-    E --> K[复用RTMW点位和部位归一化]
+    E --> K[RTMW 提取完整选区点位并作部位归一化]
+    K -->|无词汇模型| R[How2Sign 四部位GCN与mT5]
     K --> B[vocabulary.py WLASL时序视觉特征]
-    B --> H[20类分类头与拒识阈值]
+    B --> H{20类分类头和自动匹配阈值}
     TT[train_vocabulary.py 公开与自采训练折] --> H
-    H -->|对应英文或未识别| V
+    H -->|明确匹配的项目英文| V
+    H -->|其余片段复用完整点位| R
     P[artifacts/stage-a 公开模型和ASL样本] --> R
     U[仓外固定Uni-Sign源码] --> R
     R -->|英文/实际帧数/耗时| V

@@ -13,7 +13,7 @@ npm run studio
 
 **[打开本机视频转文字工作台](http://127.0.0.1:4174/#/studio)** · [新电脑完整安装指南](docs/team-quickstart.md) · [整体架构图](docs/architecture.md) · [14段日常ASL测试视频](test_videoSample/README.md)
 
-**[打开 20 项自采词汇识别](http://127.0.0.1:4174/#/studio?mode=vocabulary)** · 一段视频做一个表达，点 **Recognize sign**。首次使用此模式需另行安装 WLASL 基座和获准使用的项目分类头，具体命令及真实评估见 [项目词汇指南](docs/project-vocabulary.md)。
+导入公开 ASL 片段或录下自己的动作，统一点击 **Translate video** 获取英文。要在新电脑上同时识别项目的 20 个表达，请安装 WLASL 基座和组内分类头。[词汇权重安装与实测](docs/project-vocabulary.md)
 
 首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
 

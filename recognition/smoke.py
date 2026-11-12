@@ -32,7 +32,7 @@ def request(port, method, path, body=None, headers=None, *, decode_json=True):
 
 
 def require_real_service(status):
-    if status.get("api_version") != "2.1.0" or status.get("sign_language") != "ASL" or status.get("example_only") is not False:
+    if status.get("api_version") != "2.2.0" or status.get("sign_language") != "ASL" or status.get("example_only") is not False:
         raise ValueError("This port is not the real SignBridge ASL API. Select a free PORT.")
 
 
@@ -56,10 +56,14 @@ def check_result(job, sample):
         raise ValueError(f"The real model did not complete: {job.get('error') or job.get('status')}")
     if job.get("example_only") is not False or result.get("example_only") is not False:
         raise ValueError("Fixture output cannot pass the real-model check.")
+    if job.get("mode") != "auto":
+        raise ValueError("The studio did not use automatic recognition.")
     if not isinstance(result.get("text"), str) or not result["text"].strip():
         raise ValueError("The model returned no text.")
     if result.get("frames") != sample["frames"] or result.get("selected_frames") != sample["frames"]:
         raise ValueError("The selected sentence was not processed with all its frames.")
+    if result["text"].strip().casefold().rstrip(".!?") != sample["reference"].strip().casefold().rstrip(".!?"):
+        raise ValueError("Automatic recognition did not preserve the words of the locked smoke sentence.")
     return result
 
 
