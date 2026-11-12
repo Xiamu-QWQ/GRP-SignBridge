@@ -1,12 +1,13 @@
 """Long-lived, serialized ASL inference; reuses the reproducible Stage-A adapter."""
 from pathlib import Path
+import logging
 import time
 
 from recognition.stage_a import DEFAULT_ASSETS, DEFAULT_RUNTIME, MAX_FRAME_LIMIT, read_lock
 from recognition.unisign_adapter import (
     InferenceCancelled, configure_local_cache, extract_pose, load_pose_model,
     load_preprocessing, load_translation_model, preprocess_pose, require_external_runtime,
-    translate, verify_assets, verify_upstream,
+    sha256_file, translate, verify_assets, verify_upstream,
 )
 
 
@@ -17,6 +18,7 @@ class ASLEngine:
         self.runtime = require_external_runtime(Path(runtime))
         self.assets = Path(assets).expanduser().resolve()
         self.device_name = device
+        self.vocabulary_status = {"available": False, "labels": [], "revision": None}
 
     def warmup(self):
         configure_local_cache(self.runtime)
@@ -28,10 +30,24 @@ class ASLEngine:
         self.model, self.device, self.dtype, self.info = load_translation_model(
             self.assets, source, self.lock, self.device_name, "float32",
         )
+        from recognition.vocabulary import BASE_FILE, HEAD_FILE, WordHead, load_encoder
+        folder = self.runtime / "vocabulary"
+        if (folder / HEAD_FILE).is_file():
+            try:
+                self.word_head = WordHead.load(folder / HEAD_FILE)
+                self.word_encoder = load_encoder(folder / BASE_FILE, source, self.device)
+                self.vocabulary_status = {"available": True, "labels": self.word_head.metadata["labels"],
+                                          "revision": sha256_file(folder / HEAD_FILE)}
+            except Exception:
+                logging.getLogger(__name__).exception("Could not load the optional ASL vocabulary model")
 
-    def infer(self, clip, progress, cancelled):
+    def infer(self, clip, progress, cancelled, mode="sentence"):
         if cancelled():
             raise InferenceCancelled()
+        if mode not in ("sentence", "vocabulary"):
+            raise ValueError("Unknown recognition mode.")
+        if mode == "vocabulary" and not self.vocabulary_status["available"]:
+            raise ValueError("Project vocabulary is unavailable on this computer.")
         started = time.perf_counter()
         progress("extracting", 0, None)
         data, pose_info = extract_pose(
@@ -44,22 +60,32 @@ class ASLEngine:
         pose_seconds = time.perf_counter() - started
         if cancelled():
             raise InferenceCancelled()
-        progress("translating", pose_info["frames"], pose_info["frames"])
+        progress("recognizing" if mode == "vocabulary" else "translating", pose_info["frames"], pose_info["frames"])
         started = time.perf_counter()
-        text, tokens = translate(self.model, self.device, self.dtype, inputs, beams=4, maximum_tokens=256)
+        if mode == "vocabulary":
+            prediction = self.word_head.predict(self.word_encoder.features(inputs))
+            text = prediction["text"]
+            result = {"model": "Uni-Sign WLASL · project vocabulary", "model_revision": self.vocabulary_status["revision"],
+                      "decision": prediction["decision"], "label_id": prediction["label_id"], "token_count": 0,
+                      "warnings": [] if prediction["decision"] == "recognized" else
+                                  ["No supported expression matched reliably. Try one complete sign again."]}
+        else:
+            text, tokens = translate(self.model, self.device, self.dtype, inputs, beams=4, maximum_tokens=256)
+            if not text:
+                raise ValueError("The model returned no text. Check the complete action and try again.")
+            result = {"model": "Uni-Sign How2Sign pose-only", "model_revision": self.lock["checkpoint"]["sha256"],
+                      "decision": "translated", "label_id": None, "token_count": len(tokens),
+                      "warnings": ["Machine translation: review meaning, negation, names and numbers before use."]}
         generation_seconds = time.perf_counter() - started
         if cancelled():
             raise InferenceCancelled()
-        if not text:
-            raise ValueError("The model returned no text. Check the complete action and try again.")
         return {
             "text": text, "sign_language": "ASL", "text_language": "en",
-            "model": "Uni-Sign How2Sign pose-only", "example_only": False,
+            **result, "example_only": False,
             "device": str(self.device), "frames": pose_info["frames"],
-            "selected_frames": preparation["selected_frames"], "token_count": len(tokens),
+            "selected_frames": preparation["selected_frames"],
             "quality": {key: pose_info[key] for key in (
                 "missing_person_frames", "multiple_person_frames", "mean_hand_score")},
             "timings": {"pose_seconds": round(pose_seconds, 3),
                         "generation_seconds": round(generation_seconds, 3)},
-            "warnings": ["Machine translation: review meaning, negation, names and numbers before use."],
         }

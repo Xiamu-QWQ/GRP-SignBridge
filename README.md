@@ -2,10 +2,10 @@
 
 ## ▶ 完整功能：前端＋后端＋ASL模型
 
-**组员请直接克隆这个完整功能分支：**
+**组员请直接克隆包含项目词汇识别的功能分支：**
 
 ```sh
-git clone --branch feat/asl-web-video-workflow --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+git clone --branch feat/asl-project-vocabulary --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
 cd GRP-SignBridge
 npm run setup
 npm run studio
@@ -13,9 +13,11 @@ npm run studio
 
 **[打开本机视频转文字工作台](http://127.0.0.1:4174/#/studio)** · [新电脑完整安装指南](docs/team-quickstart.md) · [整体架构图](docs/architecture.md) · [14段日常ASL测试视频](test_videoSample/README.md)
 
+**[打开 20 项自采词汇识别](http://127.0.0.1:4174/#/studio?mode=vocabulary)** · 一段视频做一个表达，点 **Recognize sign**。首次使用此模式需另行安装 WLASL 基座和获准使用的项目分类头，具体命令及真实评估见 [项目词汇指南](docs/project-vocabulary.md)。
+
 首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
 
-> 完整版本目前在 `feat/asl-web-video-workflow`。默认 `main` 仍是学校静态网站版本。localhost指你自己的电脑；先启动服务，再打开链接。GitHub和学校只上传dist均不会运行Python模型。
+> 词汇分支基于 `feat/asl-web-video-workflow` 的句子工作台。localhost 指自己的电脑，先启动服务，再打开链接。只上传 dist 无法运行 Python 模型。
 
 | 命令／测试 | 行为 |
 | --- | --- |
@@ -53,9 +55,9 @@ COMP2043 Software Engineering Group Project，Team202606。规划主线：**连�
 | --- | --- |
 | 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
 | 工作台：视频导入、三秒倒计时录制、保存裁剪、翻译确认、文字对话 | 已接本机真实ASL模型；沿用组员最新蓝色dist版本 |
-| 数据规范、清单、划分说明 | 已有30条日常表达候选、标注模板、公开短片／上下文测试包；正式80词词表与自采训练尚未完成 |
+| 数据规范、清单、划分说明 | 已有模板、公开语料与20类自采识别实验；80词是后续目标 |
 | 预测契约 | 原v0.1标签草案保留；新v2完整片段文字API已实现，见 [说明](docs/video-translation-api.md) |
-| 核心算法、训练、预测服务 | 阶段A文件CLI与长驻Web推理服务已实现；自采训练及自动连续处理待实现，见 [复现说明](docs/stage-a-reproduction.md) |
+| 核心算法、训练、预测服务 | How2Sign 句子翻译和自采20类词汇模型共用网页录制/导入流程；自动连续断句待实现 |
 | 仓库/网页/契约检查 | 已建立，检查范围见下文 |
 
 不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
@@ -68,7 +70,7 @@ server.mjs             同源Web/API启动器；静态预览在scripts/serve-web
 test_videoSample/      按英文句义命名的公开ASL视频，直接导入工作台测试
 api/                   第一/三组：v2 HTTP、队列、裁剪、取消及临时媒体清理
 data/                  第二组：词表、清单、来源、划分和质检规范
-recognition/           第三组：ASL文件CLI、长驻模型适配；训练和自动连续处理待实现
+recognition/           第三组：ASL文件CLI、长驻模型、自采词汇训练和评估
 contracts/             第一/三组共享：接口 schema 与手写示例
 tests/                 各模块测试、契约和仓库检查的回归用例
 docs/                  需求、架构、会议、实验、测试、决策、报告

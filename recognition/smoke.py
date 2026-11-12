@@ -32,16 +32,19 @@ def request(port, method, path, body=None, headers=None, *, decode_json=True):
 
 
 def require_real_service(status):
-    if status.get("api_version") != "2.0.0" or status.get("sign_language") != "ASL" or status.get("example_only") is not False:
+    if status.get("api_version") != "2.1.0" or status.get("sign_language") != "ASL" or status.get("example_only") is not False:
         raise ValueError("This port is not the real SignBridge ASL API. Select a free PORT.")
 
 
-def multipart(sample):
+def multipart(sample, *, mode=None):
     boundary = "signbridge-" + uuid.uuid4().hex
     pieces = []
-    for key, value in {"start_ms": "0", "end_ms": str(sample["duration_seconds"] * 1000), "source_type": "upload"}.items():
+    fields = {"start_ms": "0", "end_ms": str(sample["duration_seconds"] * 1000), "source_type": "upload"}
+    if mode is not None:
+        fields["mode"] = mode
+    for key, value in fields.items():
         pieces.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode())
-    pieces.append(f'--{boundary}\r\nContent-Disposition: form-data; name="video"; filename="public-smoke.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
+    pieces.append(f'--{boundary}\r\nContent-Disposition: form-data; name="video"; filename="camera.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
     pieces.extend([Path(sample["path"]).read_bytes(), f'\r\n--{boundary}--\r\n'.encode()])
     # The English reference is deliberately absent from the request.
     return b"".join(pieces), {"Content-Type": f"multipart/form-data; boundary={boundary}"}

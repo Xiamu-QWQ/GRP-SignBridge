@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from api.jobs import JobManager
-from api.schemas import ServiceStatus, TranslationJob
+from api.schemas import Mode, ServiceStatus, TranslationJob
 from api.video import MAX_UPLOAD, validate_container, validate_range
 from recognition.stage_a import DEFAULT_ASSETS, DEFAULT_RUNTIME
 from recognition.service import ASLEngine
@@ -63,7 +63,7 @@ def create_app(engine=None, runtime=None, prepare=None):
         finally:
             await run_in_threadpool(manager.close)
 
-    app = FastAPI(title="SignBridge ASL Video Translation", version="2.0.0", lifespan=lifespan)
+    app = FastAPI(title="SignBridge ASL Video Translation", version="2.1.0", lifespan=lifespan)
     app.add_middleware(UploadLimit)
 
     @app.middleware("http")
@@ -84,7 +84,7 @@ def create_app(engine=None, runtime=None, prepare=None):
 
     @app.post("/api/v2/translations", status_code=202, response_model=TranslationJob)
     async def submit(video: UploadFile = File(...), start_ms: float = Form(...),
-                     end_ms: float = Form(...), source_type: str = Form("upload")):
+                     end_ms: float = Form(...), source_type: str = Form("upload"), mode: Mode = Form("sentence")):
         try:
             validate_range(start_ms, end_ms)
         except ValueError as error:
@@ -92,7 +92,7 @@ def create_app(engine=None, runtime=None, prepare=None):
         if source_type not in {"upload", "recording"}:
             raise HTTPException(422, "source_type must be upload or recording.")
         try:
-            identifier, directory = manager.reserve(start_ms, end_ms, source_type)
+            identifier, directory = manager.reserve(start_ms, end_ms, source_type, mode)
         except queue.Full as error:
             raise HTTPException(429, "Translation queue is full. Please try again shortly.") from error
         except RuntimeError as error:

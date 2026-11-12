@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SignBridge ASL Video Translation",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "paths": {
     "/api/v2/status": {
@@ -157,6 +157,15 @@
             "type": "string",
             "title": "Source Type",
             "default": "upload"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sentence",
+              "vocabulary"
+            ],
+            "title": "Mode",
+            "default": "sentence"
           }
         },
         "type": "object",
@@ -334,8 +343,11 @@
         "properties": {
           "api_version": {
             "type": "string",
-            "const": "2.0.0",
+            "const": "2.1.0",
             "title": "Api Version"
+          },
+          "vocabulary": {
+            "$ref": "#/components/schemas/VocabularyStatus"
           },
           "state": {
             "type": "string",
@@ -381,6 +393,7 @@
         "type": "object",
         "required": [
           "api_version",
+          "vocabulary",
           "state",
           "error",
           "model",
@@ -428,8 +441,16 @@
         "properties": {
           "api_version": {
             "type": "string",
-            "const": "2.0.0",
+            "const": "2.1.0",
             "title": "Api Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sentence",
+              "vocabulary"
+            ],
+            "title": "Mode"
           },
           "id": {
             "type": "string",
@@ -443,6 +464,7 @@
               "preparing",
               "extracting",
               "translating",
+              "recognizing",
               "completed",
               "failed",
               "cancelled"
@@ -506,6 +528,7 @@
         "type": "object",
         "required": [
           "api_version",
+          "mode",
           "id",
           "status",
           "source_type",
@@ -524,6 +547,38 @@
           "text": {
             "type": "string",
             "title": "Text"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "translated",
+              "recognized",
+              "unknown"
+            ],
+            "title": "Decision",
+            "default": "translated"
+          },
+          "label_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label Id"
+          },
+          "model_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Revision"
           },
           "sign_language": {
             "type": "string",
@@ -633,6 +688,57 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VocabularyLabel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "VocabularyLabel"
+      },
+      "VocabularyStatus": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "labels": {
+            "items": {
+              "$ref": "#/components/schemas/VocabularyLabel"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "labels",
+          "revision"
+        ],
+        "title": "VocabularyStatus"
       }
     }
   }

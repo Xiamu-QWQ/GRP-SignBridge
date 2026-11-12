@@ -14,7 +14,7 @@ async function runningService() {
     const response = await fetch(`${base}/api/v2/status`, { signal: AbortSignal.timeout(1500) });
     if (!response.ok) return false;
     const status = await response.json();
-    return status.api_version === '2.0.0' && status.sign_language === 'ASL' && status.example_only === false;
+    return status.api_version === '2.1.0' && status.sign_language === 'ASL' && status.example_only === false;
   } catch { return false; }
 }
 

@@ -1,13 +1,13 @@
 # 组员新电脑：运行完整SignBridge
 
-完整版本包含蓝色前端、摄像头预览/手动录制/保存/裁剪、FastAPI v2、长驻How2Sign ASL模型、模型与样本、依赖和自动准备脚本。完整代码在 `feat/asl-web-video-workflow`；默认main/develop的旧静态版本尚未集成此功能。
+完整版本包含蓝色前端、摄像头录制/保存/裁剪、FastAPI v2、How2Sign 句子翻译和可选的 20 类项目词汇识别。词汇识别代码在 `feat/asl-project-vocabulary`。新电脑的项目分类头通过组内获准渠道另行安装，见[词汇安装与验收](project-vocabulary.md)。
 
 ## 首次安装与启动
 
 预先安装Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl，并使用自己的GitHub账号访问私有仓库。建议至少10GB可用磁盘和16GB内存；较小内存设备的表现尚未验证。
 
 ```sh
-git clone --branch feat/asl-web-video-workflow --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+git clone --branch feat/asl-project-vocabulary --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
 cd GRP-SignBridge
 npm run setup
 npm run studio

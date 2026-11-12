@@ -52,7 +52,7 @@ export function renderStudio() {
         <footer class="studio-transcript-footer"><p>${icon('lock')} Kept in this tab only. Export before you leave.</p><div><button type="button" class="studio-tool" data-action="copy" disabled>${icon('copy')} Copy</button><button type="button" class="studio-tool" data-action="export" disabled>${icon('download')} Export .txt</button><button type="button" class="studio-tool studio-clear" data-action="clear" disabled>${icon('trash')} Clear</button></div></footer>
       </section>
     </div>
-    <div class="studio-below"><div>${icon('spark')}<p><strong>Every complete action matters.</strong> Short, complete ASL sentences work best. Review the translated meaning before sharing it.</p></div><a href="#/project">Explore the project ${icon('arrow')}</a></div>
+    <div class="studio-below"><div>${icon('spark')}<p><strong>Before you share.</strong> Check the words, especially time and negation, before adding them to the conversation.</p></div><a href="#/project">Explore the project ${icon('arrow')}</a></div>
     <p class="studio-global-status" data-studio-status role="status" aria-live="polite"></p>
     <dialog class="studio-dialog" data-clear-dialog aria-labelledby="studio-dialog-title" aria-describedby="studio-dialog-description"><form method="dialog"><span class="studio-dialog-icon">${icon('trash')}</span><h2 id="studio-dialog-title">Start a new conversation?</h2><p id="studio-dialog-description">This removes the messages in this tab. Export a copy first if you would like to keep them.</p><div><button class="studio-btn studio-btn-outline" value="cancel" autofocus>Keep conversation</button><button class="studio-btn studio-btn-primary" value="clear">Clear conversation</button></div></form></dialog>
   </section>`;

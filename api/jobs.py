@@ -59,24 +59,27 @@ class JobManager:
     def status(self):
         with self.lock:
             self._clean_expired()
-            return {"api_version": "2.0.0", "state": self.state, "error": self.error,
+            return {"api_version": "2.1.0", "state": self.state, "error": self.error,
+                    "vocabulary": self.engine.vocabulary_status,
                     "model": "Uni-Sign How2Sign pose-only", "sign_language": "ASL",
                     "example_only": self.engine.example_only,
                     "active_jobs": sum(job["status"] not in TERMINAL for job in self.jobs.values()),
                     "limits": {"upload_bytes": 128 * 1024 * 1024, "clip_seconds": 30,
                                "frames": 1024, "jobs": 3, "result_ttl_seconds": self.ttl}}
 
-    def reserve(self, start_ms, end_ms, source_type):
+    def reserve(self, start_ms, end_ms, source_type, mode="sentence"):
         with self.lock:
             self._clean_expired()
             if self.state != "ready":
                 raise RuntimeError("The model is still loading or unavailable.")
+            if mode == "vocabulary" and not self.engine.vocabulary_status["available"]:
+                raise RuntimeError("The project vocabulary model is unavailable on this computer.")
             if sum(job["status"] not in TERMINAL for job in self.jobs.values()) >= 3:
                 raise queue.Full()
             identifier = uuid.uuid4().hex
             directory = self.root / identifier
             directory.mkdir(mode=0o700)
-            self.jobs[identifier] = {"id": identifier, "status": "uploading", "source_type": source_type,
+            self.jobs[identifier] = {"id": identifier, "status": "uploading", "source_type": source_type, "mode": mode,
                 "selection": {"start_ms": start_ms, "end_ms": end_ms}, "created_at": time.time(),
                 "updated_at": time.time(), "progress": None, "result": None, "error": None,
                 "cancel": threading.Event(), "directory": directory}
@@ -98,7 +101,7 @@ class JobManager:
             if job is None:
                 return None
             return {key: value for key, value in job.items() if key not in {"cancel", "directory", "enqueued_perf"}} | {
-                "api_version": "2.0.0", "example_only": self.engine.example_only}
+                "api_version": "2.1.0", "example_only": self.engine.example_only}
 
     def cancel(self, identifier):
         with self.lock:
@@ -152,7 +155,7 @@ class JobManager:
                 preparation_seconds = time.perf_counter() - started
                 def progress(stage, done, total):
                     self.update(identifier, status=stage, progress={"frames_done": done, "frames_total": total})
-                result = self.engine.infer(clip, progress, cancelled)
+                result = self.engine.infer(clip, progress, cancelled, mode=job["mode"])
                 if cancelled():
                     raise InferenceCancelled()
                 result["selection"] = selection

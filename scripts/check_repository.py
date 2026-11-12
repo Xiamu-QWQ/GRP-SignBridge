@@ -25,7 +25,7 @@ VIDEO_SUFFIXES = frozenset(
      ".wmv", ".mts", ".m2ts", ".3gp", ".ogv"}
 )
 MODEL_SUFFIXES = frozenset(
-    {".pt", ".pth", ".onnx", ".h5", ".hdf5", ".ckpt", ".safetensors", ".tflite"}
+    {".pt", ".pth", ".onnx", ".h5", ".hdf5", ".ckpt", ".safetensors", ".tflite", ".npz"}
 )
 
 

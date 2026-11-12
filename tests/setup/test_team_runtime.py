@@ -54,7 +54,7 @@ class TeamSetupTests(unittest.TestCase):
 
     def test_real_check_rejects_fixtures_empty_text_and_frame_truncation(self):
         with self.assertRaises(ValueError):
-            require_real_service({"api_version": "2.0.0", "sign_language": "ASL", "example_only": True})
+            require_real_service({"api_version": "2.1.0", "sign_language": "ASL", "example_only": True})
         job = {"status": "completed", "example_only": False, "result": {
             "example_only": False, "text": "Hello.", "frames": 42, "selected_frames": 42}}
         self.assertEqual(check_result(job, {"frames": 42})["text"], "Hello.")

@@ -32,6 +32,7 @@ data/processed/*
 *.onnx
 *.h5
 *.ckpt
+*.npz
 models/
 outputs/
 private/

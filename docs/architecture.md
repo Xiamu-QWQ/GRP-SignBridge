@@ -1,6 +1,6 @@
 # SignBridge 代码仓库与系统架构
 
-2026-11-11状态：组员最新蓝色 `dist/` 已与本地ASL推理接通。网页支持导入视频，以及摄像头预览、手动开始后三秒倒计时录制、保存、人工裁剪和译文确认。自动连续断句、无停顿字幕、自采训练尚未实现。原文件CLI继续可独立运行。
+2026-11-12状态：蓝色工作台支持导入或录制裁剪，选择 How2Sign 句子翻译或用自采素材训练的 20 类词汇识别。后者使用独立 WLASL 视觉权重和分类头。两种模式均按完整动作提交，自动连续断句尚待实现。
 
 完整新电脑准备、自检及真实API检查见 [组员运行指南](team-quickstart.md)。`npm run setup` 重建仓外环境；`npm run doctor` 检查依赖、源码与资源；`npm run test:local` 验证实际视频输出。
 
@@ -17,6 +17,11 @@ flowchart TD
     J --> F[api/video.py FFmpeg真实裁剪]
     F --> E[recognition/service.py 长驻ASL模型]
     E --> R[unisign_adapter.py RTMW/四部位GCN/mT5]
+    E --> K[复用RTMW点位和部位归一化]
+    K --> B[vocabulary.py WLASL时序视觉特征]
+    B --> H[20类分类头与拒识阈值]
+    TT[train_vocabulary.py 公开与自采训练折] --> H
+    H -->|对应英文或未识别| V
     P[artifacts/stage-a 公开模型和ASL样本] --> R
     U[仓外固定Uni-Sign源码] --> R
     R -->|英文/实际帧数/耗时| V
@@ -36,6 +41,7 @@ flowchart TD
 | `scripts/runtime.mjs`、`team_runtime.py` | 自动选择Python3.12、建立隔离环境、安装依赖及拉取固定资源 |
 | `requirements-runtime.txt` | 合并模型和HTTP依赖的安装入口 |
 | `recognition/readiness.py`、`smoke.py` | 环境/资源自检及完整公开视频到真实英文的HTTP功能检查 |
+| `recognition/vocabulary.py`、`train_vocabulary.py`、`vocabulary_data.py`、`evaluate_videos.py` | 词级特征、模型训练与安装、按录制者/源片划分、新 MP4 实际 API 验收；见 [词汇指南](project-vocabulary.md) |
 | `scripts/serve-web.mjs` | 仅静态预览，无模型和预测接口 |
 | `dist/index.html` | 页面外壳、导航、主容器和CSS/JS入口 |
 | `dist/js/app.js` | Hash路由、动态加载、页面生命周期、提示及显示偏好 |

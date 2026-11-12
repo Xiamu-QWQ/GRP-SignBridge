@@ -21,7 +21,8 @@ SPEC.loader.exec_module(CHECKER)
 class PathChecks(unittest.TestCase):
     def test_research_data_video_and_weights_are_rejected(self):
         for path in ("data/raw/P01.txt", "data/processed/landmarks.csv", "assets/demo.MOV",
-                     "clips/sign.webm", "models/baseline.pt", "models/export.onnx", "weights/model.h5"):
+                     "clips/sign.webm", "models/baseline.pt", "models/export.onnx", "weights/model.h5",
+                     "asl20-head.npz", "poses/clip.npz"):
             with self.subTest(path=path):
                 self.assertTrue(CHECKER.check_path(path))
 
