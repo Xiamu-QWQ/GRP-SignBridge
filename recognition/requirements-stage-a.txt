@@ -1,0 +1,16 @@
+# Isolated ASL inference environment; no change to requirements-dev.txt.
+# Python 3.12; tested device support is recorded in the stage-A run report.
+torch==2.6.0
+torchvision==0.21.0
+numpy==1.26.4
+transformers==4.40.2
+tokenizers==0.19.1
+sentencepiece==0.2.0
+protobuf==4.25.6
+einops==0.8.0
+onnxruntime==1.20.1
+opencv-python-headless==4.10.0.84
+huggingface-hub==0.30.2
+safetensors==0.5.3
+tqdm==4.67.1
+PyYAML==6.0.2

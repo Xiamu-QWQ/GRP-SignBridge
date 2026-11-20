@@ -5,8 +5,13 @@
   "type": "module",
   "description": "SignBridge project website and interactive web interface",
   "scripts": {
+    "setup": "node scripts/runtime.mjs setup",
+    "doctor": "node scripts/runtime.mjs doctor",
+    "test:local": "node scripts/runtime.mjs smoke",
     "dev": "node server.mjs",
     "start": "node server.mjs",
+    "studio": "node scripts/open-studio.mjs",
+    "web": "node scripts/serve-web.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs"
   },

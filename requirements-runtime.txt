@@ -1,0 +1,3 @@
+# Complete local web/API + ASL model environment. Python 3.12 only.
+-r recognition/requirements-stage-a.txt
+-r api/requirements.txt

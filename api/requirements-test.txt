@@ -1,0 +1,5 @@
+-r requirements.txt
+httpx==0.28.1
+# Only for the real crop test; no task weights or torch are needed in API CI.
+numpy==1.26.4
+opencv-python-headless==4.10.0.84

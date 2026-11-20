@@ -1,0 +1,639 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SignBridge ASL Video Translation",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/v2/status": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_api_v2_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/translations": {
+      "post": {
+        "summary": "Submit",
+        "operationId": "submit_api_v2_translations_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_submit_api_v2_translations_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/translations/{identifier}": {
+      "get": {
+        "summary": "Translation",
+        "operationId": "translation_api_v2_translations__identifier__get",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_v2_translations__identifier__delete",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_submit_api_v2_translations_post": {
+        "properties": {
+          "video": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Video"
+          },
+          "start_ms": {
+            "type": "number",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "number",
+            "title": "End Ms"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "default": "upload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "video",
+          "start_ms",
+          "end_ms"
+        ],
+        "title": "Body_submit_api_v2_translations_post"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "JobError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "JobError"
+      },
+      "Limits": {
+        "properties": {
+          "upload_bytes": {
+            "type": "integer",
+            "title": "Upload Bytes"
+          },
+          "clip_seconds": {
+            "type": "integer",
+            "title": "Clip Seconds"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Frames"
+          },
+          "jobs": {
+            "type": "integer",
+            "title": "Jobs"
+          },
+          "result_ttl_seconds": {
+            "type": "integer",
+            "title": "Result Ttl Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "upload_bytes",
+          "clip_seconds",
+          "frames",
+          "jobs",
+          "result_ttl_seconds"
+        ],
+        "title": "Limits"
+      },
+      "PreparedSelection": {
+        "properties": {
+          "start_ms": {
+            "type": "number",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "number",
+            "title": "End Ms"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "title": "Duration Seconds"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Frames"
+          },
+          "fps": {
+            "type": "number",
+            "title": "Fps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_ms",
+          "end_ms",
+          "duration_seconds",
+          "frames",
+          "fps"
+        ],
+        "title": "PreparedSelection"
+      },
+      "Progress": {
+        "properties": {
+          "frames_done": {
+            "type": "integer",
+            "title": "Frames Done"
+          },
+          "frames_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frames Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "frames_done",
+          "frames_total"
+        ],
+        "title": "Progress"
+      },
+      "Quality": {
+        "properties": {
+          "missing_person_frames": {
+            "type": "integer",
+            "title": "Missing Person Frames"
+          },
+          "multiple_person_frames": {
+            "type": "integer",
+            "title": "Multiple Person Frames"
+          },
+          "mean_hand_score": {
+            "type": "number",
+            "title": "Mean Hand Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "missing_person_frames",
+          "multiple_person_frames",
+          "mean_hand_score"
+        ],
+        "title": "Quality"
+      },
+      "Selection": {
+        "properties": {
+          "start_ms": {
+            "type": "number",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "number",
+            "title": "End Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_ms",
+          "end_ms"
+        ],
+        "title": "Selection"
+      },
+      "ServiceStatus": {
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "const": "2.0.0",
+            "title": "Api Version"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "loading",
+              "ready",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "sign_language": {
+            "type": "string",
+            "const": "ASL",
+            "title": "Sign Language"
+          },
+          "example_only": {
+            "type": "boolean",
+            "title": "Example Only"
+          },
+          "active_jobs": {
+            "type": "integer",
+            "title": "Active Jobs"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "api_version",
+          "state",
+          "error",
+          "model",
+          "sign_language",
+          "example_only",
+          "active_jobs",
+          "limits"
+        ],
+        "title": "ServiceStatus"
+      },
+      "Timings": {
+        "properties": {
+          "pose_seconds": {
+            "type": "number",
+            "title": "Pose Seconds"
+          },
+          "generation_seconds": {
+            "type": "number",
+            "title": "Generation Seconds"
+          },
+          "preparation_seconds": {
+            "type": "number",
+            "title": "Preparation Seconds"
+          },
+          "processing_seconds": {
+            "type": "number",
+            "title": "Processing Seconds"
+          },
+          "queue_seconds": {
+            "type": "number",
+            "title": "Queue Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pose_seconds",
+          "generation_seconds",
+          "preparation_seconds",
+          "processing_seconds",
+          "queue_seconds"
+        ],
+        "title": "Timings"
+      },
+      "TranslationJob": {
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "const": "2.0.0",
+            "title": "Api Version"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "queued",
+              "preparing",
+              "extracting",
+              "translating",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "recording"
+            ],
+            "title": "Source Type"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "number",
+            "title": "Updated At"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Progress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TranslationResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "example_only": {
+            "type": "boolean",
+            "title": "Example Only"
+          }
+        },
+        "type": "object",
+        "required": [
+          "api_version",
+          "id",
+          "status",
+          "source_type",
+          "selection",
+          "created_at",
+          "updated_at",
+          "progress",
+          "result",
+          "error",
+          "example_only"
+        ],
+        "title": "TranslationJob"
+      },
+      "TranslationResult": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "sign_language": {
+            "type": "string",
+            "const": "ASL",
+            "title": "Sign Language"
+          },
+          "text_language": {
+            "type": "string",
+            "const": "en",
+            "title": "Text Language"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "example_only": {
+            "type": "boolean",
+            "title": "Example Only"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Frames"
+          },
+          "selected_frames": {
+            "type": "integer",
+            "title": "Selected Frames"
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/Quality"
+          },
+          "timings": {
+            "$ref": "#/components/schemas/Timings"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/PreparedSelection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "sign_language",
+          "text_language",
+          "model",
+          "example_only",
+          "device",
+          "frames",
+          "selected_frames",
+          "token_count",
+          "quality",
+          "timings",
+          "warnings",
+          "selection"
+        ],
+        "title": "TranslationResult"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

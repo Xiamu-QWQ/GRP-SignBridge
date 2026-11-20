@@ -1,0 +1,155 @@
+/* ============================================================
+   theme-blue.css — SignBridge blue theme override layer
+   Must be loaded AFTER styles.css / pages.css / studio.css
+   <link rel="stylesheet" href="./theme-blue.css">
+   ============================================================ */
+
+/* ---------- 1. Color tokens ---------- */
+:root{
+  --ink:#123a63;        /* primary deep navy: body text, buttons, dark blocks */
+  --accent:#a9d9f2;     /* light sky blue: emphasis, CTA background */
+  --paper:#f4f8fd;      /* page background */
+  --muted:#5d7089;      /* secondary text */
+  --line:#dbe4f0;       /* borders */
+  --soft:#e9f1fa;       /* light blue fill */
+  --shadow:0 20px 55px #0f33580f;
+}
+/* Re-declare inside high-contrast mode, otherwise the rule above wins */
+.high-contrast{
+  --muted:#2f4a68;
+  --line:#9db0c6;
+  --paper:#fff;
+  --soft:#e6eef8;
+}
+.high-contrast .hero-description,
+.high-contrast .scope-item span,
+.high-contrast .hero-footnote{color:#2f4a68}
+
+/* ---------- 2. Global surfaces, focus rings, buttons ---------- */
+:focus-visible{outline-color:#3a76b8}
+.sb-page button:focus-visible,
+.sb-page a:focus-visible,
+.sb-page summary:focus-visible,
+.sb-page [tabindex]:focus-visible,
+.studio-page button:focus-visible,
+.studio-page a:focus-visible,
+.studio-page textarea:focus-visible{outline-color:#3a76b8}
+
+.site-header{background:#f4f8fdf5;border-bottom-color:#123a6310}
+#site-nav{background:var(--paper)}
+.brand-dot{color:#4a86c4}
+#site-nav>a:not(.nav-cta){color:#526780}
+#site-nav a:hover{color:#1f5f9e}
+.nav-cta:hover,
+.button-primary:hover{background:#1b4f7f}
+.button-secondary{border-color:#c4d5e8}
+.button-secondary:hover{background:#e9f1fa}
+.button-lime:hover{background:#c3e7f9}
+.text-link{border-bottom-color:#9db2c9}
+.site-dialog::backdrop{background:#0a1730c4}
+.footer-status i{background:#7ba1c7}
+
+@media(max-width:960px){
+  #site-nav{box-shadow:0 15px 20px #123a6314}
+  .site-header .menu-toggle span{background:var(--ink)}
+}
+
+/* ---------- 3. Home hero ---------- */
+.hero h1 em{color:#3f74ac}
+.hero-footnote{color:#66798f}
+.hero-visual{background:#d5e0f0}
+/* The hero photo is intentionally left untouched: no filter, no color grade.
+   Only the original bottom scrim is kept, set to a neutral dark tone
+   so the caption stays readable on the blue theme. */
+.hero-visual::after{background:linear-gradient(transparent,#0a142399)}
+.hero-image-label i{background:#3d74a8}
+.hero-caption span{color:#dbe7f4}
+
+/* ---------- 4. Home direction cards / process / CTA ---------- */
+.direction-card{background:#e9eff8;border-color:#dce5f1}
+.direction-card:nth-child(2){background:#edf1f9;border-color:#e1e8f3}
+.direction-art::before{border-color:#123a6314}
+.direction-art::after{border-color:#123a6310}
+.art-screen{background:#c4d6ea;box-shadow:0 9px 22px #123a6314}
+.art-bubble{box-shadow:0 10px 25px #123a6314}
+.art-arrow{color:#5f7d9e}
+.direction-card:nth-child(2) .art-screen{background:#d8e2f0}
+
+.principle-row span::before{background:#e6eef9}
+.process-top .eyebrow{color:#a9c9ea}
+.process-top p,.process-step p{color:#c2d1e2}
+.process-section .text-link{border-color:#7fa6cf}
+
+.journal-row small::before{background:#a9b8ca}
+.journal-row:first-child small::before{background:#4f86bf}
+.journal-row:hover{background:#eaf1fa}
+
+.cta-section p{color:#2f5478}
+
+/* ---------- 5. Inner pages (pages.css) ---------- */
+.direction-tabs{background:#e8eff8}
+.flow-panel{background:#eaf1f9}
+.flow-steps li{border-top-color:#ccd9e8}
+.step-number{background:#dbe8f6}
+.step-arrow{color:#7391b3}
+.flow-note{border-top-color:#d5e1ee;color:#54697f}
+.scope-table thead{background:#e9f0f8}
+.page-next .eyebrow{color:#aec6e0}
+
+.stage-status i{border-color:#a4b5c8}
+.stage-status.current{color:#2f5d92}
+.stage-status.current i{background:#4a83c0}
+.roadmap-intro-note{background:#e8f0fa}
+.milestone-item:hover{border-color:#97b0cd;background:#edf2fa}
+.milestone-item.selected{background:#e7effb;border-color:#a3bddd}
+.milestone-item-number{background:#ebf0f8;color:#4d6b8a}
+.milestone-item-end>svg{color:#7c95b2}
+.milestone-number{color:#86a0bd}
+.acceptance-block{background:#eef3fa}
+.acceptance-block p{color:#4f6a88}
+.deliverable-list li::before{background:#96aecb}
+.evidence-principles article>span{color:#849bb7}
+
+.team-mark>span{color:#88a2c0}
+.advisor-monogram{background:#e4ecf8}
+.person-card{background:#fcfdff}
+.person-number{background:#e6edf9;color:#5d7b9d}
+.person-card:nth-child(2n) .person-number{background:#ebedf9;color:#6f7fa8}
+.person-card:nth-child(3n) .person-number{background:#dfeaf6;color:#4b7aa6}
+.proposed-label{color:#6c7f99;background:#ecf1f9}
+.value-symbol{color:#7b96b5}
+
+@media(max-width:700px){
+  .project-fact{background:#eaf0f9}
+}
+
+/* ---------- 6. Studio ---------- */
+.studio-prototype>span{background:#5b91c8}
+.studio-camera-stage{background:#e9f0f8}
+.studio-status>span{background:#8b9cb0}
+.studio-status.is-live>span{background:#3f83c4}
+.studio-asl-badge{color:#5a6b80}
+.studio-viewfinder>i{border-color:#a9bdd4}
+/* Inline SVGs in studio.js are re-colored via attribute selectors, no JS change */
+.studio-viewfinder svg [fill="#b9c9bb"]{fill:#b6c9e0}
+.studio-viewfinder svg [fill="#dce8c9"]{fill:#d8e8fb}
+.studio-viewfinder svg [stroke="#52784c"]{stroke:#3f76ad}
+.studio-viewfinder svg [stroke="#f0f4eb"]{stroke:#f2f7fd}
+.studio-camera-live-caption{background:rgba(11,30,54,.82)}
+.studio-btn-primary:hover{background:#1b4f7f}
+.studio-btn-outline:hover{background:#eef4fc}
+.studio-pending{background:#eef4fc}
+.studio-session-dot{background:#9fbcd8;box-shadow:0 0 0 4px #eef3fb}
+.studio-conversation-symbol>span{background:#eaf1f9;color:#5f7fa3}
+.studio-conversation-symbol>span+span{background:#e8eef6;color:#7690ab}
+.studio-message-sample{background:#eaf1fa}
+.studio-message-typed{background:#ebeff6}
+.studio-transcript-footer{background:#fbfdff}
+.studio-compose textarea{background:#f9fbfe}
+.studio-compose textarea::placeholder{color:#61758b}
+.studio-phrases>button:hover{background:#eef4fb;border-color:#bacfe6}
+.studio-output-icon{background:#ecf2fa;color:#7090b3}
+.studio-below>div>.studio-icon{color:#7a9dc4}
+.studio-dialog{background:#fbfdff;box-shadow:0 24px 100px #0f335826}
+.studio-dialog::backdrop{background:rgba(11,28,52,.45)}
+.studio-dialog-icon{background:#e6eef9}

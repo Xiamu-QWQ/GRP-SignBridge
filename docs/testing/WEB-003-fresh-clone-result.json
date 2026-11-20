@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-11",
+  "scope": "fresh GitHub clone and fresh local Python environment, same macOS M4 computer; not a second person or cross-platform accuracy evaluation",
+  "functional_code_commit": "ca738f9e964f0047bd5a36e90394fe6296521743",
+  "python": "3.12.14",
+  "isolated_venv": true,
+  "system_site_packages": false,
+  "imports_from_new_environment": true,
+  "git_clone_clean_after_setup": true,
+  "assets": "Required files obtained through GitHub LFS in the fresh clone; no weights copied from the original workspace",
+  "fixed_upstream_commit": "eed438bcb49e30405cd6ccdfcccca330c134e830",
+  "asset_hash_checks": 11,
+  "labelled_sample_hash_checks": 14,
+  "web_files_verified": [
+    "index.html",
+    "js/app.js",
+    "js/studio.js",
+    "js/video-flow.js",
+    "js/capture.js",
+    "video-flow.css"
+  ],
+  "started_own_server": true,
+  "sample": {
+    "source_clip_id": "-98tdkCF-sY_9-5-rgb_front.mp4",
+    "sha256": "339da34558c8ed6d9ec58cc8a941e0967653e4bbf48f69c3cd00a70ba26324a4",
+    "reference": "Thank you very much.",
+    "frames": 42,
+    "duration_seconds": 1.75
+  },
+  "reference_sent_to_model": false,
+  "model_output": "Thank you very much.",
+  "example_only": false,
+  "frames": 42,
+  "selected_frames": 42,
+  "timings": {
+    "pose_seconds": 4.038,
+    "generation_seconds": 0.974,
+    "preparation_seconds": 0.495,
+    "processing_seconds": 5.507,
+    "queue_seconds": 0.0
+  },
+  "http_request_to_result_seconds": 5.571,
+  "passed": true
+}

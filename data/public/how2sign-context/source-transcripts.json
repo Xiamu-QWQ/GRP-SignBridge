@@ -1,0 +1,1540 @@
+{
+  "dataset": "How2Sign",
+  "split": "train",
+  "sources": {
+    "-0daC3SWCPQ": [
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_0",
+        "SENTENCE_NAME": "-0daC3SWCPQ_0-5-rgb_front",
+        "START_REALIGNED": "0.66",
+        "END_REALIGNED": "1.06",
+        "SENTENCE": "Hello!",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_1",
+        "SENTENCE_NAME": "-0daC3SWCPQ_1-5-rgb_front",
+        "START_REALIGNED": "1.06",
+        "END_REALIGNED": "4.65",
+        "SENTENCE": "We are Terry and Laura Neven.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_2",
+        "SENTENCE_NAME": "-0daC3SWCPQ_2-5-rgb_front",
+        "START_REALIGNED": "4.65",
+        "END_REALIGNED": "10.88",
+        "SENTENCE": "I am the administrator of California educators and principal of Sunland Christian School.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_3",
+        "SENTENCE_NAME": "-0daC3SWCPQ_3-5-rgb_front",
+        "START_REALIGNED": "10.88",
+        "END_REALIGNED": "16.57",
+        "SENTENCE": "This clip we will talk about the benefits to home schooling.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_4",
+        "SENTENCE_NAME": "-0daC3SWCPQ_4-5-rgb_front",
+        "START_REALIGNED": "16.57",
+        "END_REALIGNED": "34.55",
+        "SENTENCE": "Many families begin to home school not because of concerns of academics or because of concerns of the local public or private school because they are concerned about things relative to the family.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_5",
+        "SENTENCE_NAME": "-0daC3SWCPQ_5-5-rgb_front",
+        "START_REALIGNED": "34.55",
+        "END_REALIGNED": "39.54",
+        "SENTENCE": "Home schooling can provide a great opportunity for family unity.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_6",
+        "SENTENCE_NAME": "-0daC3SWCPQ_6-5-rgb_front",
+        "START_REALIGNED": "39.54",
+        "END_REALIGNED": "43.76",
+        "SENTENCE": "To do things together, to learn together and to grow together.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_7",
+        "SENTENCE_NAME": "-0daC3SWCPQ_7-5-rgb_front",
+        "START_REALIGNED": "43.76",
+        "END_REALIGNED": "52.72",
+        "SENTENCE": "In specifically Southern California there is a lot of issues relative to a flexibility of schedule.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_8",
+        "SENTENCE_NAME": "-0daC3SWCPQ_8-5-rgb_front",
+        "START_REALIGNED": "52.72",
+        "END_REALIGNED": "59.22",
+        "SENTENCE": "It is important to understand that home schooling allows for great flexibility.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_9",
+        "SENTENCE_NAME": "-0daC3SWCPQ_9-5-rgb_front",
+        "START_REALIGNED": "59.23",
+        "END_REALIGNED": "66.52",
+        "SENTENCE": "Moms are already running around like chickens with their heads cut off, taxing kids here and there.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_10",
+        "SENTENCE_NAME": "-0daC3SWCPQ_10-5-rgb_front",
+        "START_REALIGNED": "66.52",
+        "END_REALIGNED": "74.45",
+        "SENTENCE": "When you teach your children at home, it allows you a greater opportunity to have time as a family.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_11",
+        "SENTENCE_NAME": "-0daC3SWCPQ_11-5-rgb_front",
+        "START_REALIGNED": "74.45",
+        "END_REALIGNED": "79.8",
+        "SENTENCE": "One important reason for the benefit of home schooling is academic success.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_12",
+        "SENTENCE_NAME": "-0daC3SWCPQ_12-5-rgb_front",
+        "START_REALIGNED": "82.25",
+        "END_REALIGNED": "92.85",
+        "SENTENCE": "Researh says that the average home school child is 1 to 2 grades levels above their public or private school peers.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-0daC3SWCPQ",
+        "VIDEO_NAME": "-0daC3SWCPQ-5-rgb_front",
+        "SENTENCE_ID": "-0daC3SWCPQ_13",
+        "SENTENCE_NAME": "-0daC3SWCPQ_13-5-rgb_front",
+        "START_REALIGNED": "92.85",
+        "END_REALIGNED": "99.84",
+        "SENTENCE": "These are just some of the wonderful benefits why families home school.",
+        "source_split": "train"
+      }
+    ],
+    "3bw1RCf2ZrY": [
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_0",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_0-3-rgb_front",
+        "START_REALIGNED": "0.46",
+        "END_REALIGNED": "0.89",
+        "SENTENCE": "How are you?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_1",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_1-3-rgb_front",
+        "START_REALIGNED": "1.44",
+        "END_REALIGNED": "11.12",
+        "SENTENCE": "Jeff Klein here vodka connoisseur and resident bartender here at Beak's Old Florida in St. Petersburg.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_2",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_2-3-rgb_front",
+        "START_REALIGNED": "11.12",
+        "END_REALIGNED": "14.95",
+        "SENTENCE": "And I'm going to tell you about the best Smirnoff vodka.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_3",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_3-3-rgb_front",
+        "START_REALIGNED": "14.95",
+        "END_REALIGNED": "19.62",
+        "SENTENCE": "Now there's a lot of different flavors and Smirnoff has been around for awhile obviously.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_4",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_4-3-rgb_front",
+        "START_REALIGNED": "19.61",
+        "END_REALIGNED": "21.6",
+        "SENTENCE": "My favorite though is the classic.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_5",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_5-3-rgb_front",
+        "START_REALIGNED": "21.6",
+        "END_REALIGNED": "27.89",
+        "SENTENCE": "Just your red label eighty proof Smirnoff vodka.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_6",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_6-3-rgb_front",
+        "START_REALIGNED": "27.89",
+        "END_REALIGNED": "32.72",
+        "SENTENCE": "It's consistently ranked in the top ten over the past, over the past decade.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_7",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_7-3-rgb_front",
+        "START_REALIGNED": "32.73",
+        "END_REALIGNED": "38.05",
+        "SENTENCE": "And there's a clean crisp flavor to it that can not be beat.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_8",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_8-3-rgb_front",
+        "START_REALIGNED": "38.06",
+        "END_REALIGNED": "48.5",
+        "SENTENCE": "Now if you are somebody who cares for maybe a little something sweeter when they are drinking I would recommend the blueberry flavored Smirnoff.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_9",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_9-3-rgb_front",
+        "START_REALIGNED": "48.5",
+        "END_REALIGNED": "51.28",
+        "SENTENCE": "It's a nice flavor, it's not to sweet and it's extremely versatile.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_10",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_10-3-rgb_front",
+        "START_REALIGNED": "51.28",
+        "END_REALIGNED": "60.06",
+        "SENTENCE": "Whether with cranberry juice, soda water or just by itself on the rocks or as a martini.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_11",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_11-3-rgb_front",
+        "START_REALIGNED": "60.06",
+        "END_REALIGNED": "66.63",
+        "SENTENCE": "It gives you that little bit of flavor while keeping that crisp vodka that you like.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "3bw1RCf2ZrY",
+        "VIDEO_NAME": "3bw1RCf2ZrY-3-rgb_front",
+        "SENTENCE_ID": "3bw1RCf2ZrY_12",
+        "SENTENCE_NAME": "3bw1RCf2ZrY_12-3-rgb_front",
+        "START_REALIGNED": "66.64",
+        "END_REALIGNED": "75.14",
+        "SENTENCE": "So once again my name is Jeff Klein vodka connoisseur and bartender here at Beak's Old Florida and that's the best Smirnoff vodka.",
+        "source_split": "train"
+      }
+    ],
+    "cQBrXCcfDyc": [
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_0",
+        "SENTENCE_NAME": "cQBrXCcfDyc_0-5-rgb_front",
+        "START_REALIGNED": "0.93",
+        "END_REALIGNED": "8.55",
+        "SENTENCE": "Hi, I'm magician Paul Weatherbee, and I'm going to show you a magic trick.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_1",
+        "SENTENCE_NAME": "cQBrXCcfDyc_1-5-rgb_front",
+        "START_REALIGNED": "8.55",
+        "END_REALIGNED": "12.89",
+        "SENTENCE": "I'm going to need to borrow a dollar from a spectator.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_2",
+        "SENTENCE_NAME": "cQBrXCcfDyc_2-5-rgb_front",
+        "START_REALIGNED": "13.77",
+        "END_REALIGNED": "16.22",
+        "SENTENCE": "Sir, could you please come on up with your dollar?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_3",
+        "SENTENCE_NAME": "cQBrXCcfDyc_3-5-rgb_front",
+        "START_REALIGNED": "16.23",
+        "END_REALIGNED": "17.13",
+        "SENTENCE": "There it is, very good.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_4",
+        "SENTENCE_NAME": "cQBrXCcfDyc_4-5-rgb_front",
+        "START_REALIGNED": "17.14",
+        "END_REALIGNED": "17.7",
+        "SENTENCE": "Ah, yes.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_5",
+        "SENTENCE_NAME": "cQBrXCcfDyc_5-5-rgb_front",
+        "START_REALIGNED": "17.7",
+        "END_REALIGNED": "25.17",
+        "SENTENCE": "I'm going to write down the serial number of that dollar, because as you know, each dollar has a separate serial number.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_6",
+        "SENTENCE_NAME": "cQBrXCcfDyc_6-5-rgb_front",
+        "START_REALIGNED": "25.17",
+        "END_REALIGNED": "28.94",
+        "SENTENCE": "That's the way they can be identified later.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_7",
+        "SENTENCE_NAME": "cQBrXCcfDyc_7-5-rgb_front",
+        "START_REALIGNED": "28.94",
+        "END_REALIGNED": "33.27",
+        "SENTENCE": "Okay, I'd like you to take your dollar bill and roll it up, if you would.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_8",
+        "SENTENCE_NAME": "cQBrXCcfDyc_8-5-rgb_front",
+        "START_REALIGNED": "36.41",
+        "END_REALIGNED": "43.26",
+        "SENTENCE": "Just roll it right up and place it into my left hand.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_9",
+        "SENTENCE_NAME": "cQBrXCcfDyc_9-5-rgb_front",
+        "START_REALIGNED": "43.26",
+        "END_REALIGNED": "44.66",
+        "SENTENCE": "Roll it right up tight.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_10",
+        "SENTENCE_NAME": "cQBrXCcfDyc_10-5-rgb_front",
+        "START_REALIGNED": "47.06",
+        "END_REALIGNED": "47.74",
+        "SENTENCE": "Very good.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_11",
+        "SENTENCE_NAME": "cQBrXCcfDyc_11-5-rgb_front",
+        "START_REALIGNED": "47.75",
+        "END_REALIGNED": "49.07",
+        "SENTENCE": "Right there.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_12",
+        "SENTENCE_NAME": "cQBrXCcfDyc_12-5-rgb_front",
+        "START_REALIGNED": "49.07",
+        "END_REALIGNED": "50.8",
+        "SENTENCE": "You can see it there?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_13",
+        "SENTENCE_NAME": "cQBrXCcfDyc_13-5-rgb_front",
+        "START_REALIGNED": "50.8",
+        "END_REALIGNED": "53.13",
+        "SENTENCE": "Okay, I'm going to take your dollar bill.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_14",
+        "SENTENCE_NAME": "cQBrXCcfDyc_14-5-rgb_front",
+        "START_REALIGNED": "58.33",
+        "END_REALIGNED": "71.01",
+        "SENTENCE": "I'm going to cover it up with this handkerchief, and better yet, what we'll do is, grab it right by the top here.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_15",
+        "SENTENCE_NAME": "cQBrXCcfDyc_15-5-rgb_front",
+        "START_REALIGNED": "71.01",
+        "END_REALIGNED": "72.47",
+        "SENTENCE": "Can you feel it in there?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_16",
+        "SENTENCE_NAME": "cQBrXCcfDyc_16-5-rgb_front",
+        "START_REALIGNED": "72.46",
+        "END_REALIGNED": "73.97",
+        "SENTENCE": "Can you hold it?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_17",
+        "SENTENCE_NAME": "cQBrXCcfDyc_17-5-rgb_front",
+        "START_REALIGNED": "73.97",
+        "END_REALIGNED": "78.23",
+        "SENTENCE": "You got a hold of it?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_18",
+        "SENTENCE_NAME": "cQBrXCcfDyc_18-5-rgb_front",
+        "START_REALIGNED": "78.24",
+        "END_REALIGNED": "79.74",
+        "SENTENCE": "Okay, very good.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_19",
+        "SENTENCE_NAME": "cQBrXCcfDyc_19-5-rgb_front",
+        "START_REALIGNED": "79.74",
+        "END_REALIGNED": "88.44",
+        "SENTENCE": "Now, I've got a magic...magic knife right here, New York style credit card.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_20",
+        "SENTENCE_NAME": "cQBrXCcfDyc_20-5-rgb_front",
+        "START_REALIGNED": "88.43",
+        "END_REALIGNED": "93.57",
+        "SENTENCE": "We'll tap once here, and tap once here.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_21",
+        "SENTENCE_NAME": "cQBrXCcfDyc_21-5-rgb_front",
+        "START_REALIGNED": "93.57",
+        "END_REALIGNED": "98.57",
+        "SENTENCE": "When I count to three, let go.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_22",
+        "SENTENCE_NAME": "cQBrXCcfDyc_22-5-rgb_front",
+        "START_REALIGNED": "98.57",
+        "END_REALIGNED": "99.5",
+        "SENTENCE": "Are you ready?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_23",
+        "SENTENCE_NAME": "cQBrXCcfDyc_23-5-rgb_front",
+        "START_REALIGNED": "99.5",
+        "END_REALIGNED": "99.88",
+        "SENTENCE": "One, two, three, and the dollar is gone!",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_24",
+        "SENTENCE_NAME": "cQBrXCcfDyc_24-5-rgb_front",
+        "START_REALIGNED": "99.88",
+        "END_REALIGNED": "102.63",
+        "SENTENCE": "Where could it be, you might ask.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_25",
+        "SENTENCE_NAME": "cQBrXCcfDyc_25-5-rgb_front",
+        "START_REALIGNED": "102.63",
+        "END_REALIGNED": "109.36",
+        "SENTENCE": "Well, we have an orange right here.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_26",
+        "SENTENCE_NAME": "cQBrXCcfDyc_26-5-rgb_front",
+        "START_REALIGNED": "109.36",
+        "END_REALIGNED": "113.57",
+        "SENTENCE": "Just take a look at this.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_27",
+        "SENTENCE_NAME": "cQBrXCcfDyc_27-5-rgb_front",
+        "START_REALIGNED": "113.57",
+        "END_REALIGNED": "115.58",
+        "SENTENCE": "Cut that right around there like that.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_28",
+        "SENTENCE_NAME": "cQBrXCcfDyc_28-5-rgb_front",
+        "START_REALIGNED": "115.58",
+        "END_REALIGNED": "129.79",
+        "SENTENCE": "There is the dollar in the orange.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_29",
+        "SENTENCE_NAME": "cQBrXCcfDyc_29-5-rgb_front",
+        "START_REALIGNED": "129.79",
+        "END_REALIGNED": "132.7",
+        "SENTENCE": "Here is the serial number.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_30",
+        "SENTENCE_NAME": "cQBrXCcfDyc_30-5-rgb_front",
+        "START_REALIGNED": "132.7",
+        "END_REALIGNED": "138.06",
+        "SENTENCE": "Take the dollar out of the orange and make sure that the serial number matches.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_31",
+        "SENTENCE_NAME": "cQBrXCcfDyc_31-5-rgb_front",
+        "START_REALIGNED": "146.14",
+        "END_REALIGNED": "147.39",
+        "SENTENCE": "Does it match?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_32",
+        "SENTENCE_NAME": "cQBrXCcfDyc_32-5-rgb_front",
+        "START_REALIGNED": "147.39",
+        "END_REALIGNED": "148.13",
+        "SENTENCE": "(Yes, it does.)",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_33",
+        "SENTENCE_NAME": "cQBrXCcfDyc_33-5-rgb_front",
+        "START_REALIGNED": "148.13",
+        "END_REALIGNED": "150.6",
+        "SENTENCE": "There you have it!",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_34",
+        "SENTENCE_NAME": "cQBrXCcfDyc_34-5-rgb_front",
+        "START_REALIGNED": "150.6",
+        "END_REALIGNED": "156.08",
+        "SENTENCE": "Now, I'm going to tell you how this trick is done.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_35",
+        "SENTENCE_NAME": "cQBrXCcfDyc_35-5-rgb_front",
+        "START_REALIGNED": "156.08",
+        "END_REALIGNED": "162.5",
+        "SENTENCE": "First you get an orange, and you cut the end off the orange.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_36",
+        "SENTENCE_NAME": "cQBrXCcfDyc_36-5-rgb_front",
+        "START_REALIGNED": "162.5",
+        "END_REALIGNED": "170.94",
+        "SENTENCE": "You stick a pencil in the orange, and then you roll up a dollar bill.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_37",
+        "SENTENCE_NAME": "cQBrXCcfDyc_37-5-rgb_front",
+        "START_REALIGNED": "170.94",
+        "END_REALIGNED": "176.64",
+        "SENTENCE": "Before you roll it up, write down the serial number.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_38",
+        "SENTENCE_NAME": "cQBrXCcfDyc_38-5-rgb_front",
+        "START_REALIGNED": "176.64",
+        "END_REALIGNED": "185.61",
+        "SENTENCE": "And then you stick it into the orange, and put the little knob back on.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_39",
+        "SENTENCE_NAME": "cQBrXCcfDyc_39-5-rgb_front",
+        "START_REALIGNED": "185.61",
+        "END_REALIGNED": "189.13",
+        "SENTENCE": "In the cloth, I have a piece of rolled up paper sewn in the hem.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_40",
+        "SENTENCE_NAME": "cQBrXCcfDyc_40-5-rgb_front",
+        "START_REALIGNED": "189.13",
+        "END_REALIGNED": "194.61",
+        "SENTENCE": "That way, when the person is holding it, they think it's really the dollar.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_41",
+        "SENTENCE_NAME": "cQBrXCcfDyc_41-5-rgb_front",
+        "START_REALIGNED": "194.61",
+        "END_REALIGNED": "205.24",
+        "SENTENCE": "So, when I write down the serial number of their dollar, I've already written this down, and I just act like I'm writing this down.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_42",
+        "SENTENCE_NAME": "cQBrXCcfDyc_42-5-rgb_front",
+        "START_REALIGNED": "205.24",
+        "END_REALIGNED": "212.07",
+        "SENTENCE": "So, they give me the dollar in my hand.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_43",
+        "SENTENCE_NAME": "cQBrXCcfDyc_43-5-rgb_front",
+        "START_REALIGNED": "212.07",
+        "END_REALIGNED": "218.75",
+        "SENTENCE": "I take their dollar as I'm reaching for the knife, and put it in my pocket, then give them this wadded up piece of paper to hold.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_44",
+        "SENTENCE_NAME": "cQBrXCcfDyc_44-5-rgb_front",
+        "START_REALIGNED": "218.76",
+        "END_REALIGNED": "226.74",
+        "SENTENCE": "And then the rest is just cutting open the orange to reveal the dollar.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "cQBrXCcfDyc",
+        "VIDEO_NAME": "cQBrXCcfDyc-5-rgb_front",
+        "SENTENCE_ID": "cQBrXCcfDyc_45",
+        "SENTENCE_NAME": "cQBrXCcfDyc_45-5-rgb_front",
+        "START_REALIGNED": "226.74",
+        "END_REALIGNED": "231.53",
+        "SENTENCE": "Have fun, and keep the magic in your life.",
+        "source_split": "train"
+      }
+    ],
+    "-BKq3iOBB9k": [
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_0",
+        "SENTENCE_NAME": "-BKq3iOBB9k_0-3-rgb_front",
+        "START_REALIGNED": "0.63",
+        "END_REALIGNED": "5.22",
+        "SENTENCE": "Okay, I'm giving my speech now.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_1",
+        "SENTENCE_NAME": "-BKq3iOBB9k_1-3-rgb_front",
+        "START_REALIGNED": "5.26",
+        "END_REALIGNED": "8.16",
+        "SENTENCE": "Okay, I'm giving my speech with my note cards.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_2",
+        "SENTENCE_NAME": "-BKq3iOBB9k_2-3-rgb_front",
+        "START_REALIGNED": "8.17",
+        "END_REALIGNED": "11.35",
+        "SENTENCE": "We're going to talk about note cards people.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_3",
+        "SENTENCE_NAME": "-BKq3iOBB9k_3-3-rgb_front",
+        "START_REALIGNED": "11.37",
+        "END_REALIGNED": "17.47",
+        "SENTENCE": "Note cards are a great thing to use, and most people prefer small cards for note cards.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_4",
+        "SENTENCE_NAME": "-BKq3iOBB9k_4-3-rgb_front",
+        "START_REALIGNED": "17.54",
+        "END_REALIGNED": "22.39",
+        "SENTENCE": "But a lot of people like to work straight off a piece of paper off of their outline.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_5",
+        "SENTENCE_NAME": "-BKq3iOBB9k_5-3-rgb_front",
+        "START_REALIGNED": "22.41",
+        "END_REALIGNED": "26.43",
+        "SENTENCE": "Now there's a few problems with note cards, and I want to warn you about them.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_6",
+        "SENTENCE_NAME": "-BKq3iOBB9k_6-3-rgb_front",
+        "START_REALIGNED": "26.43",
+        "END_REALIGNED": "27.76",
+        "SENTENCE": "That's one.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_7",
+        "SENTENCE_NAME": "-BKq3iOBB9k_7-3-rgb_front",
+        "START_REALIGNED": "27.75",
+        "END_REALIGNED": "36.26",
+        "SENTENCE": "You might drop them, and then what happens, you're already nervous, you're scrambling, you're scrambling, okay, okay, okay, I got it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_8",
+        "SENTENCE_NAME": "-BKq3iOBB9k_8-3-rgb_front",
+        "START_REALIGNED": "36.27",
+        "END_REALIGNED": "37.58",
+        "SENTENCE": "I'm ready to go.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_9",
+        "SENTENCE_NAME": "-BKq3iOBB9k_9-3-rgb_front",
+        "START_REALIGNED": "38.94",
+        "END_REALIGNED": "41.53",
+        "SENTENCE": "And that would be problem two.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_10",
+        "SENTENCE_NAME": "-BKq3iOBB9k_10-3-rgb_front",
+        "START_REALIGNED": "41.56",
+        "END_REALIGNED": "46.67",
+        "SENTENCE": "Holding the note card or the paper in front of your face.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_11",
+        "SENTENCE_NAME": "-BKq3iOBB9k_11-3-rgb_front",
+        "START_REALIGNED": "46.67",
+        "END_REALIGNED": "48.48",
+        "SENTENCE": "You can't hold that in front of your face.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_12",
+        "SENTENCE_NAME": "-BKq3iOBB9k_12-3-rgb_front",
+        "START_REALIGNED": "48.5",
+        "END_REALIGNED": "55.98",
+        "SENTENCE": "I can't build a relationship with you if I can't see your face.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_13",
+        "SENTENCE_NAME": "-BKq3iOBB9k_13-3-rgb_front",
+        "START_REALIGNED": "56.0",
+        "END_REALIGNED": "66.77",
+        "SENTENCE": "Another thing, you've got to remember to breathe like I talked about last time, or you'll be up here giving your speech and I'll be so focused on your papers that I won't listen to you.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_14",
+        "SENTENCE_NAME": "-BKq3iOBB9k_14-3-rgb_front",
+        "START_REALIGNED": "66.87",
+        "END_REALIGNED": "71.73",
+        "SENTENCE": "Okay, hold your note cards, use your note cards, keep them down here.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_15",
+        "SENTENCE_NAME": "-BKq3iOBB9k_15-3-rgb_front",
+        "START_REALIGNED": "72.48",
+        "END_REALIGNED": "76.4",
+        "SENTENCE": "And something else that's really important, and I see this a lot with note cards.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_16",
+        "SENTENCE_NAME": "-BKq3iOBB9k_16-3-rgb_front",
+        "START_REALIGNED": "76.41",
+        "END_REALIGNED": "82.85",
+        "SENTENCE": "You drop your note cards, you lose your place, never ever apologize.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_17",
+        "SENTENCE_NAME": "-BKq3iOBB9k_17-3-rgb_front",
+        "START_REALIGNED": "82.86",
+        "END_REALIGNED": "94.24",
+        "SENTENCE": "Never, ever in the middle of your speech tell me what a bad job you're doing or how bad I must think you are, or how sorry you are, because none of that's true.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_18",
+        "SENTENCE_NAME": "-BKq3iOBB9k_18-3-rgb_front",
+        "START_REALIGNED": "94.24",
+        "END_REALIGNED": "96.95",
+        "SENTENCE": "Visualize success, remember.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_19",
+        "SENTENCE_NAME": "-BKq3iOBB9k_19-3-rgb_front",
+        "START_REALIGNED": "96.98",
+        "END_REALIGNED": "103.85",
+        "SENTENCE": "All you have to say is, excuse me just a minute, and if you're funny you can make a joke.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_20",
+        "SENTENCE_NAME": "-BKq3iOBB9k_20-3-rgb_front",
+        "START_REALIGNED": "103.85",
+        "END_REALIGNED": "107.26",
+        "SENTENCE": "Remember, only if you're funny.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_21",
+        "SENTENCE_NAME": "-BKq3iOBB9k_21-3-rgb_front",
+        "START_REALIGNED": "107.27",
+        "END_REALIGNED": "111.19",
+        "SENTENCE": "So note cards are a really important tool, but keep them organized.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_22",
+        "SENTENCE_NAME": "-BKq3iOBB9k_22-3-rgb_front",
+        "START_REALIGNED": "111.21",
+        "END_REALIGNED": "113.46",
+        "SENTENCE": "That way they can keep your organized.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-BKq3iOBB9k",
+        "VIDEO_NAME": "-BKq3iOBB9k-3-rgb_front",
+        "SENTENCE_ID": "-BKq3iOBB9k_23",
+        "SENTENCE_NAME": "-BKq3iOBB9k_23-3-rgb_front",
+        "START_REALIGNED": "113.46",
+        "END_REALIGNED": "119.25",
+        "SENTENCE": "Keep them out of your face, and maybe you even put your hands down so that I don't see you shaking.",
+        "source_split": "train"
+      }
+    ],
+    "-8tIt1vEinQ": [
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_0",
+        "SENTENCE_NAME": "-8tIt1vEinQ_0-8-rgb_front",
+        "START_REALIGNED": "0.55",
+        "END_REALIGNED": "4.47",
+        "SENTENCE": "Right now I'm going to show you that, colors, I want to say cripple some people.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_1",
+        "SENTENCE_NAME": "-8tIt1vEinQ_1-8-rgb_front",
+        "START_REALIGNED": "7.54",
+        "END_REALIGNED": "12.86",
+        "SENTENCE": "They get a mind set that they have to use the same colors over and over and over and over again.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_2",
+        "SENTENCE_NAME": "-8tIt1vEinQ_2-8-rgb_front",
+        "START_REALIGNED": "14.4",
+        "END_REALIGNED": "24.0",
+        "SENTENCE": "What you should do is when you're practicing, if you've got multiple colors like I do here, I have a tee shirt rack that's got 28, 29 colors on it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_3",
+        "SENTENCE_NAME": "-8tIt1vEinQ_3-8-rgb_front",
+        "START_REALIGNED": "24.23",
+        "END_REALIGNED": "26.39",
+        "SENTENCE": "And you'll see that I have multiple air brushes.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_4",
+        "SENTENCE_NAME": "-8tIt1vEinQ_4-8-rgb_front",
+        "START_REALIGNED": "26.53",
+        "END_REALIGNED": "28.51",
+        "SENTENCE": "At one time I had an air brush on every color.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_5",
+        "SENTENCE_NAME": "-8tIt1vEinQ_5-8-rgb_front",
+        "START_REALIGNED": "29.08",
+        "END_REALIGNED": "32.14",
+        "SENTENCE": "And it just increases speed and efficiency whenever you're painting something.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_6",
+        "SENTENCE_NAME": "-8tIt1vEinQ_6-8-rgb_front",
+        "START_REALIGNED": "32.91",
+        "END_REALIGNED": "36.32",
+        "SENTENCE": "Just take a color, say I've got brown.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_7",
+        "SENTENCE_NAME": "-8tIt1vEinQ_7-8-rgb_front",
+        "START_REALIGNED": "36.46",
+        "END_REALIGNED": "39.22",
+        "SENTENCE": "Just find out what colors look good together with it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_8",
+        "SENTENCE_NAME": "-8tIt1vEinQ_8-8-rgb_front",
+        "START_REALIGNED": "39.38",
+        "END_REALIGNED": "42.02",
+        "SENTENCE": "I just draw a line of it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_9",
+        "SENTENCE_NAME": "-8tIt1vEinQ_9-8-rgb_front",
+        "START_REALIGNED": "42.37",
+        "END_REALIGNED": "43.26",
+        "SENTENCE": "Right in the middle.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_10",
+        "SENTENCE_NAME": "-8tIt1vEinQ_10-8-rgb_front",
+        "START_REALIGNED": "48.07",
+        "END_REALIGNED": "48.46",
+        "SENTENCE": "Okay.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_11",
+        "SENTENCE_NAME": "-8tIt1vEinQ_11-8-rgb_front",
+        "START_REALIGNED": "48.66",
+        "END_REALIGNED": "51.56",
+        "SENTENCE": "What colors do you think going to look good with it?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_12",
+        "SENTENCE_NAME": "-8tIt1vEinQ_12-8-rgb_front",
+        "START_REALIGNED": "51.71",
+        "END_REALIGNED": "55.54",
+        "SENTENCE": "I don't know, let's try some yellow.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_13",
+        "SENTENCE_NAME": "-8tIt1vEinQ_13-8-rgb_front",
+        "START_REALIGNED": "55.93",
+        "END_REALIGNED": "60.76",
+        "SENTENCE": "Just butt it up right next to it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_14",
+        "SENTENCE_NAME": "-8tIt1vEinQ_14-8-rgb_front",
+        "START_REALIGNED": "62.41",
+        "END_REALIGNED": "64.05",
+        "SENTENCE": "Yeah sure they look good together.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_15",
+        "SENTENCE_NAME": "-8tIt1vEinQ_15-8-rgb_front",
+        "START_REALIGNED": "67.84",
+        "END_REALIGNED": "71.49",
+        "SENTENCE": "You know brown and green and blue are going to look good together because they're earth tones.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_16",
+        "SENTENCE_NAME": "-8tIt1vEinQ_16-8-rgb_front",
+        "START_REALIGNED": "71.66",
+        "END_REALIGNED": "73.05",
+        "SENTENCE": "What about pink?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_17",
+        "SENTENCE_NAME": "-8tIt1vEinQ_17-8-rgb_front",
+        "START_REALIGNED": "73.66",
+        "END_REALIGNED": "75.94",
+        "SENTENCE": "Does pink look good with brown?",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_18",
+        "SENTENCE_NAME": "-8tIt1vEinQ_18-8-rgb_front",
+        "START_REALIGNED": "81.38",
+        "END_REALIGNED": "82.19",
+        "SENTENCE": "Yes it does.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_19",
+        "SENTENCE_NAME": "-8tIt1vEinQ_19-8-rgb_front",
+        "START_REALIGNED": "82.38",
+        "END_REALIGNED": "84.11",
+        "SENTENCE": "It looks very good with brown.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_20",
+        "SENTENCE_NAME": "-8tIt1vEinQ_20-8-rgb_front",
+        "START_REALIGNED": "84.19",
+        "END_REALIGNED": "90.0",
+        "SENTENCE": "You just got to remember that, don't be afraid to put colors together.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_21",
+        "SENTENCE_NAME": "-8tIt1vEinQ_21-8-rgb_front",
+        "START_REALIGNED": "90.4",
+        "END_REALIGNED": "99.39",
+        "SENTENCE": "One thing my father taught me was, if you've got colors that are opposite of the color wheel, and that means if it's a cold color or a hot color meaning red or blue.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_22",
+        "SENTENCE_NAME": "-8tIt1vEinQ_22-8-rgb_front",
+        "START_REALIGNED": "99.47",
+        "END_REALIGNED": "106.96",
+        "SENTENCE": "If you put them together they're going to vibrate against each other and they're going to get your attention and that's the whole point of putting them together is to get your attention.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_23",
+        "SENTENCE_NAME": "-8tIt1vEinQ_23-8-rgb_front",
+        "START_REALIGNED": "107.03",
+        "END_REALIGNED": "109.24",
+        "SENTENCE": "So don't be afraid to put colors together.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_24",
+        "SENTENCE_NAME": "-8tIt1vEinQ_24-8-rgb_front",
+        "START_REALIGNED": "110.11",
+        "END_REALIGNED": "112.96",
+        "SENTENCE": "Pink and brown, do something cool with the brown letters with a pink background and it'll look nice.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "-8tIt1vEinQ",
+        "VIDEO_NAME": "-8tIt1vEinQ-8-rgb_front",
+        "SENTENCE_ID": "-8tIt1vEinQ_25",
+        "SENTENCE_NAME": "-8tIt1vEinQ_25-8-rgb_front",
+        "START_REALIGNED": "113.54",
+        "END_REALIGNED": "113.98",
+        "SENTENCE": "Thank you.",
+        "source_split": "train"
+      }
+    ],
+    "atQrRCf_Xxw": [
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_1",
+        "SENTENCE_NAME": "atQrRCf_Xxw_1-8-rgb_front",
+        "START_REALIGNED": "9.42",
+        "END_REALIGNED": "10.52",
+        "SENTENCE": "We're picking peaches now.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_2",
+        "SENTENCE_NAME": "atQrRCf_Xxw_2-8-rgb_front",
+        "START_REALIGNED": "10.76",
+        "END_REALIGNED": "15.76",
+        "SENTENCE": "A peach should smell very good first and foremost, it should have a nice fruity smell to it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_3",
+        "SENTENCE_NAME": "atQrRCf_Xxw_3-8-rgb_front",
+        "START_REALIGNED": "15.99",
+        "END_REALIGNED": "20.65",
+        "SENTENCE": "If it doesn't have a fruity smell it's not ripe, so make sure you pick it up and smell it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_4",
+        "SENTENCE_NAME": "atQrRCf_Xxw_4-8-rgb_front",
+        "START_REALIGNED": "20.95",
+        "END_REALIGNED": "23.03",
+        "SENTENCE": "You want to get your peach and pick it and you want to feel your peach.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_5",
+        "SENTENCE_NAME": "atQrRCf_Xxw_5-8-rgb_front",
+        "START_REALIGNED": "23.22",
+        "END_REALIGNED": "32.51",
+        "SENTENCE": "You want to feel your peach and make sure that it has a nice slight pressure like this one does, you don't want to push it too hard though you don't want to bruise your peach guys, be very gentle with the peach.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_6",
+        "SENTENCE_NAME": "atQrRCf_Xxw_6-8-rgb_front",
+        "START_REALIGNED": "33.71",
+        "END_REALIGNED": "41.62",
+        "SENTENCE": "You want to make sure there's no discoloration of the peach, you don't want to see any really, really dark moldy looking spots, you want it to be nice and clean like this one.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_7",
+        "SENTENCE_NAME": "atQrRCf_Xxw_7-8-rgb_front",
+        "START_REALIGNED": "41.8",
+        "END_REALIGNED": "47.6",
+        "SENTENCE": "Feel it again, make sure it's nice all the way around and you should have good peaches all the time.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_8",
+        "SENTENCE_NAME": "atQrRCf_Xxw_8-8-rgb_front",
+        "START_REALIGNED": "47.72",
+        "END_REALIGNED": "51.38",
+        "SENTENCE": "You want to store your peach outside of the refrigerator, not in the refrigerator.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_9",
+        "SENTENCE_NAME": "atQrRCf_Xxw_9-8-rgb_front",
+        "START_REALIGNED": "51.92",
+        "END_REALIGNED": "53.24",
+        "SENTENCE": "A lot of people make that mistake.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_10",
+        "SENTENCE_NAME": "atQrRCf_Xxw_10-8-rgb_front",
+        "START_REALIGNED": "53.45",
+        "END_REALIGNED": "67.25",
+        "SENTENCE": "So first and foremost; smell nice and fruity, feel nice and tender and you want to make sure there's no discoloration of any kind.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_11",
+        "SENTENCE_NAME": "atQrRCf_Xxw_11-8-rgb_front",
+        "START_REALIGNED": "67.6",
+        "END_REALIGNED": "75.13",
+        "SENTENCE": "You guys will have good peaches every time single times if you follow these simple, simple steps guys and make sure not to store in the refrigerator again, okay.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_12",
+        "SENTENCE_NAME": "atQrRCf_Xxw_12-8-rgb_front",
+        "START_REALIGNED": "79.09",
+        "END_REALIGNED": "88.51",
+        "SENTENCE": "Another thing I want to tell you actually is if you live somewhere that grows produce, you want to definitely buy from a local grower rather than buying from a big chain store.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_13",
+        "SENTENCE_NAME": "atQrRCf_Xxw_13-8-rgb_front",
+        "START_REALIGNED": "89.15",
+        "END_REALIGNED": "102.48",
+        "SENTENCE": "A lot of times these big chain stores just want to get their produce in and out and sell them as quick as possible so they're going to buy the produced unripe and they're going to hope they ripe on the way to the store and that's what they do.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_14",
+        "SENTENCE_NAME": "atQrRCf_Xxw_14-8-rgb_front",
+        "START_REALIGNED": "103.48",
+        "END_REALIGNED": "110.16",
+        "SENTENCE": "So these local farmers usually don't put their produce until it's nice and ripe, so look out for that guys.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "atQrRCf_Xxw",
+        "VIDEO_NAME": "atQrRCf_Xxw-8-rgb_front",
+        "SENTENCE_ID": "atQrRCf_Xxw_15",
+        "SENTENCE_NAME": "atQrRCf_Xxw_15-8-rgb_front",
+        "START_REALIGNED": "110.25",
+        "END_REALIGNED": "111.39",
+        "SENTENCE": "Thank you and have a good day.",
+        "source_split": "train"
+      }
+    ],
+    "0ybfW9vFAZ4": [
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_0",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_0-5-rgb_front",
+        "START_REALIGNED": "0.13",
+        "END_REALIGNED": "4.08",
+        "SENTENCE": "I've done a rough sketch with the pen.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_1",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_1-5-rgb_front",
+        "START_REALIGNED": "4.08",
+        "END_REALIGNED": "13.75",
+        "SENTENCE": "I'm now going to work over that, with black acrylic paint.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_2",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_2-5-rgb_front",
+        "START_REALIGNED": "13.75",
+        "END_REALIGNED": "25.12",
+        "SENTENCE": "Most of the paint I've used for the walls and the murals is actually just a standard interior eggshell, which I got from the paint store.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_3",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_3-5-rgb_front",
+        "START_REALIGNED": "25.13",
+        "END_REALIGNED": "30.79",
+        "SENTENCE": "As you know you can get any color mixed up that you like, so I had a variety of colors that I worked with.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_4",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_4-5-rgb_front",
+        "START_REALIGNED": "30.8",
+        "END_REALIGNED": "52.56",
+        "SENTENCE": "When I want to go into details, then I use my acrylic paints for the bright red flowers, and the blues and the black on the tiger.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_12",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_12-5-rgb_front",
+        "START_REALIGNED": "185.93",
+        "END_REALIGNED": "189.17",
+        "SENTENCE": "I understand that, I just don't do it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_13",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_13-5-rgb_front",
+        "START_REALIGNED": "189.17",
+        "END_REALIGNED": "193.37",
+        "SENTENCE": "I paint the way I feel intuitively that I should go.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_14",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_14-5-rgb_front",
+        "START_REALIGNED": "199.15",
+        "END_REALIGNED": "203.66",
+        "SENTENCE": "So in this section I want to do the tiger first.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_15",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_15-5-rgb_front",
+        "START_REALIGNED": "203.66",
+        "END_REALIGNED": "212.49",
+        "SENTENCE": "Yes, when I start painting behind, I may overlap onto the black, but that's okay, then I'll paint the black again.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_16",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_16-5-rgb_front",
+        "START_REALIGNED": "212.49",
+        "END_REALIGNED": "229.24",
+        "SENTENCE": "It's my particular method, and I said earlier, I have a tendency to paint in strange ways, I don't follow the norm.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_17",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_17-5-rgb_front",
+        "START_REALIGNED": "229.24",
+        "END_REALIGNED": "230.72",
+        "SENTENCE": "But this is the way I do it.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_18",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_18-5-rgb_front",
+        "START_REALIGNED": "230.72",
+        "END_REALIGNED": "235.21",
+        "SENTENCE": "And I think my point here is that I celebrate my way.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_19",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_19-5-rgb_front",
+        "START_REALIGNED": "235.21",
+        "END_REALIGNED": "246.02",
+        "SENTENCE": "So, anybody else's way I also celebrate, as long as they don't try to tell me to do it there way.",
+        "source_split": "train"
+      },
+      {
+        "VIDEO_ID": "0ybfW9vFAZ4",
+        "VIDEO_NAME": "0ybfW9vFAZ4-5-rgb_front",
+        "SENTENCE_ID": "0ybfW9vFAZ4_20",
+        "SENTENCE_NAME": "0ybfW9vFAZ4_20-5-rgb_front",
+        "START_REALIGNED": "246.42",
+        "END_REALIGNED": "246.83",
+        "SENTENCE": "I'm not trying to tell anybody to do it my way, I'm just showing you what I do.",
+        "source_split": "train"
+      }
+    ]
+  }
+}

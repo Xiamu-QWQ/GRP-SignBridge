@@ -9,18 +9,22 @@
 ```sh
 git clone https://github.com/Xiamu-QWQ/GRP-SignBridge.git
 cd GRP-SignBridge
-git switch develop
+git switch feat/asl-web-video-workflow
 ```
 
 私有仓库需要被邀请后才能访问。每人使用自己的 GitHub 账号和真实的提交身份，不共用凭据。
 
-运行现有网站需要 Node.js 22（最低 20）：
+ASL功能分支包含Git LFS管理的公开模型与视频，完整资产约2.65GB；运行算法前安装Git LFS并执行 `git lfs install`、`git lfs pull`。只查看代码时可用 `GIT_LFS_SKIP_SMUDGE=1 git clone ...` 跳过大文件，推理前再下载所需资产；指针文本不能代替模型或视频。运行环境和官方源码准备见 [阶段A说明](docs/stage-a-reproduction.md)。
+
+组员要使用当前完整功能，先按 [新电脑运行指南](docs/team-quickstart.md) 执行 `npm run setup`。日常使用 `npm run studio`；模型/API代码与Git LFS资源都在完整功能分支内。后续新开发任务仍按分支约定从develop建支或经review集成。
+
+运行完整工作台需要 Node.js 22（最低 20）和已准备的阶段A模型环境，先按 [视频工作台说明](docs/web-video-workflow.md) 安装 API 依赖：
 
 ```sh
-npm start
+npm run studio
 ```
 
-打开终端给出的 localhost 地址。现有网站不需要安装 npm 依赖；开发 API 或模型前先阅读 [API 边界](api/README.md) 和 [算法边界](recognition/README.md)。
+打开终端给出的 localhost 地址。仅预览静态网页用 `npm run web`，不需要模型环境或 npm 依赖；开发 API 或模型前先阅读 [API 边界](api/README.md) 和 [算法边界](recognition/README.md)。
 
 契约检查使用 Python 3.12（兼容 3.11+）：
 
@@ -80,6 +84,6 @@ python3 -m unittest discover -s tests/contracts -v
 - 适用检查完成，结果和失败证据可追溯；未运行写明原因。
 - 涉及数据/模型的运行记录包含代码、数据划分、模型、配置和 API 版本。
 - 至少一位其他组员复核；接口改动请使用方参与。
-- 不包含研究影像、身份记录、权重和凭据。
+- 不包含参与者影像、身份记录和凭据。用户授权的公开资产限于 `artifacts/stage-a/`、`data/public/how2sign-daily/`、`data/public/how2sign-context/`、根目录 `test_videoSample/`，二进制通过各自清单的Git LFS和锁定哈希检查；其他研究材料仍按数据规范保存。
 
 平台强制分支保护的实际状态见 [管理状态](docs/repository-admin.md)。CI 通过不等于功能、语言准确性、研究伦理或课程验收全部通过。

@@ -1,18 +1,18 @@
-import http from 'node:http';
-import {readFile, stat} from 'node:fs/promises';
+// Launch the same-origin app in the isolated inference environment.
+import { existsSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {resolve, extname, sep} from 'node:path';
-const root = fileURLToPath(new URL('./dist/', import.meta.url));
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.json':'application/json'};
-const port = Number(process.env.PORT || 4173);
-http.createServer(async (req,res) => {
-  try {
-    const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-    const path = resolve(root, '.' + (pathname.endsWith('/') ? pathname+'index.html' : pathname));
-    if(!path.startsWith(resolve(root)+sep)) { res.writeHead(403).end(); return; }
-    if(!(await stat(path)).isFile()) throw new Error('Not found');
-    const data = await readFile(path);
-    res.writeHead(200, {'Content-Type':types[extname(path)] || 'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache','Referrer-Policy':'strict-origin-when-cross-origin'});
-    res.end(req.method === 'HEAD' ? undefined : data);
-  } catch { res.writeHead(404,{'Content-Type':'text/plain'}).end('Page not found'); }
-}).listen(port,'127.0.0.1',()=>console.log(`SignBridge preview: http://127.0.0.1:${port}`));
+import { resolve } from 'node:path';
+const root = fileURLToPath(new URL('.', import.meta.url));
+const runtime = process.env.SIGNBRIDGE_RUNTIME || resolve(root, '../runtime/unisign-stage-a');
+const python = process.env.SIGNBRIDGE_PYTHON || resolve(runtime, process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python');
+if (!existsSync(python)) {
+  console.error('Inference environment not found. Run npm run setup first; then npm run doctor. See docs/team-quickstart.md or set SIGNBRIDGE_PYTHON for a prepared environment.');
+  process.exit(1);
+}
+const child = spawn(python, ['-m', 'api.server'], {
+  cwd: root, stdio: 'inherit', env: { ...process.env, SIGNBRIDGE_RUNTIME: runtime },
+});
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
+child.on('error', error => { console.error(error.message); process.exitCode = 1; });
+child.on('exit', code => { process.exitCode = code ?? 0; });
