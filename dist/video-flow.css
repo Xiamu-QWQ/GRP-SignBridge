@@ -54,9 +54,8 @@
 .video-spinner{border:2px solid #bed2e8;border-top-color:#276aa9;width:12px;height:12px;border-radius:50%;animation:video-spin 1s linear infinite;flex-shrink:0}
 @keyframes video-spin{to{transform:rotate(360deg)}}
 .video-result{background:#f3f8fe;border:1px solid #c9dcf0;border-radius:14px;padding:19px;margin-top:18px}
-.video-result-heading{display:flex;align-items:center;justify-content:space-between}
+.video-result-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .video-result-language{font-size:9px;color:#577ba1;background:#e3edf9;padding:4px 8px;border-radius:5px}
-.video-result h3{font-size:19px;letter-spacing:-.04em;margin:11px 0 12px}
 .video-result textarea{width:100%;display:block;box-sizing:border-box;resize:vertical;min-height:90px;padding:13px;border:1px solid #cbdced;border-radius:9px;background:#fff;color:var(--ink);font:500 16px/1.7 'Manrope',sans-serif}
 .video-result p{font-size:10px;line-height:1.8;color:var(--muted);margin:10px 0}
 .video-result details{margin:10px 0 14px;font-size:10px;color:var(--muted)}
