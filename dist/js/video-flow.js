@@ -14,6 +14,10 @@ export function renderVideoFlow() {
     <div class="video-stage" data-drop-zone>
       <div class="video-stage-top"><span class="video-badge" data-video-badge>READY WHEN YOU ARE</span><span class="video-badge">ASL → English</span></div>
       <video data-video-preview playsinline muted controls aria-label="Selected video preview" hidden></video>
+      <div class="video-clip-controls" data-clip-controls hidden>
+        <div class="video-clip-toolbar"><button type="button" data-video-action="clip-play" aria-label="Play selected clip">▶</button><span data-clip-clock>0:00.0 / 0:00.0</span><button type="button" data-video-action="clip-fullscreen" aria-label="Fullscreen selected clip">⛶</button></div>
+        <input type="range" data-clip-seek aria-label="Seek within selected clip" min="0" max="1" step="0.01" value="0">
+      </div>
       <div class="video-empty" data-video-empty><div class="video-viewfinder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="14"/><path d="M25 84V69a25 25 0 0 1 50 0v15M34 82V68m32 14V68M10 27V10h17m46 0h17v17M10 73v17h17m46 0h17V73"/></svg></div><h3>A few signs. A shared meaning.</h3><p>Drop a video here, or record a short sentence.<br>Keep your face, upper body and both hands in view.</p></div>
       <div class="video-countdown" data-video-countdown aria-live="assertive" hidden><span data-countdown-value>3</span><p>Get ready to sign</p></div>
     </div>
@@ -24,7 +28,27 @@ export function renderVideoFlow() {
     <div class="video-job" data-video-job hidden><div><span class="video-spinner" data-job-spinner aria-hidden="true"></span><strong data-job-stage></strong><button type="button" class="studio-text-button" data-video-action="cancel-job">Cancel</button></div><progress data-job-progress aria-label="Video processing"></progress><p data-job-detail></p></div>
     <section class="video-result" data-video-result aria-labelledby="video-result-heading" hidden><div class="video-result-heading"><span class="studio-small-label" id="video-result-heading">TRANSLATION</span><span class="video-result-language">English</span></div><label class="studio-sr" for="video-result-text">Review translated English</label><textarea id="video-result-text" data-result-text rows="3" maxlength="10000"></textarea><p>Review the meaning before adding it to your conversation. You can edit the text above.</p><details><summary>Processing details</summary><p data-result-details></p><p class="video-original" data-original-output></p></details><div class="video-result-actions"><button type="button" class="studio-btn studio-btn-primary" data-video-action="add-result">✓ Add to conversation</button><button type="button" class="studio-btn studio-btn-outline" data-video-action="copy-result">Copy text</button></div></section>
     <p class="video-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>No microphone. Your original video and selected time range are sent to this server only when you choose Translate. Temporary video files are deleted after processing.</span></p>
-    <dialog class="studio-dialog video-trim-dialog" data-trim-dialog aria-labelledby="video-trim-title" aria-describedby="video-trim-help"><div class="video-trim-header"><div><p class="studio-eyebrow">MAKE ROOM FOR THE WHOLE SENTENCE</p><h2 id="video-trim-title">Keep the complete action.</h2></div><button type="button" class="video-dialog-close" data-video-action="close-trim" aria-label="Close video trim">×</button></div><p id="video-trim-help">Leave a little room before the first sign and after the last. Select up to 30 seconds.</p><video data-trim-preview playsinline muted controls aria-label="Trim video preview"></video><div class="video-trim-timeline"><label for="video-trim-start">Start <output data-start-label></output></label><input type="range" id="video-trim-start" data-trim-start min="0" step="0.01" value="0"><label for="video-trim-end">End <output data-end-label></output></label><input type="range" id="video-trim-end" data-trim-end min="0" step="0.01"></div><div class="video-trim-times"><label>Start (seconds)<input type="number" data-start-number min="0" step="0.01"></label><span aria-hidden="true">→</span><label>End (seconds)<input type="number" data-end-number min="0" step="0.01"></label><span class="video-duration-pill" data-trim-duration></span></div><p class="video-feedback" data-trim-error role="status" aria-live="polite"></p><div class="video-trim-actions"><button type="button" class="studio-btn studio-btn-outline" data-video-action="preview-trim">▶ Preview selection</button><button type="button" class="studio-btn studio-btn-primary" data-video-action="use-trim">Use this clip</button></div></dialog>
+    <dialog class="studio-dialog video-trim-dialog" data-trim-dialog aria-labelledby="video-trim-title" aria-describedby="video-trim-help">
+      <div class="video-trim-header"><div><p class="studio-eyebrow">MAKE ROOM FOR THE WHOLE SENTENCE</p><h2 id="video-trim-title">Keep the complete action.</h2></div><button type="button" class="video-dialog-close" data-video-action="close-trim" aria-label="Close video trim">×</button></div>
+      <p id="video-trim-help">Drag the blue window to find your sentence, or drag its edges to adjust the start and end. Leave a little room around the signs.</p>
+      <video data-trim-preview playsinline muted controls aria-label="Trim video preview"></video>
+      <div class="video-trim-timeline" aria-label="Video clip selection">
+        <div class="video-trim-ticks" data-trim-ticks aria-hidden="true"></div>
+        <div class="video-trim-track" data-trim-track>
+          <div class="video-trim-frames" data-trim-frames aria-hidden="true"></div>
+          <div class="video-trim-selection" data-trim-selection>
+            <span class="video-trim-tint" aria-hidden="true"></span>
+            <span class="video-trim-handle video-trim-handle-start" data-trim-handle="start" role="slider" tabindex="0" aria-label="Clip start" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span aria-hidden="true">‹</span></span>
+            <span class="video-trim-handle video-trim-handle-end" data-trim-handle="end" role="slider" tabindex="0" aria-label="Clip end" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span aria-hidden="true">›</span></span>
+          </div>
+          <span class="video-trim-playhead" data-trim-playhead aria-hidden="true"></span>
+        </div>
+        <div class="video-trim-range-labels"><output data-start-label></output><span data-trim-duration></span><output data-end-label></output></div>
+      </div>
+      <details class="video-trim-exact"><summary>Enter exact times</summary><div class="video-trim-times"><label>Start (seconds)<input type="number" data-start-number min="0" step="0.01"></label><span aria-hidden="true">→</span><label>End (seconds)<input type="number" data-end-number min="0" step="0.01"></label></div></details>
+      <p class="video-feedback" data-trim-error role="status" aria-live="polite"></p>
+      <div class="video-trim-actions"><button type="button" class="studio-btn studio-btn-outline" data-video-action="preview-trim">▶ Preview selection</button><button type="button" class="studio-btn studio-btn-primary" data-video-action="use-trim">Use this clip</button></div>
+    </dialog>
   </div>`;
 }
 
@@ -35,9 +59,11 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   const preview = $('[data-video-preview]');
   const trimVideo = $('[data-trim-preview]');
   const trimDialog = $('[data-trim-dialog]');
+  const trimTrack = $('[data-trim-track]');
   let alive = true, selected = null, videoURL = null, modelReady = false;
   let captureBusy = false, captureState = 'idle', busy = false, jobID = null, generation = 0, mediaGeneration = 0;
   let pollTimer, serviceTimer, requestAbort, submittedAt, modelText = '', statusText = '', trimStart = 0, trimEnd = 0;
+  let thumbnailGeneration = 0, thumbnailURL = null, trimDrag = null;
   const feedback = (text, error = false) => {
     if (!alive) return;
     $('[data-video-feedback]').textContent = text;
@@ -84,7 +110,11 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   }
   function releaseVideo() {
     ++mediaGeneration;
+    ++thumbnailGeneration; thumbnailURL = null;
+    $('[data-trim-frames]').replaceChildren();
     preview.pause(); trimVideo.pause();
+    $('[data-clip-controls]').hidden = true;
+    preview.controls = true;
     preview.srcObject = null;
     preview.removeAttribute('src'); trimVideo.removeAttribute('src');
     preview.load(); trimVideo.load();
@@ -137,7 +167,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
       }
       if (!alive || version !== mediaGeneration) return;
       if (!Number.isFinite(duration) || duration <= 0) throw new Error('Video duration is unavailable. Try another video.');
-      selected = { file, sourceType, duration, start: 0, end: duration };
+      selected = { file, sourceType, duration, start: 0, end: duration, isTrimmed: false };
       $('[data-video-badge]').textContent = sourceType === 'recording' ? 'RECORDING SAVED' : 'VIDEO IMPORTED';
       updateSelection();
       feedback(sourceType === 'recording' ? 'Recording saved. Select the complete sentence below.' : 'Video ready. Check the complete action, then translate.');
@@ -151,27 +181,113 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     if (!selected) return;
     $('[data-video-selection]').hidden = false;
     $('[data-video-name]').textContent = selected.sourceType === 'recording' ? 'YOUR RECORDING' : selected.file.name || 'IMPORTED VIDEO';
-    $('[data-video-range]').textContent = `${timeLabel(selected.start)} – ${timeLabel(selected.end)} · ${(selected.end-selected.start).toFixed(2)}s selected`;
+    $('[data-video-range]').textContent = selected.isTrimmed
+      ? `${(selected.end-selected.start).toFixed(2)}s clip`
+      : `${timeLabel(selected.start)} – ${timeLabel(selected.end)} · ${(selected.end-selected.start).toFixed(2)}s selected`;
+    preview.controls = !selected.isTrimmed;
+    $('[data-clip-controls]').hidden = !selected.isTrimmed;
+    if (selected.isTrimmed) updateClipControls();
     controls();
+  }
+  function updateClipControls() {
+    if (!selected?.isTrimmed) return;
+    const length = selected.end - selected.start;
+    const elapsed = Math.max(0, Math.min(length, preview.currentTime - selected.start));
+    $('[data-clip-clock]').textContent = `${timeLabel(elapsed)} / ${timeLabel(length)}`;
+    const seek = $('[data-clip-seek]');
+    seek.max = length.toFixed(2); seek.value = elapsed.toFixed(2);
+    const play = $('[data-video-action="clip-play"]');
+    play.textContent = preview.paused ? '▶' : 'Ⅱ';
+    play.setAttribute('aria-label', preview.paused ? 'Play selected clip' : 'Pause selected clip');
   }
   function openTrim() {
     if (!selected) return;
     preview.pause(); trimVideo.src = videoURL;
-    trimStart = selected.start; trimEnd = selected.end;
-    for (const selector of ['[data-trim-start]', '[data-trim-end]', '[data-start-number]', '[data-end-number]']) $(selector).max = selected.duration;
+    trimStart = selected.start; trimEnd = Math.min(selected.end, trimStart + 30);
+    for (const selector of ['[data-start-number]', '[data-end-number]']) $(selector).max = selected.duration;
+    const ticks = Array.from({ length: 7 }, (_, index) => {
+      const tick = document.createElement('span');
+      tick.textContent = timeLabel(selected.duration * index / 6).replace(/\.0$/, '');
+      return tick;
+    });
+    $('[data-trim-ticks]').replaceChildren(...ticks);
     updateTrim();
     if (!trimDialog.open) trimDialog.showModal();
+    seekTrimStart();
+    buildThumbnails();
+  }
+  function seekTrimStart() {
+    if (!selected || !Number.isFinite(trimStart) || trimVideo.readyState < 1) return;
+    trimVideo.pause();
+    trimVideo.currentTime = trimStart;
+  }
+  async function buildThumbnails() {
+    if (thumbnailURL === videoURL || !videoURL || !selected) return;
+    const version = ++thumbnailGeneration;
+    const source = videoURL;
+    const frames = $('[data-trim-frames]');
+    const count = Math.max(7, Math.min(24, Math.round(trimTrack.clientWidth / 45)));
+    const cells = Array.from({ length: count }, () => document.createElement('span'));
+    frames.style.setProperty('--frame-count', String(count));
+    frames.replaceChildren(...cells);
+    const video = document.createElement('video');
+    video.preload = 'auto'; video.muted = true; video.playsInline = true;
+    try {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Thumbnail metadata timeout')), 5000);
+        video.addEventListener('loadedmetadata', () => { clearTimeout(timer); resolve(); }, { once: true });
+        video.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Thumbnail decode failed')); }, { once: true });
+        video.src = source;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = 96; canvas.height = 72;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      for (let index = 0; index < cells.length; index++) {
+        if (!alive || version !== thumbnailGeneration || source !== videoURL) return;
+        const at = Math.min(selected.duration - 0.01, selected.duration * (index + 0.5) / cells.length);
+        await new Promise(resolve => {
+          const timer = setTimeout(done, 1800);
+          function done() { clearTimeout(timer); video.removeEventListener('seeked', done); resolve(); }
+          video.addEventListener('seeked', done, { once: true });
+          video.currentTime = Math.max(0, at);
+        });
+        if (!alive || version !== thumbnailGeneration || source !== videoURL) return;
+        context.fillStyle = '#142b43'; context.fillRect(0, 0, 96, 72);
+        const ratio = Math.max(96 / video.videoWidth, 72 / video.videoHeight);
+        if (!Number.isFinite(ratio)) continue;
+        const width = video.videoWidth * ratio, height = video.videoHeight * ratio;
+        context.drawImage(video, (96 - width) / 2, (72 - height) / 2, width, height);
+        cells[index].style.backgroundImage = `url("${canvas.toDataURL('image/jpeg', 0.7)}")`;
+      }
+      thumbnailURL = source;
+    } catch {
+      // The draggable timeline remains usable when this browser cannot decode thumbnails.
+    } finally {
+      video.removeAttribute('src'); video.load();
+    }
   }
   function updateTrim(editing = null) {
-    for (const [selector, value] of [['[data-trim-start]', trimStart], ['[data-trim-end]', trimEnd]]) {
-      if (Number.isFinite(value)) $(selector).value = value;
-    }
     for (const [selector, value] of [['[data-start-number]', trimStart], ['[data-end-number]', trimEnd]]) {
       if ($(selector) !== editing) $(selector).value = Number.isFinite(value) ? value.toFixed(2) : '';
     }
     $('[data-start-label]').textContent = timeLabel(trimStart);
     $('[data-end-label]').textContent = timeLabel(trimEnd);
-    $('[data-trim-duration]').textContent = Number.isFinite(trimEnd-trimStart) ? `${Math.max(0, trimEnd-trimStart).toFixed(2)}s` : '—';
+    $('[data-trim-duration]').textContent = Number.isFinite(trimEnd-trimStart) ? `${Math.max(0, trimEnd-trimStart).toFixed(1)}s selected · Max 30s` : '—';
+    if (selected && Number.isFinite(trimStart) && Number.isFinite(trimEnd)) {
+      const startPercent = Math.max(0, Math.min(100, trimStart / selected.duration * 100));
+      const endPercent = Math.max(0, Math.min(100, trimEnd / selected.duration * 100));
+      $('[data-trim-selection]').style.left = `${startPercent}%`;
+      $('[data-trim-selection]').style.width = `${Math.max(0, endPercent - startPercent)}%`;
+      $('[data-start-label]').style.left = `${startPercent}%`;
+      $('[data-end-label]').style.left = `${endPercent}%`;
+      for (const [side, value, max] of [['start', trimStart, Math.max(0, trimEnd - 0.01)], ['end', trimEnd, Math.min(selected.duration, trimStart + 30)]]) {
+        const handle = $(`[data-trim-handle="${side}"]`);
+        handle.setAttribute('aria-valuemax', max.toFixed(2));
+        handle.setAttribute('aria-valuenow', value.toFixed(2));
+        handle.setAttribute('aria-valuetext', timeLabel(value));
+      }
+    }
     const error = validateTrim(trimStart, trimEnd, selected.duration);
     $('[data-trim-error]').textContent = error;
     $('[data-video-action="use-trim"]').disabled = !!error;
@@ -318,10 +434,22 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
       case 'preview-trim': trimVideo.currentTime = trimStart; trimVideo.play().catch(() => feedback('Preview playback was blocked. Use the video play button.')); break;
       case 'use-trim':
         cancelJob(); $('[data-video-result]').hidden = true;
-        selected.start = trimStart; selected.end = trimEnd;
-        preview.currentTime = trimStart; updateSelection(); trimDialog.close();
+        selected.start = trimStart; selected.end = trimEnd; selected.isTrimmed = true;
+        preview.pause(); preview.currentTime = trimStart; updateSelection(); trimDialog.close();
         $('[data-video-action="analyze"]').focus();
         feedback('Selection saved. Choose Translate video to analyze this complete action.'); break;
+      case 'clip-play':
+        if (!selected?.isTrimmed) break;
+        if (!preview.paused) preview.pause();
+        else {
+          if (preview.currentTime < selected.start || preview.currentTime >= selected.end - 0.03) preview.currentTime = selected.start;
+          preview.play().catch(() => feedback('The selected clip could not play in this browser.', true));
+        }
+        updateClipControls(); break;
+      case 'clip-fullscreen':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else $('[data-drop-zone]').requestFullscreen?.();
+        break;
       case 'remove': cancelJob(); releaseVideo(); $('[data-video-result]').hidden = true; feedback('Video removed.'); break;
       case 'analyze': analyze(); break;
       case 'cancel-job': cancelJob(); feedback('Cancellation requested. You can try another clip.'); break;
@@ -341,16 +469,83 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   on($('[data-drop-zone]'), 'dragover', event => { event.preventDefault(); if (!busy && ['idle', 'preview'].includes(captureState)) $('[data-drop-zone]').classList.add('is-dragover'); });
   on($('[data-drop-zone]'), 'dragleave', () => $('[data-drop-zone]').classList.remove('is-dragover'));
   on($('[data-drop-zone]'), 'drop', event => { event.preventDefault(); $('[data-drop-zone]').classList.remove('is-dragover'); if (!busy && ['idle', 'preview'].includes(captureState)) selectVideo(event.dataTransfer.files[0]); });
-  for (const [selector, field] of [['[data-trim-start]', 'start'], ['[data-start-number]', 'start'], ['[data-trim-end]', 'end'], ['[data-end-number]', 'end']]) {
+  const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+  on(trimTrack, 'pointerdown', event => {
+    if (!selected || event.button !== 0) return;
+    const handle = event.target.closest('[data-trim-handle]');
+    const window = event.target.closest('[data-trim-selection]');
+    const mode = handle?.dataset.trimHandle || (window ? 'window' : 'seek');
+    if (mode === 'seek') {
+      trimVideo.currentTime = clamp((event.clientX - trimTrack.getBoundingClientRect().left) / trimTrack.clientWidth * selected.duration, 0, selected.duration);
+      return;
+    }
+    event.preventDefault();
+    trimTrack.setPointerCapture(event.pointerId);
+    trimDrag = { mode, x: event.clientX, start: trimStart, end: trimEnd };
+    if (mode === 'start' || mode === 'window') seekTrimStart();
+  });
+  on(trimTrack, 'pointermove', event => {
+    if (!trimDrag || !selected) return;
+    const delta = (event.clientX - trimDrag.x) / trimTrack.clientWidth * selected.duration;
+    if (trimDrag.mode === 'start') trimStart = clamp(trimDrag.start + delta, Math.max(0, trimEnd - 30), trimEnd - 0.01);
+    if (trimDrag.mode === 'end') trimEnd = clamp(trimDrag.end + delta, trimStart + 0.01, Math.min(selected.duration, trimStart + 30));
+    if (trimDrag.mode === 'window') {
+      const length = trimDrag.end - trimDrag.start;
+      trimStart = clamp(trimDrag.start + delta, 0, selected.duration - length);
+      trimEnd = trimStart + length;
+    }
+    updateTrim();
+    if (trimDrag.mode === 'start' || trimDrag.mode === 'window') seekTrimStart();
+  });
+  const endTrimDrag = () => {
+    if (trimDrag?.mode === 'start' || trimDrag?.mode === 'window') seekTrimStart();
+    trimDrag = null;
+  };
+  on(trimTrack, 'pointerup', endTrimDrag);
+  on(trimTrack, 'pointercancel', endTrimDrag);
+  for (const handle of scope.querySelectorAll('[data-trim-handle]')) {
+    on(handle, 'keydown', event => {
+      if (!selected || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const step = event.shiftKey ? 1 : 0.1;
+      if (handle.dataset.trimHandle === 'start') {
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? trimEnd - 0.01 : trimStart + direction * step;
+        trimStart = clamp(next, Math.max(0, trimEnd - 30), trimEnd - 0.01);
+        seekTrimStart();
+      } else {
+        const next = event.key === 'Home' ? trimStart + 0.01 : event.key === 'End' ? selected.duration : trimEnd + direction * step;
+        trimEnd = clamp(next, trimStart + 0.01, Math.min(selected.duration, trimStart + 30));
+      }
+      updateTrim();
+    });
+  }
+  for (const [selector, field] of [['[data-start-number]', 'start'], ['[data-end-number]', 'end']]) {
     on($(selector), 'input', event => {
       if (field === 'start') trimStart = event.target.valueAsNumber; else trimEnd = event.target.valueAsNumber;
       updateTrim(event.target);
-      if (field === 'start' && trimStart >= 0 && trimStart < selected.duration) trimVideo.currentTime = trimStart;
+      if (field === 'start' && trimStart >= 0 && trimStart < selected.duration) seekTrimStart();
     });
   }
-  on(trimVideo, 'timeupdate', () => { if (!trimVideo.paused && trimVideo.currentTime >= trimEnd) trimVideo.pause(); });
-  on(preview, 'timeupdate', () => { if (!captureBusy && selected && !preview.paused && preview.currentTime >= selected.end) preview.pause(); });
-  on(trimDialog, 'close', () => trimVideo.pause());
+  on(trimVideo, 'loadedmetadata', () => { if (trimDialog.open) seekTrimStart(); });
+  on(trimVideo, 'timeupdate', () => {
+    if (selected) $('[data-trim-playhead]').style.left = `${clamp(trimVideo.currentTime / selected.duration * 100, 0, 100)}%`;
+    if (!trimVideo.paused && trimVideo.currentTime >= trimEnd) trimVideo.pause();
+  });
+  on($('[data-clip-seek]'), 'input', event => {
+    if (!selected?.isTrimmed) return;
+    preview.currentTime = selected.start + event.target.valueAsNumber;
+    updateClipControls();
+  });
+  on(preview, 'timeupdate', () => {
+    if (captureBusy || !selected) return;
+    if (!preview.paused && preview.currentTime >= selected.end) preview.pause();
+    if (selected.isTrimmed) updateClipControls();
+  });
+  on(preview, 'play', updateClipControls);
+  on(preview, 'pause', updateClipControls);
+  on(preview, 'seeked', updateClipControls);
+  on(trimDialog, 'close', () => { trimVideo.pause(); ++thumbnailGeneration; trimDrag = null; });
   on($('[data-result-text]'), 'input', () => { $('[data-video-action="add-result"]').disabled = !$('[data-result-text]').value.trim(); $('[data-video-action="add-result"]').textContent = '✓ Add to conversation'; });
   const suspend = () => {
     if (captureBusy) { capture.cancel(); releaseVideo(); feedback('Camera stopped. Start again when you are ready.'); }
