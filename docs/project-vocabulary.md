@@ -16,15 +16,17 @@
 
 在 M4 CPU 热服务上，自采片段从提交到得到文字的中位时间为 10.67 秒，公开片段为 7.96 秒。混合批次 50/54 段在 15 秒内返回，最慢 25.87 秒，期间另有浏览器和对照测试共用队列。浏览器使用同一 **Translate video** 按钮依次得到 `Thank you very much.` 和自采的 `I don't understand`，两条均能加入对话。
 
-新电脑在本仓运行 `npm run setup`，再激活仓外 Python 环境。默认 macOS/Linux 用 `source ../runtime/unisign-stage-a/.venv/bin/activate`，Windows PowerShell 用 `../runtime/unisign-stage-a/.venv/Scripts/Activate.ps1`。按以下命令准备作者公开权重，通过项目内部渠道取得获准使用的已训练分类头：
+团队发布使用私有仓库的 [模型清单](../artifacts/vocabulary/manifest.json)。`npm run setup` 通过 Git LFS 获取 WLASL 基座（1.19 GB）与组内已经训练的分类头（468 KiB），逐份核对 SHA256，然后安装到工作台使用的运行目录。训练数据和参与者视频留在仓外。
+
+已经打开旧服务的组员请先在其启动终端按 Ctrl+C，在本分支运行：
 
 ```sh
-python -m recognition.train_vocabulary prepare
-python -m recognition.train_vocabulary install --head "/path/to/private/asl20-head.npz" --sha256 6c3bd3e109053609f59d22cd932dbd48f159a5ae2fed6ac8d056115b4323c076
+git pull --ff-only
+npm run setup
 npm run studio
 ```
 
-替换示例中的外部文件路径。若服务已运行，先退出再启动。使用自定义运行目录时给训练/安装命令加 `--runtime`，与服务器的 `SIGNBRIDGE_RUNTIME` 一致。只有推理需要公开词级权重（约 1.19 GB）和私有头（约 468 KiB），无需拷贝训练录像或下载 WLASL 全部视频。状态接口会报告是否已装好词汇模型、其 SHA256 和实际支持的词表。
+保留原端口配置（例如 4175）。在该端口打开 `/api/v2/status`，检查 `vocabulary.available` 为 true、20 条标签及 `vocabulary.revision` 为 `6c3bd3e109053609f59d22cd932dbd48f159a5ae2fed6ac8d056115b4323c076`。使用自定义运行位置时，安装及启动使用同一 `SIGNBRIDGE_RUNTIME`。重新执行 setup 会启用团队发布的权重，如果目标目录里已有不同的分类头，会先保存为 `previous-<SHA256>.npz`。
 
 ## 复现训练与留出评估
 

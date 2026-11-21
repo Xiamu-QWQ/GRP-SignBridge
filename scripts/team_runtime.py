@@ -11,7 +11,7 @@ import sys
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE_LFS = "artifacts/stage-a/**,test_videoSample/**"
+CORE_LFS = "artifacts/stage-a/**,artifacts/vocabulary/**,test_videoSample/**"
 
 
 def external_path(path: Path, repository: Path = ROOT) -> Path:
@@ -80,6 +80,7 @@ def setup(runtime, virtual, python, assets, default_python):
     run(pip + ["install", "-r", ROOT / "requirements-runtime.txt"])
     run([python, "-m", "pip", "check"])
     run([python, "-m", "recognition.stage_a", "prepare", "--runtime-root", runtime, "--asset-root", assets])
+    run([python, "-m", "recognition.train_vocabulary", "install-release", "--runtime", runtime])
     run([python, "-m", "recognition.readiness", "--runtime-root", runtime, "--asset-root", assets])
     print("\nSetup complete. Run npm run studio to open http://127.0.0.1:4174/#/studio", flush=True)
 

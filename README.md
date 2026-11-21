@@ -13,7 +13,7 @@ npm run studio
 
 **[打开本机视频转文字工作台](http://127.0.0.1:4174/#/studio)** · [新电脑完整安装指南](docs/team-quickstart.md) · [整体架构图](docs/architecture.md) · [14段日常ASL测试视频](test_videoSample/README.md)
 
-导入公开 ASL 片段或录下自己的动作，统一点击 **Translate video** 获取英文。要在新电脑上同时识别项目的 20 个表达，请安装 WLASL 基座和组内分类头。[词汇权重安装与实测](docs/project-vocabulary.md)
+导入公开 ASL 片段或录下自己的动作，统一点击 **Translate video** 获取英文。`npm run setup` 从此私有仓库取回 WLASL 基座和组内的 ASL-20 权重，同时安装句子与词汇识别所需模型。[词汇权重安装与实测](docs/project-vocabulary.md)
 
 首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
 
@@ -29,7 +29,7 @@ npm run studio
 | 摄像头 | Record with camera → 预览调整位置 → **Start recording** → 3秒倒计时 → Save recording → 裁剪 → Use this clip → Translate video |
 | `npm run web` | 只预览静态网页，地址4173；没有识别服务 |
 
-首次功能资源约1.4GB，建议预留10GB以上空闲空间；完整历史公开语料约2.66GB，可另用 `git lfs pull` 拉齐。当前默认CPU推理，录制最多60秒，分析完整句子≤30秒。macOS已实测；Windows/Linux安装分支和路径已提供，实际设备仍需复核。
+首次功能资源约2.6GB，建议预留10GB以上空闲空间；包括历史样本的全部 LFS 资源约3.85GB，可另用 `git lfs pull` 拉齐。当前默认CPU推理，录制最多60秒，分析完整句子≤30秒。macOS已实测；Windows/Linux安装分支和路径已提供，实际设备仍需复核。
 
 ---
 

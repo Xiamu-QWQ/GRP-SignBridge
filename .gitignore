@@ -39,6 +39,8 @@ private/
 
 # User-authorized public Stage-A bundle; exact files only, managed by Git LFS.
 !artifacts/stage-a/assets/how2sign_pose_only_slt.pth
+!artifacts/vocabulary/wlasl_pose_only_islr.pth
+!artifacts/vocabulary/asl20-head.npz
 !artifacts/stage-a/assets/pose/yolox_tiny.onnx
 !artifacts/stage-a/assets/pose/rtmw_lightweight.onnx
 !artifacts/stage-a/samples/--7E2sU6zP4_13-5-rgb_front.mp4

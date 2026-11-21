@@ -13,6 +13,7 @@ import time
 import uuid
 
 from recognition.stage_a import DEFAULT_ASSETS, DEFAULT_RUNTIME
+from recognition.vocabulary_release import HEAD, release
 from recognition.unisign_adapter import read_sample_manifest, require_external_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +110,11 @@ def main(argv=None):
                 if status["state"] == "failed":
                     raise RuntimeError(status.get("error") or "Model startup failed.")
                 if status["state"] == "ready":
+                    vocabulary = status.get("vocabulary") or {}
+                    if (not vocabulary.get("available") or len(vocabulary.get("labels", [])) != 20
+                            or vocabulary.get("revision") != release()[HEAD]["sha256"]):
+                        raise ValueError("The service has not loaded the shared ASL-20 model. Run setup and restart the server.")
+                    report["vocabulary_revision"] = vocabulary["revision"]
                     break
             except ConnectionRefusedError:
                 pass

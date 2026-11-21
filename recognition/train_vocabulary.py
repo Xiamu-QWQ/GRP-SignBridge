@@ -213,7 +213,7 @@ def evaluate(folder, labels, clips, source, extract):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["prepare", "train", "evaluate", "install"])
+    p.add_argument("command", choices=["prepare", "train", "evaluate", "install", "install-release"])
     p.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME)
     p.add_argument("--include-poses", action="store_true", help="Also download the public WLASL pose archive.")
     p.add_argument("--samples", type=Path, help="Private directory with video-index.csv and poses/*.npz.")
@@ -222,6 +222,10 @@ def main():
     p.add_argument("--sha256", help="Expected digest of this exact head, from the locked training record.")
     args = p.parse_args()
     runtime = require_external_runtime(args.runtime)
+    if args.command == "install-release":
+        from recognition.vocabulary_release import install
+        print("Installed team vocabulary revision:", install(runtime))
+        return
     if args.command == "prepare":
         prepare_assets(runtime, args.include_poses)
         return

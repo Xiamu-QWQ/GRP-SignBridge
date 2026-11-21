@@ -1,6 +1,6 @@
 # 组员新电脑：运行完整SignBridge
 
-完整版本包含蓝色前端、摄像头录制/保存/裁剪、FastAPI v2、How2Sign 句子翻译和可选的 20 类项目词汇识别。词汇识别代码在 `feat/asl-project-vocabulary`。新电脑的项目分类头通过组内获准渠道另行安装，见[词汇安装与验收](project-vocabulary.md)。
+完整版本包含蓝色前端、摄像头录制/保存/裁剪、FastAPI v2、How2Sign 句子翻译和20 类项目词汇识别。词汇识别代码在 `feat/asl-project-vocabulary`。组员运行 setup 即可从私有 GitHub 安装同一份项目权重，见[词汇安装与验收](project-vocabulary.md)。
 
 ## 首次安装与启动
 
@@ -15,13 +15,13 @@ npm run studio
 
 以上命令适用于macOS/Linux终端及Windows PowerShell，启动器会选取各平台的Python路径。网页地址：[http://127.0.0.1:4174/#/studio](http://127.0.0.1:4174/#/studio)。工作台就绪后，使用 Translate video 处理自采动作或公开句子。运行期间保持终端打开。
 
-`setup`会创建仓外 `../runtime/unisign-stage-a/.venv`，从 [统一依赖入口](../requirements-runtime.txt) 安装模型和HTTP依赖，拉取 `artifacts/stage-a/` 与 `test_videoSample/` 的Git LFS资源，克隆固定Uni-Sign commit并检查模型/样本哈希。已有环境可以重复执行；非Python3.12或不完整的环境会保留原状并报错。
+`setup`会创建仓外 `../runtime/unisign-stage-a/.venv`，从 [统一依赖入口](../requirements-runtime.txt) 安装模型和HTTP依赖，拉取 `artifacts/stage-a/` 、`artifacts/vocabulary/` 与 `test_videoSample/` 的Git LFS资源，克隆固定Uni-Sign commit并检查模型/样本哈希。已有环境可以重复执行；非Python3.12或不完整的环境会保留原状并报错。
 
 普通Linux/Windows电脑默认使用PyTorch2.6 CPU轮子，来源及命令见 [PyTorch官方历史版本](https://pytorch.org/get-started/previous-versions/#v260)。已有满足版本要求的环境不会强制替换为不同构建。CUDA/MPS加速需另做实际验证，基础功能不需要GPU。
 
-首次核心功能资源约1.4GB。大段历史上下文语料不是启动必需项；研究这些素材时再运行 `git lfs pull`，全部公开资产约2.66GB。不要复制他人的虚拟环境、个人上传视频、缓存或私有配置到代码仓。
+首次核心功能资源约2.6GB。大段历史上下文语料不是启动必需项；研究这些素材时再运行 `git lfs pull`，全部 LFS 资产约3.85GB。不要复制他人的虚拟环境、个人上传视频、缓存或私有配置到代码仓。
 
-如果Git LFS在clone时已自动取回所有文件，首次clone会下载约2.66GB；setup会复用这些已下载对象。脚本按需下载时仅拉取核心模型和当前测试样本。
+如果Git LFS在clone时已自动取回所有文件，首次clone会下载约3.85GB；setup会复用这些已下载对象。脚本按需下载时仅拉取核心模型和当前测试样本。
 
 ## 确认后端和真实模型工作
 

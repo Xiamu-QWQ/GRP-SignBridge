@@ -1,5 +1,6 @@
 // One command for a full local test: reuse a running service or start it, then open the studio.
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -19,6 +20,7 @@ async function runningService() {
 }
 
 const supportsStudio = status => status?.api_version === '2.2.0' && status.default_mode === 'auto';
+const release = JSON.parse(readFileSync(new URL('../artifacts/vocabulary/manifest.json', import.meta.url), 'utf8'));
 
 function openStudio() {
   console.log(`\nSignBridge video test: ${url}\nImport labelled samples from test_videoSample/, or open the camera and choose Start recording.\n`);
@@ -33,6 +35,10 @@ function openStudio() {
 const existing = await runningService();
 if (existing && !supportsStudio(existing)) {
   console.error(`Stop the older SignBridge server on port ${port}, then run npm run studio to load automatic recognition.`);
+  process.exitCode = 1;
+} else if (existing?.state === 'ready' && (!existing.vocabulary?.available ||
+           existing.vocabulary.revision !== release['asl20-head.npz'].sha256)) {
+  console.error(`The server on port ${port} has not loaded the team's vocabulary weights. Stop it with Ctrl+C, run npm run setup, then npm run studio.`);
   process.exitCode = 1;
 } else if (existing) {
   console.log('Using the running local ASL service.');
