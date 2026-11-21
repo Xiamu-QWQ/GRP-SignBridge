@@ -1,0 +1,13 @@
+{
+  "wlasl_pose_only_islr.pth": {
+    "size": 1186924733,
+    "sha256": "a63ef25c0c36d61db96ae145bc49ff2b3d6d4f3f6970b551e4fc35fad12fda3b",
+    "source": "https://huggingface.co/ZechengLi19/Uni-Sign/blob/eab251b7fe7e8521afc0e67be98add670ea40a0d/wlasl_pose_only_islr.pth",
+    "credit": "Uni-Sign, Zecheng Li et al. (ICLR 2025), WLASL pose-only ISLR checkpoint, CC BY-NC 4.0, unchanged."
+  },
+  "asl20-head.npz": {
+    "size": 479572,
+    "sha256": "6c3bd3e109053609f59d22cd932dbd48f159a5ae2fed6ac8d056115b4323c076",
+    "credit": "SignBridge team, ASL-20 mixed training run, 2026-11-12. Team distribution in the private project repository."
+  }
+}

@@ -21,7 +21,8 @@ SPEC.loader.exec_module(CHECKER)
 class PathChecks(unittest.TestCase):
     def test_research_data_video_and_weights_are_rejected(self):
         for path in ("data/raw/P01.txt", "data/processed/landmarks.csv", "assets/demo.MOV",
-                     "clips/sign.webm", "models/baseline.pt", "models/export.onnx", "weights/model.h5"):
+                     "clips/sign.webm", "models/baseline.pt", "models/export.onnx", "weights/model.h5",
+                     "asl20-head.npz", "poses/clip.npz"):
             with self.subTest(path=path):
                 self.assertTrue(CHECKER.check_path(path))
 
@@ -69,6 +70,66 @@ class ContentChecks(unittest.TestCase):
     def test_unquoted_environment_credential_is_reported(self):
         value = b"aB3dE6gH9jK2mN5pQ8sT1vW4"
         self.assertTrue(CHECKER.check_content(".env", b"CLIENT_SECRET=" + value + b"\n"))
+
+
+class PublicAssetChecks(unittest.TestCase):
+    def setUp(self):
+        self.path = "artifacts/stage-a/assets/pose/yolox_tiny.onnx"
+        self.asset = {"sha256": "a" * 64, "size": 20283006}
+        self.pointer = ("version https://git-lfs.github.com/spec/v1\noid sha256:"
+                        + self.asset["sha256"] + "\nsize 20283006\n").encode()
+
+    def test_registered_public_pointer_is_allowed_but_raw_binary_is_rejected(self):
+        self.assertEqual([], CHECKER.check_path(self.path, len(self.pointer), {self.path}))
+        self.assertEqual([], CHECKER.check_lfs_pointer(self.path, self.pointer, self.asset))
+        self.assertTrue(CHECKER.check_lfs_pointer(self.path, b"raw binary", self.asset))
+
+    def test_wrong_hash_or_size_is_rejected(self):
+        self.assertTrue(CHECKER.check_lfs_pointer(self.path, self.pointer.replace(b"a" * 64, b"b" * 64), self.asset))
+        self.assertTrue(CHECKER.check_lfs_pointer(self.path, self.pointer.replace(b"20283006", b"12"), self.asset))
+
+    def test_registration_does_not_allow_other_footage_or_private_data(self):
+        self.assertTrue(CHECKER.check_path("artifacts/stage-a/samples/participant.mp4", 100, {self.path}))
+        self.assertTrue(CHECKER.check_path("data/raw/participant.mp4", 100, {"data/raw/participant.mp4"}))
+
+    def test_registry_cannot_escape_public_bundle(self):
+        import json
+        registry = {"dataset": "How2Sign", "sign_language": "ASL", "derived": [],
+                    "downloads": [dict(self.asset, path="../private.mp4", git_lfs=True)]}
+        with self.assertRaises(CHECKER.RepositoryError):
+            CHECKER.public_lfs_assets(json.dumps(registry).encode())
+
+    def test_daily_collection_is_limited_to_its_registered_prefix(self):
+        import json
+        registry = {"dataset": "How2Sign", "sign_language": "ASL", "derived": [],
+                    "downloads": [dict(self.asset, path="samples/public.mp4", git_lfs=True)]}
+        prefix = "data/public/how2sign-daily/"
+        assets = CHECKER.public_lfs_assets(json.dumps(registry).encode(), prefix)
+        self.assertEqual(set(assets), {prefix + "samples/public.mp4"})
+        self.assertTrue(CHECKER.check_path(prefix + "samples/participant.mp4", 100, set(assets)))
+
+    def test_root_sample_folder_allows_only_explicit_flat_mp4_entries(self):
+        import json
+        registry = {"dataset": "How2Sign", "sign_language": "ASL", "derived": [],
+                    "downloads": [dict(self.asset, path="Thank you very much.mp4", git_lfs=True)]}
+        assets = CHECKER.public_lfs_assets(json.dumps(registry).encode(), "test_videoSample/")
+        self.assertEqual(set(assets), {"test_videoSample/Thank you very much.mp4"})
+        self.assertTrue(CHECKER.check_path("test_videoSample/private.mp4", 100, set(assets)))
+        for invalid in ["../private.mp4", "raw/private.mp4", "/private.mp4", "weights.pth"]:
+            registry["downloads"][0]["path"] = invalid
+            with self.subTest(path=invalid), self.assertRaises(CHECKER.RepositoryError):
+                CHECKER.public_lfs_assets(json.dumps(registry).encode(), "test_videoSample/")
+
+    def test_context_sources_require_registered_lfs_pointers(self):
+        import json
+        prefix = "data/public/how2sign-context/"
+        item = dict(self.asset, path="samples/full_sources/public.mp4", git_lfs=True)
+        registry = {"dataset": "How2Sign", "sign_language": "ASL", "downloads": [item], "derived": []}
+        assets = CHECKER.public_lfs_assets(json.dumps(registry).encode(), prefix)
+        path = prefix + item["path"]
+        self.assertEqual([], CHECKER.check_path(path, len(self.pointer), set(assets)))
+        self.assertEqual([], CHECKER.check_lfs_pointer(path, self.pointer, item))
+        self.assertTrue(CHECKER.check_path(prefix + "samples/private.mp4", 100, set(assets)))
 
 
 class MarkdownChecks(unittest.TestCase):

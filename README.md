@@ -1,6 +1,39 @@
 # GRP SignBridge
 
-COMP2043 Software Engineering Group Project，Team202606。当前主线：**单个完整 ASL 词视频 → 识别候选 → 文字 → 用户确认**。目标词库为 80 词；实际支持范围以数据、模型和独立测试记录为准。
+## ▶ 完整功能：前端＋后端＋ASL模型
+
+**组员请直接克隆包含项目词汇识别的功能分支：**
+
+```sh
+git clone --branch feat/asl-project-vocabulary --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+cd GRP-SignBridge
+npm run setup
+npm run studio
+```
+
+**[打开本机视频转文字工作台](http://127.0.0.1:4174/#/studio)** · [新电脑完整安装指南](docs/team-quickstart.md) · [整体架构图](docs/architecture.md) · [14段日常ASL测试视频](test_videoSample/README.md)
+
+导入公开 ASL 片段或录下自己的动作，统一点击 **Translate video** 获取英文。`npm run setup` 从此私有仓库取回 WLASL 基座和组内的 ASL-20 权重，同时安装句子与词汇识别所需模型。[词汇权重安装与实测](docs/project-vocabulary.md)
+
+首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
+
+> 词汇分支基于 `feat/asl-web-video-workflow` 的句子工作台。localhost 指自己的电脑，先启动服务，再打开链接。只上传 dist 无法运行 Python 模型。
+
+| 命令／测试 | 行为 |
+| --- | --- |
+| `npm run setup` | 首次安装完整环境；模型和测试资源使用仓库固定版本 |
+| `npm run doctor` | 检查Python版本、模型/API依赖、模型哈希、固定源码和FFmpeg |
+| `npm run test:local` | 自动启动本机后端（或复用已有服务），用真实公开ASL视频验证完整英文输出；检查后关闭自己启动的临时服务 |
+| `npm run studio` | 启动完整Web/API，自动打开浏览器；保持终端运行 |
+| 导入视频 | Import a video → 根目录 `test_videoSample/` 选择按英文含义命名的MP4 → Translate video |
+| 摄像头 | Record with camera → 预览调整位置 → **Start recording** → 3秒倒计时 → Save recording → 裁剪 → Use this clip → Translate video |
+| `npm run web` | 只预览静态网页，地址4173；没有识别服务 |
+
+首次功能资源约2.6GB，建议预留10GB以上空闲空间；包括历史样本的全部 LFS 资源约3.85GB，可另用 `git lfs pull` 拉齐。当前默认CPU推理，录制最多60秒，分析完整句子≤30秒。macOS已实测；Windows/Linux安装分支和路径已提供，实际设备仍需复核。
+
+---
+
+COMP2043 Software Engineering Group Project，Team202606。规划主线：**连续美国手语 ASL 视频 → 分段英文文字 → 用户确认**，首轮按约15秒延迟设计；技术路线见 [算法实施方案](docs/algorithm-plan.md)。原孤立词路径保留为基线，已有 v0.1 接口仍是标签契约，完整片段翻译已接入本机Web，自动连续断句/字幕尚未实现。目标词库为80词；实际支持范围以数据、模型和独立测试记录为准。
 
 仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
 
@@ -21,10 +54,10 @@ COMP2043 Software Engineering Group Project，Team202606。当前主线：**单�
 | 范围 | 状态 |
 | --- | --- |
 | 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
-| 工作台：本地摄像头预览、样例确认、文字消息、复制/导出 | 已有交互原型；无录制、上传或识别 |
-| 数据规范、清单、划分说明 | 已建立模板；没有研究数据或确认的词表 |
-| 预测契约与手写示例 | 已有 schema/OpenAPI；不是可调用后端或实测结果 |
-| 核心算法、训练、预测服务、真实手语素材 | 待实现 |
+| 工作台：视频导入、三秒倒计时录制、保存裁剪、翻译确认、文字对话 | 已接本机真实ASL模型；沿用组员最新蓝色dist版本 |
+| 数据规范、清单、划分说明 | 已有模板、公开语料与20类自采识别实验；80词是后续目标 |
+| 预测契约 | 原v0.1标签草案保留；新v2完整片段文字API已实现，见 [说明](docs/video-translation-api.md) |
+| 核心算法、训练、预测服务 | How2Sign 句子翻译和自采20类词汇模型共用网页录制/导入流程；自动连续断句待实现 |
 | 仓库/网页/契约检查 | 已建立，检查范围见下文 |
 
 不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
@@ -33,10 +66,11 @@ COMP2043 Software Engineering Group Project，Team202606。当前主线：**单�
 
 ```text
 dist/                  第一组：现有静态网站与工作台
-server.mjs             第一组：localhost 静态预览服务
-api/                   第一/三组：预测服务实现边界（待实现）
+server.mjs             同源Web/API启动器；静态预览在scripts/serve-web.mjs
+test_videoSample/      按英文句义命名的公开ASL视频，直接导入工作台测试
+api/                   第一/三组：v2 HTTP、队列、裁剪、取消及临时媒体清理
 data/                  第二组：词表、清单、来源、划分和质检规范
-recognition/           第三组：预处理、训练、评估与推理（待实现）
+recognition/           第三组：ASL文件CLI、长驻模型、自采词汇训练和评估
 contracts/             第一/三组共享：接口 schema 与手写示例
 tests/                 各模块测试、契约和仓库检查的回归用例
 docs/                  需求、架构、会议、实验、测试、决策、报告
@@ -45,7 +79,7 @@ docs/                  需求、架构、会议、实验、测试、决策、报
 
 ## 运行现有网站
 
-安装 Node.js 22（最低 20）后：
+先按 [视频工作台运行说明](docs/web-video-workflow.md) 准备阶段A环境并安装 `api/requirements.txt`，再安装Node.js 22（最低20）：
 
 ```sh
 npm start
@@ -61,9 +95,9 @@ npm start
 | 里程碑 | `#/progress` |
 | 团队 | `#/team` |
 
-当前工作台的摄像头只本地预览、不录制和上传；离页会释放摄像头。样例明确标注；语音朗读由浏览器/系统支持，不承诺离线。消息只在当前工作台内存中，离开或刷新清空，需要时先导出。
+工作台支持导入视频，或摄像头预览、手动开始后三秒倒计时录制、保存后人工裁剪；点击Translate才发送到本机ASL后端。结果可编辑确认后加入对话。临时媒体任务结束删除，文本服务内存15分钟过期；离页释放摄像头。消息在当前工作台内存中，离开或刷新清空，需要时先导出。
 
-部署仅使用 `dist/`。学校地址、Sites 和 localhost 是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
+只看网页用 `npm run web`。学校仅上传 `dist/` 只能提供静态页面，完整翻译需要Python后端与合适的HTTPS同源部署。学校地址、Sites和localhost是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
 
 ## 检查与记录
 
@@ -88,7 +122,7 @@ CI 的 `Web checks`、`Repository checks`、`Contract checks` 仅说明相应自
 
 当前账号不支持私有仓库强制分支保护；协作规则和 CI 已准备，但不能宣称平台强制阻止绕过，详见 [管理状态](docs/repository-admin.md)。
 
-原始/处理后参与者视频、身份对照、签字材料、保密互评、模型权重和 API 密钥不进代码仓库。这里保存编号、说明和版本；实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
+原始/处理后参与者视频、身份对照、签字材料、保密互评和 API 密钥不进代码仓库。用户授权的公开资产包括 [Stage-A模型与样本](artifacts/stage-a/README.md)、[旧日常短片测试包](data/public/how2sign-daily/README.md)、[完整原片与多句上下文包](data/public/how2sign-context/README.md)，二进制由Git LFS管理。用户目前希望优先测试完整段落；旧短片保留对照。整个代码仓库的目录和文件职责见 [全仓架构](docs/architecture.md)，算法主流程见 [代码图解](docs/code-flow.md)。其他材料的实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
 
 ## 来源与课程交付
 

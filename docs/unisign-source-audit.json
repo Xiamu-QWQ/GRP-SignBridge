@@ -1,0 +1,92 @@
+{
+  "checked_on": "2026-11-07",
+  "repository": "https://github.com/ZechengLi19/Uni-Sign",
+  "current_main_sha_from_GitHub_API": "eed438bcb49e30405cd6ccdfcccca330c134e830",
+  "commit_date_utc": "2026-02-11T11:11:20Z",
+  "local_pinned_checkout_matches_current_main": true,
+  "tracked_source_modifications": false,
+  "root_license_from_GitHub_API": null,
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "7478646b6c11c760b3bbbeee9f659a528d031d4d1c102657e328d8b7bbe961f7",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/README.md"
+    },
+    {
+      "path": "docs/DATASET.md",
+      "sha256": "61bca1bc859e7d8995f45ef896b3e16639c13fe593047d8797c5efd7f2340be2",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/docs/DATASET.md"
+    },
+    {
+      "path": "demo/README.md",
+      "sha256": "cff988cac16ab25c9a6bbf71b4f9de1e93668b757ee3bd788daade15ef7a9359",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/README.md"
+    },
+    {
+      "path": "demo/online_inference.py",
+      "sha256": "30d4f0ca7e7d5dd09ed484e9ab59f7fdc6fd0a0d06f44427fe7372934b3e2299",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/online_inference.py"
+    },
+    {
+      "path": "demo/rtmlib-main/wholebody_demo.py",
+      "sha256": "441e07c1100a02904ed8a40805763ea64631df27f19d176127c4d51687b94e42",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/rtmlib-main/wholebody_demo.py"
+    },
+    {
+      "path": "demo/rtmlib-main/rtmlib/tools/solution/pose_tracker.py",
+      "sha256": "b642f8490c410096d693dd13e178ca71dd881d31ad3682051611b05ad0a7609a",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/rtmlib-main/rtmlib/tools/solution/pose_tracker.py"
+    },
+    {
+      "path": "demo/rtmlib-main/rtmlib/tools/solution/wholebody.py",
+      "sha256": "ea05fe04fc5c5c4b07b4c933d0c9c08668cb26e448f28fd188056ae08d54b508",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/rtmlib-main/rtmlib/tools/solution/wholebody.py"
+    },
+    {
+      "path": "demo/rtmlib-main/LICENSE",
+      "sha256": "ec0a9c27a980866653f5a9901ea0e2458df074b1516e45c6842736ee5c5a4a1c",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/demo/rtmlib-main/LICENSE"
+    },
+    {
+      "path": "models.py",
+      "sha256": "e4ce146e084e7edce20d244024f97db6404311529be31161ff23df040dbbd8ac",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/models.py"
+    },
+    {
+      "path": "datasets.py",
+      "sha256": "5c34433202f313e1d06f30533bd8d5c0919274c91e2d89115571bd0d58552ed3",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/datasets.py"
+    },
+    {
+      "path": "config.py",
+      "sha256": "c41a90a809b470bd2511a03fbc2e8a51ba92ffd6227ec351c518e936ffb1f15e",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/config.py"
+    },
+    {
+      "path": "utils.py",
+      "sha256": "db413dd013e1cf048b841d0e07c0f891ce4455550b1624b8c3f3e8b72d234006",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/utils.py"
+    },
+    {
+      "path": "stgcn_layers/stgcn_block.py",
+      "sha256": "86d5da3b3b78276056cb5b84658120eaca71c2c851ab04688c4164c725192b63",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/stgcn_layers/stgcn_block.py"
+    },
+    {
+      "path": "script/train_stage1.sh",
+      "sha256": "7b2cdee30d0e08930a577527b0e4a455ad5edad5a413fb79356c8788ee478bc3",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/script/train_stage1.sh"
+    },
+    {
+      "path": "script/train_stage2.sh",
+      "sha256": "26875d2ea31239fe5c26e152ea0e5a4014090067d79d9a522bd64bee671bdd7f",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/script/train_stage2.sh"
+    },
+    {
+      "path": "script/train_stage3.sh",
+      "sha256": "3c66c6858caf61a36c4b0caaf904035990e6a77911e5f0da9f41c3c9080e4fe0",
+      "url": "https://github.com/ZechengLi19/Uni-Sign/blob/eed438bcb49e30405cd6ccdfcccca330c134e830/script/train_stage3.sh"
+    }
+  ],
+  "review_scope": "Static source and paper review; webcam was not opened, and no live or new FPS benchmark was performed."
+}

@@ -1,0 +1,470 @@
+{
+  "catalog_version": "0.1.0-proposed",
+  "searched_annotation_rows": 35263,
+  "summary": {
+    "exact_text_available": 3,
+    "no_equivalent_selected": 20,
+    "related_only": 7
+  },
+  "queries": [
+    {
+      "prompt_id": "S001",
+      "intent_en": "Hello.",
+      "intent_zh": "你好。",
+      "category": "greeting",
+      "status": "exact_text_available",
+      "exact_annotation_hits": 20,
+      "exact_hits_by_source_split": {
+        "train": 19,
+        "val": 1
+      },
+      "selected_samples": [
+        {
+          "sample_id": "D001",
+          "clip_id": "-0N0jbyBW6g_0-5-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "Hello.",
+          "note_zh": "原句Hello，忽略标点与大小写。"
+        },
+        {
+          "sample_id": "D002",
+          "clip_id": "-0daC3SWCPQ_0-5-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "Hello!",
+          "note_zh": "原句Hello，来自另一个源视频。"
+        },
+        {
+          "sample_id": "D003",
+          "clip_id": "--8pSDeC-fg_0-5-rgb_front.mp4",
+          "match_type": "greeting_variant",
+          "reference": "Hi.",
+          "note_zh": "原句为Hi，属于问候变体，不是字面Hello。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S002",
+      "intent_en": "Good morning.",
+      "intent_zh": "早上好。",
+      "category": "greeting",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S003",
+      "intent_en": "How are you?",
+      "intent_zh": "你好吗？",
+      "category": "greeting",
+      "status": "exact_text_available",
+      "exact_annotation_hits": 3,
+      "exact_hits_by_source_split": {
+        "train": 3
+      },
+      "selected_samples": [
+        {
+          "sample_id": "D004",
+          "clip_id": "1xKU91ggLeI_2-5-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "How are you?",
+          "note_zh": "原句How are you?。"
+        },
+        {
+          "sample_id": "D005",
+          "clip_id": "3bw1RCf2ZrY_0-3-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "How are you?",
+          "note_zh": "原句How are you?，另一个源视频。"
+        },
+        {
+          "sample_id": "D006",
+          "clip_id": "fCF65sNmII8_2-3-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "How are you?",
+          "note_zh": "原句How are you?，另一个源视频。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S004",
+      "intent_en": "I'm fine, thank you.",
+      "intent_zh": "我很好，谢谢。",
+      "category": "greeting",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S005",
+      "intent_en": "Nice to meet you.",
+      "intent_zh": "很高兴认识你。",
+      "category": "greeting",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S006",
+      "intent_en": "Thank you for your help.",
+      "intent_zh": "谢谢你的帮助。",
+      "category": "courtesy",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D009",
+          "clip_id": "-0N0jbyBW6g_11-5-rgb_front.mp4",
+          "match_type": "related_not_equivalent",
+          "reference": "Thank you.",
+          "note_zh": "原句只有Thank you，未表达for your help。"
+        },
+        {
+          "sample_id": "D010",
+          "clip_id": "-8tIt1vEinQ_25-8-rgb_front.mp4",
+          "match_type": "related_not_equivalent",
+          "reference": "Thank you.",
+          "note_zh": "另一段Thank you，未表达for your help。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S007",
+      "intent_en": "I'm sorry.",
+      "intent_zh": "对不起。",
+      "category": "courtesy",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D011",
+          "clip_id": "0psMj0gsJjs_34-5-rgb_front.mp4",
+          "match_type": "related_not_equivalent",
+          "reference": "Teri: Sorry.",
+          "note_zh": "原句为Teri: Sorry.，保留前缀及实际英文。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S008",
+      "intent_en": "Excuse me.",
+      "intent_zh": "打扰一下。",
+      "category": "courtesy",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D012",
+          "clip_id": "-BKq3iOBB9k_19-3-rgb_front.mp4",
+          "match_type": "contains_target",
+          "reference": "All you have to say is, excuse me just a minute, and if you're funny you can make a joke.",
+          "note_zh": "长句包含excuse me，整段保留，未自动切出词级动作。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S009",
+      "intent_en": "See you tomorrow.",
+      "intent_zh": "明天见。",
+      "category": "courtesy",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D013",
+          "clip_id": "1El9Lb_fT68_21-5-rgb_front.mp4",
+          "match_type": "related_not_equivalent",
+          "reference": "See you soon.",
+          "note_zh": "原句See you soon，时间含义不是tomorrow。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S010",
+      "intent_en": "Have a good day.",
+      "intent_zh": "祝你今天愉快。",
+      "category": "courtesy",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D014",
+          "clip_id": "atQrRCf_Xxw_15-8-rgb_front.mp4",
+          "match_type": "contains_target",
+          "reference": "Thank you and have a good day.",
+          "note_zh": "原句Thank you and have a good day，含额外感谢。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S011",
+      "intent_en": "Please help me.",
+      "intent_zh": "请帮帮我。",
+      "category": "communication",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S012",
+      "intent_en": "Please sign slowly.",
+      "intent_zh": "请慢一点打手语。",
+      "category": "communication",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S013",
+      "intent_en": "Please repeat that.",
+      "intent_zh": "请再表达一次。",
+      "category": "communication",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S014",
+      "intent_en": "I understand.",
+      "intent_zh": "我明白了。",
+      "category": "communication",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D015",
+          "clip_id": "0ybfW9vFAZ4_12-5-rgb_front.mp4",
+          "match_type": "contains_target",
+          "reference": "I understand that, I just don't do it.",
+          "note_zh": "原句还包括I just don't do it，不能将整段标签改成I understand。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S015",
+      "intent_en": "I don't understand.",
+      "intent_zh": "我不明白。",
+      "category": "communication",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S016",
+      "intent_en": "I want some water.",
+      "intent_zh": "我想喝水。",
+      "category": "daily_need",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S017",
+      "intent_en": "I am hungry.",
+      "intent_zh": "我饿了。",
+      "category": "daily_need",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S018",
+      "intent_en": "I am tired.",
+      "intent_zh": "我累了。",
+      "category": "daily_need",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S019",
+      "intent_en": "I need a break.",
+      "intent_zh": "我需要休息。",
+      "category": "daily_need",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S020",
+      "intent_en": "I need to go home.",
+      "intent_zh": "我需要回家。",
+      "category": "daily_need",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S021",
+      "intent_en": "Where is the bathroom?",
+      "intent_zh": "洗手间在哪里？",
+      "category": "location_time",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S022",
+      "intent_en": "Where is the classroom?",
+      "intent_zh": "教室在哪里？",
+      "category": "location_time",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S023",
+      "intent_en": "What time is it?",
+      "intent_zh": "现在几点？",
+      "category": "location_time",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S024",
+      "intent_en": "I am here.",
+      "intent_zh": "我在这里。",
+      "category": "location_time",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S025",
+      "intent_en": "Please wait a moment.",
+      "intent_zh": "请等一下。",
+      "category": "location_time",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S026",
+      "intent_en": "Are you ready?",
+      "intent_zh": "你准备好了吗？",
+      "category": "confirmation",
+      "status": "exact_text_available",
+      "exact_annotation_hits": 1,
+      "exact_hits_by_source_split": {
+        "train": 1
+      },
+      "selected_samples": [
+        {
+          "sample_id": "D007",
+          "clip_id": "cQBrXCcfDyc_22-5-rgb_front.mp4",
+          "match_type": "exact_text",
+          "reference": "Are you ready?",
+          "note_zh": "原句Are you ready?。"
+        },
+        {
+          "sample_id": "D008",
+          "clip_id": "0psMj0gsJjs_8-5-rgb_front.mp4",
+          "match_type": "contains_target",
+          "reference": "Teri: Are you ready?",
+          "note_zh": "原始标签带Teri说话人前缀，保留完整标签。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S027",
+      "intent_en": "Yes, I am ready.",
+      "intent_zh": "是的，我准备好了。",
+      "category": "confirmation",
+      "status": "related_only",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [
+        {
+          "sample_id": "D016",
+          "clip_id": "-BKq3iOBB9k_8-3-rgb_front.mp4",
+          "match_type": "related_not_equivalent",
+          "reference": "I'm ready to go.",
+          "note_zh": "原句I'm ready to go，含额外to go且没有Yes。"
+        }
+      ],
+      "note_zh": "以每个视频的完整原始英文作为测试参考，不替换成候选提示句。"
+    },
+    {
+      "prompt_id": "S028",
+      "intent_en": "No, I am not ready.",
+      "intent_zh": "不，我还没准备好。",
+      "category": "confirmation",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S029",
+      "intent_en": "Do you need help?",
+      "intent_zh": "你需要帮助吗？",
+      "category": "confirmation",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    },
+    {
+      "prompt_id": "S030",
+      "intent_en": "I don't need help.",
+      "intent_zh": "我不需要帮助。",
+      "category": "confirmation",
+      "status": "no_equivalent_selected",
+      "exact_annotation_hits": 0,
+      "exact_hits_by_source_split": {},
+      "selected_samples": [],
+      "note_zh": "没有发现完整原句；不以只共享少数词汇但句义不同的视频冒充对应表达。"
+    }
+  ]
+}

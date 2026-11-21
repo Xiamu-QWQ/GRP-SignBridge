@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="clip" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round" fill="none">
+      <rect x="31" y="17" width="134" height="87" rx="12" fill="#F9FCFF"/>
+      <rect x="39" y="25" width="118" height="57" rx="7" fill="#CEE2F3" stroke="none"/>
+      <path d="M80 79c2-15 9-22 19-22 12 0 19 8 20 22" fill="#5A89B4"/>
+      <circle cx="99" cy="44" r="11" fill="#EAB995"/>
+      <path d="M49 42V33h10m78 0h10v9M49 65v9h10m78 0h10v-9" stroke="#6789A9" stroke-width="2"/>
+      <path d="m47 89 7 4-7 4z" fill="#173E64" stroke-width="1.5"/>
+      <path d="M63 93h84" stroke="#BACDDE" stroke-linecap="round"/><path d="M63 93h23" stroke="#3277AB" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="candidate" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="43" y="22" width="112" height="66" rx="9" fill="#B6D5EB" transform="rotate(7 99 55)"/>
+      <rect x="39" y="32" width="114" height="66" rx="9" fill="#FFF"/>
+      <path d="M55 50h31" stroke="#7C9AB6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M54 66h60m-60 12h43" stroke="#366C9E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M143 71l5 10 11 5-11 4-5 11-4-11-11-4 11-5z" fill="#F3CD86"/>
+    </g>
+  </symbol>
+  <symbol id="review" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="38" y="19" width="119" height="82" rx="11" fill="#FCFEFF"/>
+      <path d="M38 37h119" stroke="#A7C0D7"/><g fill="#648AB0" stroke="none"><circle cx="49" cy="28" r="2"/><circle cx="57" cy="28" r="2"/><circle cx="65" cy="28" r="2"/></g>
+      <circle cx="74" cy="67" r="17" fill="#CBE6DF"/><path d="m65 67 6 6 12-13" fill="none" stroke="#287566" stroke-width="4" stroke-linecap="round"/>
+      <path d="M101 59h36m-36 13h22" stroke="#7592AF" stroke-width="4" stroke-linecap="round"/>
+      <path d="m125 77 8 28 5-10 11-3z" fill="#F3CD86"/>
+    </g>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M33 23h90a9 9 0 0 1 9 9v31a9 9 0 0 1-9 9H66L48 85V72H33a9 9 0 0 1-9-9V32a9 9 0 0 1 9-9z" fill="#C2DDF1"/>
+      <path d="M44 42h63m-63 13h40" stroke="#44739B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 59h64a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-8v12l-17-12h-39a8 8 0 0 1-8-8V67a8 8 0 0 1 8-8z" fill="#FCDBA6"/>
+      <g fill="#5C564D" stroke="none"><circle cx="115" cy="76" r="3"/><circle cx="131" cy="76" r="3"/><circle cx="147" cy="76" r="3"/></g>
+    </g>
+  </symbol>
+  <symbol id="type" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M47 19h104v54H47z" fill="#F8FDFF"/><path d="M47 73h104l17 22H31z" fill="#BDD8EC"/>
+      <path d="M31 95h137l-5 6H36z" fill="#F8FDFF"/>
+      <path d="M60 40h56m-56 12h33" stroke="#477CA5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M101 47v13" stroke="#B16B39"/><path d="M49 82h99m-73 6h47" stroke="#6A8EAA" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="match" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="37" y="23" width="78" height="22" rx="6" fill="#E4EEF7"/><rect x="37" y="51" width="78" height="22" rx="6" fill="#BFDFD6"/>
+      <rect x="37" y="79" width="78" height="18" rx="6" fill="#F9FCFF"/>
+      <path d="M48 34h39m-39 28h43m-43 26h30" stroke="#567A98" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="130" cy="53" r="20" fill="#F8FCFF"/><path d="m119 53 7 7 14-15" stroke="#37776C" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="m144 68 17 18" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="video" viewBox="0 0 200 120">
+    <g stroke="#173E64" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="27" y="25" width="146" height="76" rx="9" fill="#FCFEFF"/>
+      <rect x="35" y="33" width="130" height="46" rx="5" fill="#CEDFED" stroke="none"/>
+      <circle cx="100" cy="55" r="16" fill="#FFF"/><path d="m96 48 10 7-10 7z" fill="#487FA7" stroke="none"/>
+      <path d="M43 89h111" stroke="#A2BAD0" stroke-linecap="round"/><path d="M43 89h36" stroke="#3871A3" stroke-linecap="round"/><circle cx="79" cy="89" r="3" fill="#3871A3" stroke="none"/>
+    </g>
+  </symbol>
+</svg>

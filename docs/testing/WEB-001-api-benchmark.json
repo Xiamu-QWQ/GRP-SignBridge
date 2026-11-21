@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-07",
+  "hardware": "Apple M4 MacBook Air, 16GB",
+  "device": "cpu",
+  "api_version": "2.0.0",
+  "model": "Uni-Sign How2Sign pose-only",
+  "cold_start_included": false,
+  "independent_accuracy_test": false,
+  "records": [
+    {
+      "run": 1,
+      "source": "data/public/how2sign-daily/samples/--8pSDeC-fg_0-5-rgb_front.mp4",
+      "sha256": "00a25ff3eea487a9cd1cffb6627e9335cad02d7579b5f4e83704bda6493d1e94",
+      "split": "train",
+      "duration_seconds": 0.5,
+      "frames": 12,
+      "selected_frames": 12,
+      "text": "Hi.",
+      "example_only": false,
+      "timings": {
+        "pose_seconds": 1.191,
+        "generation_seconds": 0.562,
+        "preparation_seconds": 0.168,
+        "processing_seconds": 1.921,
+        "queue_seconds": 0.0
+      },
+      "http_roundtrip_seconds": 2.022
+    },
+    {
+      "run": 2,
+      "source": "data/public/how2sign-daily/samples/--8pSDeC-fg_0-5-rgb_front.mp4",
+      "sha256": "00a25ff3eea487a9cd1cffb6627e9335cad02d7579b5f4e83704bda6493d1e94",
+      "split": "train",
+      "duration_seconds": 0.5,
+      "frames": 12,
+      "selected_frames": 12,
+      "text": "Hi.",
+      "example_only": false,
+      "timings": {
+        "pose_seconds": 1.146,
+        "generation_seconds": 0.253,
+        "preparation_seconds": 0.132,
+        "processing_seconds": 1.531,
+        "queue_seconds": 0.0
+      },
+      "http_roundtrip_seconds": 1.614
+    },
+    {
+      "run": 3,
+      "source": "data/public/how2sign-daily/samples/--8pSDeC-fg_0-5-rgb_front.mp4",
+      "sha256": "00a25ff3eea487a9cd1cffb6627e9335cad02d7579b5f4e83704bda6493d1e94",
+      "split": "train",
+      "duration_seconds": 0.5,
+      "frames": 12,
+      "selected_frames": 12,
+      "text": "Hi.",
+      "example_only": false,
+      "timings": {
+        "pose_seconds": 1.156,
+        "generation_seconds": 0.257,
+        "preparation_seconds": 0.13,
+        "processing_seconds": 1.542,
+        "queue_seconds": 0.0
+      },
+      "http_roundtrip_seconds": 1.622
+    },
+    {
+      "run": 4,
+      "source": "artifacts/stage-a/samples/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "sha256": "24fcc2d051e725039ed84cee454ceb4bb1c79a1c487e247dfdc060fc1d12c59f",
+      "split": "train",
+      "duration_seconds": 2.5833333333333335,
+      "frames": 62,
+      "selected_frames": 62,
+      "text": "My name is Dr. Art Bowler.",
+      "example_only": false,
+      "timings": {
+        "pose_seconds": 5.794,
+        "generation_seconds": 0.684,
+        "preparation_seconds": 0.189,
+        "processing_seconds": 6.667,
+        "queue_seconds": 0.0
+      },
+      "http_roundtrip_seconds": 6.676
+    }
+  ],
+  "inference_source_sha256": {
+    "recognition/service.py": "afb75a736d6fbce8b7cf13716d6862ce7e3d34539c51b766a1b1f306e92d1672",
+    "recognition/unisign_adapter.py": "8f15bc970cc76ad0e55f1a78580178ca9b36075648181704ca490cc4b3e0ecb1",
+    "api/video.py": "05a54a96525dc296d981433ae63fc50090396b82a743b57281aeb84c667e9ba2"
+  }
+}
