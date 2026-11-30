@@ -7,7 +7,7 @@
 预先安装Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl，并使用自己的GitHub账号访问私有仓库。建议至少10GB可用磁盘和16GB内存；较小内存设备的表现尚未验证。
 
 ```sh
-git clone --branch feat/asl-project-vocabulary --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+git clone --branch feat/asl-avatar-video --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
 cd GRP-SignBridge
 npm run setup
 npm run studio
@@ -15,7 +15,7 @@ npm run studio
 
 以上命令适用于macOS/Linux终端及Windows PowerShell，启动器会选取各平台的Python路径。网页地址：[http://127.0.0.1:4174/#/studio](http://127.0.0.1:4174/#/studio)。工作台就绪后，使用 Translate video 处理自采动作或公开句子。运行期间保持终端打开。
 
-`setup`会创建仓外 `../runtime/unisign-stage-a/.venv`，从 [统一依赖入口](../requirements-runtime.txt) 安装模型和HTTP依赖，拉取 `artifacts/stage-a/` 、`artifacts/vocabulary/` 与 `test_videoSample/` 的Git LFS资源，克隆固定Uni-Sign commit并检查模型/样本哈希。已有环境可以重复执行；非Python3.12或不完整的环境会保留原状并报错。
+`setup`会创建仓外 `../runtime/unisign-stage-a/.venv`，从 [统一依赖入口](../requirements-runtime.txt) 安装模型和HTTP依赖，拉取 `artifacts/stage-a/` 、`artifacts/vocabulary/` 与 `test_videoSample/` 的Git LFS资源，克隆固定Uni-Sign commit并检查模型/样本哈希。同一个命令会从固定上游版本下载并校验 [2D手语动作原始数据](decisions/DEC-004-local-asl-avatar.md)，安装到仓外运行目录。已有环境可以重复执行；非Python3.12或不完整的环境会保留原状并报错。
 
 普通Linux/Windows电脑默认使用PyTorch2.6 CPU轮子，来源及命令见 [PyTorch官方历史版本](https://pytorch.org/get-started/previous-versions/#v260)。已有满足版本要求的环境不会强制替换为不同构建。CUDA/MPS加速需另做实际验证，基础功能不需要GPU。
 

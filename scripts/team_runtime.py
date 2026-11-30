@@ -84,6 +84,7 @@ def setup(runtime, virtual, python, assets, default_python):
     run([python, "-m", "pip", "check"])
     run([python, "-m", "recognition.stage_a", "prepare", "--runtime-root", runtime, "--asset-root", assets])
     run([python, "-m", "recognition.train_vocabulary", "install-release", "--runtime", runtime])
+    run([python, "-m", "recognition.install_pose_library", "--runtime", runtime])
     run([python, "-m", "recognition.readiness", "--runtime-root", runtime, "--asset-root", assets])
     print("\nSetup complete. Run npm run studio to open http://127.0.0.1:4174/#/studio", flush=True)
 

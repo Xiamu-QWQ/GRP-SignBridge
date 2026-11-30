@@ -2,10 +2,10 @@
 
 ## ▶ 完整功能：前端＋后端＋ASL模型
 
-**组员请直接克隆包含项目词汇识别的功能分支：**
+**组员请克隆包含项目词汇识别和英文转手语视频的功能分支：**
 
 ```sh
-git clone --branch feat/asl-project-vocabulary --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+git clone --branch feat/asl-avatar-video --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
 cd GRP-SignBridge
 npm run setup
 npm run studio
@@ -15,7 +15,7 @@ npm run studio
 
 导入公开 ASL 片段或录下自己的动作，统一点击 **Translate video** 获取英文。`npm run setup` 从此私有仓库取回 WLASL 基座和组内的 ASL-20 权重，同时安装句子与词汇识别所需模型。[词汇权重安装与实测](docs/project-vocabulary.md)
 
-首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。
+首次运行前安装 **Node.js 20+（推荐22）、Python3.12、Git、Git LFS和curl**。私有仓库需要组员自己的GitHub访问权限。`npm run setup` 会在仓外创建独立Python环境，安装前后端依赖，拉取功能必需的LFS模型/样本，准备固定版本Uni-Sign源码并核对哈希。运行环境在每位组员电脑上自动生成。安装时也会从固定上游版本获取并校验 2D 手语动画的动作库，保存到本机仓外运行目录。
 
 > 词汇分支基于 `feat/asl-web-video-workflow` 的句子工作台。localhost 指自己的电脑，先启动服务，再打开链接。只上传 dist 无法运行 Python 模型。
 

@@ -8,7 +8,7 @@
 
 ## 本地运行
 
-从 [固定上游版本](https://github.com/AndreaUnali/SignBridge/tree/ea3dd5fd01af978622aad4a0747842a013b80c83) 下载源码包。把其中的 `Pose/` 保留在批准的仓外位置。启动时可用 `SIGNBRIDGE_POSES` 指向该目录。程序也识别 `<SIGNBRIDGE_RUNTIME>/sign-production/Pose` 和 Mac 下载目录中的 `~/Downloads/SignBridge-main/Pose`。启动现有 Python 环境无需安装新的包，动画由 NumPy、OpenCV 和现有 FFmpeg 编码器生成。
+`npm run setup` 会从 [固定上游版本](https://github.com/AndreaUnali/SignBridge/tree/ea3dd5fd01af978622aad4a0747842a013b80c83) 获取 `Pose/`，校验 1,917 个动作文件的 SHA-256 清单摘要并放入仓外 `<SIGNBRIDGE_RUNTIME>/sign-production/Pose`。如果已有同一份下载，安装程序会复用本机文件。可以用 `SIGNBRIDGE_POSES` 指定现有的仓外动作库。
 
 运行 `npm run studio`，在工作台切换 **Text → Video**，输入 `Thank you`，点击 **Generate video**。可在页面播放或下载 MP4。输入和临时输出在本机处理，服务完成响应后由浏览器管理视频，无云端请求。动作数据来源及使用条款参见 [WLASL](https://dxli94.github.io/WLASL/)，不随本仓再分发。
 
