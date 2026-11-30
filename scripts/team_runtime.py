@@ -11,7 +11,7 @@ import sys
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE_LFS = "artifacts/stage-a/**,test_videoSample/**"
+CORE_LFS = "artifacts/stage-a/**,artifacts/vocabulary/**,test_videoSample/**"
 
 
 def external_path(path: Path, repository: Path = ROOT) -> Path:
@@ -60,8 +60,10 @@ def setup(runtime, virtual, python, assets, default_python):
     for command in ("git", "node", "curl"):
         if not shutil.which(command):
             raise ValueError(f"Install {command} first, then rerun npm run setup.")
-    run(["git", "lfs", "version"])
-    run(["git", "lfs", "install", "--local"])
+    has_checkout = (ROOT / ".git").exists()
+    if has_checkout:
+        run(["git", "lfs", "version"])
+        run(["git", "lfs", "install", "--local"])
     if not python.exists():
         if python != default_python:
             raise ValueError("SIGNBRIDGE_PYTHON points to a missing executable; remove the override or supply an existing dedicated environment.")
@@ -72,7 +74,8 @@ def setup(runtime, virtual, python, assets, default_python):
         venv.EnvBuilder(with_pip=True).create(virtual)
     check_environment_target(python)
     # Fetch only after confirming that an existing environment is safe to use.
-    run(["git", "lfs", "pull", "--include=" + CORE_LFS, "--exclude="])
+    if has_checkout:
+        run(["git", "lfs", "pull", "--include=" + CORE_LFS, "--exclude="])
     pip = [python, "-m", "pip", "--cache-dir", runtime / "cache" / "pip"]
     if platform.system() in {"Linux", "Windows"}:
         # Official CPU wheels avoid downloading NVIDIA dependencies on ordinary PCs.
@@ -80,6 +83,7 @@ def setup(runtime, virtual, python, assets, default_python):
     run(pip + ["install", "-r", ROOT / "requirements-runtime.txt"])
     run([python, "-m", "pip", "check"])
     run([python, "-m", "recognition.stage_a", "prepare", "--runtime-root", runtime, "--asset-root", assets])
+    run([python, "-m", "recognition.train_vocabulary", "install-release", "--runtime", runtime])
     run([python, "-m", "recognition.readiness", "--runtime-root", runtime, "--asset-root", assets])
     print("\nSetup complete. Run npm run studio to open http://127.0.0.1:4174/#/studio", flush=True)
 

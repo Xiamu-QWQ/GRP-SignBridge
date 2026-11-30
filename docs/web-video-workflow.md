@@ -41,13 +41,15 @@ npm run studio
 
 ## 两条用户流程
 
+文件导入和摄像头录制都使用同一个 **Translate video** 按钮。后台按完整动作自动返回项目表达或句子译文，原有 `?mode=vocabulary` 网页链接也会进入统一工作台。[模型安装与混合视频实测](project-vocabulary.md)
+
 **已有视频：**Import a video／拖放 → 完整预览 → 必要时Adjust trim → Translate video → 查看、编辑英文 → Add to conversation。超过30秒必须自行选择完整句子，不自动取最前面的30秒。
 
 **现场录制：**Record with camera → 浏览器摄像头权限 → 本地预览、调整位置 → **Start recording** → 3、2、1倒计时 → 做完整ASL动作 → Save recording → 自动弹出裁剪窗口 → 滑杆或秒数确定起止 → Preview selection → Use this clip → Translate video → 结果确认。
 
 进入摄像头只显示预览，等待多久都不会自动录制；只有点击Start recording才开始三秒倒计时。录制最长60秒，到时自动保存，之后选择不超过30秒的区间。只请求视频，不请求麦克风；现场预览用CSS镜像，保存和模型输入保持原始方向。选中片段使用contain完整展示，不裁掉画面两侧的手。取消、切换文字输入、离页和后台隐藏会停止现场摄像头；保存后也停止全部轨道。
 
-短句应包含完整起落手动作，面部、上半身与双手保持入镜，一次尽量一名签者。裁剪是用户判断句界，当前没有自动断句或摄像头连续字幕。Text → Sign只保留原来的文字对话与待接入说明。
+短句应包含完整起落手动作，面部、上半身与双手保持入镜，一次尽量一名签者。裁剪是用户判断句界，当前没有自动断句或摄像头连续字幕。工作台的 **Text → Video** 标签支持[本机 2D ASL 动画](decisions/DEC-004-local-asl-avatar.md)，也可把文字加入本地对话。
 
 ## 代码如何连接
 

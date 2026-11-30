@@ -25,7 +25,7 @@ VIDEO_SUFFIXES = frozenset(
      ".wmv", ".mts", ".m2ts", ".3gp", ".ogv"}
 )
 MODEL_SUFFIXES = frozenset(
-    {".pt", ".pth", ".onnx", ".h5", ".hdf5", ".ckpt", ".safetensors", ".tflite"}
+    {".pt", ".pth", ".onnx", ".h5", ".hdf5", ".ckpt", ".safetensors", ".tflite", ".npz"}
 )
 
 
@@ -61,6 +61,7 @@ def check_path(path: str, size: int = 0, public_lfs_paths: set[str] | None = Non
 
 ASSET_LOCK = "recognition/configs/stage-a-assets.json"
 PUBLIC_BUNDLE = "artifacts/stage-a/"
+VOCABULARY_REGISTRY = "artifacts/vocabulary/manifest.json"
 PUBLIC_REGISTRIES = {
     ASSET_LOCK: PUBLIC_BUNDLE,
     "data/public/how2sign-daily/manifest.json": "data/public/how2sign-daily/",
@@ -252,6 +253,15 @@ def check_repository(root: Path) -> list[Finding]:
              for item in _git(root, "ls-files", "-z", "--cached").split(b"\x00") if item}
     findings: list[Finding] = []
     assets = {}
+    if VOCABULARY_REGISTRY in paths:
+        records = json.loads(_git(root, "cat-file", "blob", ":" + VOCABULARY_REGISTRY))
+        if set(records) != {"wlasl_pose_only_islr.pth", "asl20-head.npz"}:
+            raise RepositoryError("unexpected files in the team vocabulary registry")
+        for name, item in records.items():
+            path = "artifacts/vocabulary/" + name
+            if path not in paths or not re.fullmatch("[0-9a-f]{64}", item["sha256"]) or not isinstance(item["size"], int) or item["size"] < 1:
+                raise RepositoryError("missing or invalid registered team vocabulary asset")
+            assets[path] = item
     for registry, bundle in PUBLIC_REGISTRIES.items():
         if registry in paths:
             assets.update(public_lfs_assets(_git(root, "cat-file", "blob", ":" + registry), bundle))

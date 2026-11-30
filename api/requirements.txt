@@ -1,6 +1,4 @@
 # Layer on the Stage-A inference environment; do not replace its torch/transformers pins.
-fastapi==0.162.0
-uvicorn==0.54.0
-python-multipart==0.0.33
+-r requirements-video-only.txt
 imageio-ffmpeg==0.8.1
 filelock==4.2.8

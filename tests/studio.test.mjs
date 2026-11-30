@@ -29,11 +29,15 @@ test('export preserves multiline content and distinguishes reviewed ASL from typ
 
 test('initial UI does not present unimplemented recognition or media as usable', () => {
   const html = renderStudio();
-  assert.match(html, /Sign video not connected/);
+  assert.match(html, /data-avatar-generate[^>]*disabled/);
+  assert.match(html, /data-avatar-player[^>]*hidden/);
+  assert.match(html, /Review the signing before sharing/);
   assert.match(html, /Preview before recording/);
   assert.match(html, /data-video-action="start-record" hidden/);
   assert.match(html, /data-trim-dialog/);
   assert.match(html, /only when you choose Translate/);
+  assert.doesNotMatch(html, /signbridge-mode|Recognition mode/);
+  assert.equal((html.match(/data-video-action="analyze"/g) || []).length, 1);
   assert.match(html, /aria-selected="true"/);
   assert.match(html, /data-video-preview[^>]*hidden/);
   assert.doesNotMatch(html, /SCRIPTED SAMPLE/);

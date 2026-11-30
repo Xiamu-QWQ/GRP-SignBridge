@@ -2,6 +2,9 @@
 from typing import Literal
 from pydantic import BaseModel
 
+Mode = Literal["auto", "sentence", "vocabulary"]
+Version = Literal["2.2.0"]
+
 
 class Selection(BaseModel):
     start_ms: float
@@ -35,6 +38,9 @@ class Quality(BaseModel):
 
 class TranslationResult(BaseModel):
     text: str
+    decision: Literal["translated", "recognized", "unknown"] = "translated"
+    label_id: str | None = None
+    model_revision: str | None = None
     sign_language: Literal["ASL"]
     text_language: Literal["en"]
     model: str
@@ -55,9 +61,10 @@ class JobError(BaseModel):
 
 
 class TranslationJob(BaseModel):
-    api_version: Literal["2.0.0"]
+    api_version: Version
+    mode: Mode
     id: str
-    status: Literal["uploading", "queued", "preparing", "extracting", "translating", "completed", "failed", "cancelled"]
+    status: Literal["uploading", "queued", "preparing", "extracting", "translating", "recognizing", "completed", "failed", "cancelled"]
     source_type: Literal["upload", "recording"]
     selection: Selection
     created_at: float
@@ -76,8 +83,21 @@ class Limits(BaseModel):
     result_ttl_seconds: int
 
 
+class VocabularyLabel(BaseModel):
+    id: str
+    text: str
+
+
+class VocabularyStatus(BaseModel):
+    available: bool
+    labels: list[VocabularyLabel]
+    revision: str | None
+
+
 class ServiceStatus(BaseModel):
-    api_version: Literal["2.0.0"]
+    api_version: Version
+    default_mode: Literal["auto"]
+    vocabulary: VocabularyStatus
     state: Literal["loading", "ready", "failed"]
     error: str | None
     model: str

@@ -5,6 +5,9 @@
 .video-service-dot{width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#9caabd}
 .video-service-dot.is-ready{background:#328367;box-shadow:0 0 0 3px #32836712}
 .video-service .studio-text-button{margin-left:auto;font-size:11px}
+.video-word-guide{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.video-word-guide summary{cursor:pointer;width:fit-content;color:#315f8f}
+.video-word-guide p{margin:7px 0 0}
 .video-sources{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .video-source{display:flex;align-items:center;gap:11px;text-align:left;padding:16px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer;font:inherit;min-width:0;transition:background .2s,border-color .2s}
 .video-source>svg{width:23px;height:23px;flex-shrink:0}

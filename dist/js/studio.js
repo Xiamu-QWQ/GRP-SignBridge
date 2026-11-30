@@ -1,4 +1,5 @@
 import { renderVideoFlow, mountVideoFlow } from './video-flow.js';
+import { mountSignProduction } from './sign-production.js';
 
 const ICONS = {
   arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
@@ -37,14 +38,30 @@ export function renderStudio() {
       <section class="studio-input" aria-label="Conversation input">
         <div class="studio-tabs" role="tablist" aria-label="Communication direction">
           <button type="button" class="studio-tab is-active" role="tab" id="studio-sign-tab" aria-selected="true" aria-controls="studio-sign-panel" data-direction="sign">${icon('camera')} Sign <span aria-hidden="true">→</span> Text</button>
-          <button type="button" class="studio-tab" role="tab" id="studio-text-tab" aria-selected="false" aria-controls="studio-text-panel" tabindex="-1" data-direction="text">${icon('text')} Text <span aria-hidden="true">→</span> Sign</button>
+          <button type="button" class="studio-tab" role="tab" id="studio-text-tab" aria-selected="false" aria-controls="studio-text-panel" tabindex="-1" data-direction="text">${icon('text')} Text <span aria-hidden="true">→</span> Video</button>
         </div>
         <div id="studio-sign-panel" role="tabpanel" aria-labelledby="studio-sign-tab">
           ${renderVideoFlow()}
         </div>
         <div id="studio-text-panel" role="tabpanel" aria-labelledby="studio-text-tab" hidden>
-          <form class="studio-compose" data-compose><label for="studio-message">What would you like to say?</label><p>Write a message to explore the other side of the conversation.</p><textarea id="studio-message" name="message" maxlength="500" rows="5" placeholder="Hello! It’s good to meet you." aria-describedby="studio-message-count studio-input-help"></textarea><div class="studio-compose-meta"><span id="studio-input-help">Ctrl / ⌘ + Enter to add</span><span id="studio-message-count" data-count>0 / 500</span></div><div class="studio-phrases" aria-label="Suggested messages"><button type="button" data-phrase="Hello! It’s good to meet you.">Say hello</button><button type="button" data-phrase="Could you say that again, please?">Ask to repeat</button><button type="button" data-phrase="Thank you for your help!">Say thank you</button></div><button type="submit" class="studio-btn studio-btn-primary studio-send" disabled>${icon('arrow')} Add to conversation</button></form>
-          <div class="studio-output-placeholder"><div class="studio-output-icon">${icon('play')}</div><div><span class="studio-small-label">SIGN OUTPUT</span><h3>Sign video not connected</h3><p>This space is reserved for reviewed ASL clips. Adding a message currently updates the transcript only.</p></div></div>
+          <form class="studio-compose" data-compose>
+            <label for="studio-message">English phrase</label>
+            <textarea id="studio-message" name="message" maxlength="500" rows="3" placeholder="Try “Hello” or “Thank you”." aria-describedby="studio-message-count studio-input-help"></textarea>
+            <div class="studio-compose-meta"><span id="studio-input-help">Ctrl / ⌘ + Enter to add to conversation</span><span id="studio-message-count" data-count>0 / 500</span></div>
+            <div class="studio-generation-actions">
+              <button type="button" class="studio-btn studio-btn-primary" data-avatar-generate aria-describedby="studio-avatar-help" disabled>${icon('play')} Generate video</button>
+              <button type="submit" class="studio-btn studio-btn-outline studio-send" disabled>${icon('arrow')} Add to conversation</button>
+            </div>
+            <section class="studio-generation" aria-label="ASL avatar video">
+              <video data-avatar-player controls muted playsinline preload="metadata" aria-label="Generated ASL video" hidden></video>
+              <div class="studio-generation-info">
+                <p data-avatar-status role="status">Connecting to the local renderer…</p>
+                <a class="studio-text-button" data-avatar-download download="signbridge-asl.mp4" hidden>Download MP4</a>
+              </div>
+              <p id="studio-avatar-help">Review the signing before sharing.</p>
+            </section>
+            <div class="studio-phrases" aria-label="Suggested messages"><button type="button" data-phrase="Hello!">Say hello</button><button type="button" data-phrase="Please repeat.">Ask to repeat</button><button type="button" data-phrase="Thank you!">Say thank you</button></div>
+          </form>
         </div>
       </section>
       <section class="studio-conversation" aria-labelledby="studio-conversation-heading"><header><div><p class="studio-eyebrow">SHARED SPACE</p><h2 id="studio-conversation-heading">Your conversation <span class="studio-count"><b data-message-total>0</b><span class="studio-sr"> messages</span></span></h2></div><span class="studio-session-dot" role="img" title="Only kept for this visit" aria-label="Only kept for this visit"></span></header>
@@ -52,8 +69,15 @@ export function renderStudio() {
         <footer class="studio-transcript-footer"><p>${icon('lock')} Kept in this tab only. Export before you leave.</p><div><button type="button" class="studio-tool" data-action="copy" disabled>${icon('copy')} Copy</button><button type="button" class="studio-tool" data-action="export" disabled>${icon('download')} Export .txt</button><button type="button" class="studio-tool studio-clear" data-action="clear" disabled>${icon('trash')} Clear</button></div></footer>
       </section>
     </div>
-    <div class="studio-below"><div>${icon('spark')}<p><strong>Every complete action matters.</strong> Short, complete ASL sentences work best. Review the translated meaning before sharing it.</p></div><a href="#/project">Explore the project ${icon('arrow')}</a></div>
+    <div class="studio-below"><div>${icon('spark')}<p><strong>Before you share.</strong> Check the words, especially time and negation, before adding them to the conversation.</p></div><a href="#/project">Explore the project ${icon('arrow')}</a></div>
     <p class="studio-global-status" data-studio-status role="status" aria-live="polite"></p>
+    <dialog class="studio-dialog studio-generation-error" data-avatar-error aria-labelledby="studio-avatar-error-title" aria-describedby="studio-avatar-error-detail">
+      <form method="dialog">
+        <h2 id="studio-avatar-error-title">Could not generate ASL video</h2>
+        <p id="studio-avatar-error-detail" data-avatar-error-detail></p>
+        <button type="submit" class="studio-btn studio-btn-primary" autofocus>Back to text</button>
+      </form>
+    </dialog>
     <dialog class="studio-dialog" data-clear-dialog aria-labelledby="studio-dialog-title" aria-describedby="studio-dialog-description"><form method="dialog"><span class="studio-dialog-icon">${icon('trash')}</span><h2 id="studio-dialog-title">Start a new conversation?</h2><p id="studio-dialog-description">This removes the messages in this tab. Export a copy first if you would like to keep them.</p><div><button class="studio-btn studio-btn-outline" value="cancel" autofocus>Keep conversation</button><button class="studio-btn studio-btn-primary" value="clear">Clear conversation</button></div></form></dialog>
   </section>`;
 }
@@ -89,15 +113,17 @@ export function mountStudio(root, { notify = () => {}, captureDependencies } = {
     if (!normalized) return;
     messages.push({ id: nextId++, text: normalized, kind, time: Date.now(), ...metadata });
     renderMessages();
-    tell(kind === 'translation' ? 'Reviewed ASL translation added.' : 'Message added. Sign video is not connected yet.');
+    tell(kind === 'translation' ? 'Reviewed ASL translation added.' : 'Message added.');
   }
 
   const videoFlow = mountVideoFlow(scope, {
     notify, captureDependencies, addTranslation: (text, metadata) => addMessage(text, 'translation', metadata),
   });
+  const updateGenerationControls = mountSignProduction(scope, textarea, abort.signal);
 
   function switchDirection(direction, focus = false) {
     if (direction === 'text') videoFlow.suspend();
+    if (direction === 'sign') $('[data-avatar-player]').pause();
     scope.querySelectorAll('[data-direction]').forEach(tab => {
       const active = tab.dataset.direction === direction;
       tab.setAttribute('aria-selected', String(active));
@@ -112,6 +138,7 @@ export function mountStudio(root, { notify = () => {}, captureDependencies } = {
   function updateCount() {
     $('[data-count]').textContent = `${textarea.value.length} / 500`;
     $('.studio-send').disabled = !normalizeMessage(textarea.value);
+    updateGenerationControls();
   }
 
   async function copyTranscript() {

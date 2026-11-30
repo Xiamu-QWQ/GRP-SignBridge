@@ -18,19 +18,20 @@ export function renderVideoFlow() {
         <div class="video-clip-toolbar"><button type="button" data-video-action="clip-play" aria-label="Play selected clip">▶</button><span data-clip-clock>0:00.0 / 0:00.0</span><button type="button" data-video-action="clip-fullscreen" aria-label="Fullscreen selected clip">⛶</button></div>
         <input type="range" data-clip-seek aria-label="Seek within selected clip" min="0" max="1" step="0.01" value="0">
       </div>
-      <div class="video-empty" data-video-empty><div class="video-viewfinder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="14"/><path d="M25 84V69a25 25 0 0 1 50 0v15M34 82V68m32 14V68M10 27V10h17m46 0h17v17M10 73v17h17m46 0h17V73"/></svg></div><h3>A few signs. A shared meaning.</h3><p>Drop a video here, or record a short sentence.<br>Keep your face, upper body and both hands in view.</p></div>
+      <div class="video-empty" data-video-empty><div class="video-viewfinder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="14"/><path d="M25 84V69a25 25 0 0 1 50 0v15M34 82V68m32 14V68M10 27V10h17m46 0h17v17M10 73v17h17m46 0h17V73"/></svg></div><h3>A few signs. A shared meaning.</h3><p>Drop a video here, or record a complete sign or sentence.<br>Keep your face, upper body and both hands in view.</p></div>
       <div class="video-countdown" data-video-countdown aria-live="assertive" hidden><span data-countdown-value>3</span><p>Get ready to sign</p></div>
     </div>
     <div class="video-record-controls" data-record-controls hidden><span class="video-record-clock" data-record-clock></span><button type="button" class="studio-btn studio-btn-primary" data-video-action="start-record" hidden>● Start recording</button><button type="button" class="studio-btn studio-btn-primary" data-video-action="save" hidden>■ Save recording</button><button type="button" class="studio-btn studio-btn-outline" data-video-action="cancel-record">Close camera</button></div>
     <div class="video-selection" data-video-selection hidden><div><span class="studio-small-label" data-video-name></span><strong data-video-range></strong></div><button type="button" class="studio-text-button" data-video-action="trim">✂ Adjust trim</button><button type="button" class="studio-text-button" data-video-action="remove">Remove</button></div>
-    <div class="video-analyze-row"><button type="button" class="studio-btn studio-btn-primary" data-video-action="analyze" disabled>Translate video <span aria-hidden="true">→</span></button><span>One complete sentence · up to 30s</span></div>
+    <div class="video-analyze-row"><button type="button" class="studio-btn studio-btn-primary" data-video-action="analyze" disabled>Translate video <span aria-hidden="true">→</span></button><span>A complete sign or sentence · up to 30s</span></div>
+    <details class="video-word-guide" data-word-guide hidden><summary>Project expressions</summary><p data-word-list></p></details>
     <p class="video-feedback" data-video-feedback role="status" aria-live="polite"></p>
     <div class="video-job" data-video-job hidden><div><span class="video-spinner" data-job-spinner aria-hidden="true"></span><strong data-job-stage></strong><button type="button" class="studio-text-button" data-video-action="cancel-job">Cancel</button></div><progress data-job-progress aria-label="Video processing"></progress><p data-job-detail></p></div>
     <section class="video-result" data-video-result aria-labelledby="video-result-heading" hidden><div class="video-result-heading"><span class="studio-small-label" id="video-result-heading">TRANSLATION</span><span class="video-result-language">English</span></div><label class="studio-sr" for="video-result-text">Review translated English</label><textarea id="video-result-text" data-result-text rows="3" maxlength="10000"></textarea><p>Review the meaning before adding it to your conversation. You can edit the text above.</p><details><summary>Processing details</summary><p data-result-details></p><p class="video-original" data-original-output></p></details><div class="video-result-actions"><button type="button" class="studio-btn studio-btn-primary" data-video-action="add-result">✓ Add to conversation</button><button type="button" class="studio-btn studio-btn-outline" data-video-action="copy-result">Copy text</button></div></section>
     <p class="video-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>No microphone. Your original video and selected time range are sent to this server only when you choose Translate. Temporary video files are deleted after processing.</span></p>
     <dialog class="studio-dialog video-trim-dialog" data-trim-dialog aria-labelledby="video-trim-title" aria-describedby="video-trim-help">
-      <div class="video-trim-header"><div><p class="studio-eyebrow">MAKE ROOM FOR THE WHOLE SENTENCE</p><h2 id="video-trim-title">Keep the complete action.</h2></div><button type="button" class="video-dialog-close" data-video-action="close-trim" aria-label="Close video trim">×</button></div>
-      <p id="video-trim-help">Drag the blue window to find your sentence, or drag its edges to adjust the start and end. Leave a little room around the signs.</p>
+      <div class="video-trim-header"><div><p class="studio-eyebrow">TRIM VIDEO</p><h2 id="video-trim-title">Keep the complete action.</h2></div><button type="button" class="video-dialog-close" data-video-action="close-trim" aria-label="Close video trim">×</button></div>
+      <p id="video-trim-help">Drag the blue window to find the complete action, or drag its edges to adjust the start and end. Leave a little room around the signs.</p>
       <video data-trim-preview playsinline muted controls aria-label="Trim video preview"></video>
       <div class="video-trim-timeline" aria-label="Video clip selection">
         <div class="video-trim-ticks" data-trim-ticks aria-hidden="true"></div>
@@ -62,7 +63,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   const trimTrack = $('[data-trim-track]');
   let alive = true, selected = null, videoURL = null, modelReady = false;
   let captureBusy = false, captureState = 'idle', busy = false, jobID = null, generation = 0, mediaGeneration = 0;
-  let pollTimer, serviceTimer, requestAbort, submittedAt, modelText = '', statusText = '', trimStart = 0, trimEnd = 0;
+  let pollTimer, serviceTimer, requestAbort, submittedAt, modelText = '', trimStart = 0, trimEnd = 0;
   let thumbnailGeneration = 0, thumbnailURL = null, trimDrag = null;
   const feedback = (text, error = false) => {
     if (!alive) return;
@@ -93,15 +94,24 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     try {
       const data = await jsonFetch('/api/v2/status', { signal: lifetime.signal });
       if (!alive) return;
-      modelReady = data.state === 'ready' && data.example_only === false;
-      statusText = modelReady ? 'ASL translation ready' : data.state === 'loading' ? 'Loading ASL model — you can prepare your video' : data.error || 'Translation service unavailable';
+      const compatible = data.default_mode === 'auto' && data.example_only === false;
+      modelReady = data.state === 'ready' && compatible;
+      const labels = data.vocabulary?.available ? data.vocabulary.labels : [];
+      $('[data-word-guide]').hidden = !modelReady || !labels.length;
+      $('[data-word-guide] summary').textContent = 'Project expressions (' + labels.length + ')';
+      $('[data-word-list]').textContent = labels.map(label => label.text).join(' · ');
+      let message = data.error || 'Translation service unavailable';
+      if (!compatible) message = 'Restart the local SignBridge service to enable automatic recognition.';
+      else if (data.state === 'loading') message = 'Loading ASL recognition — you can prepare your video';
+      else if (modelReady) message = labels.length ? 'ASL recognition ready' : 'ASL translation ready · project expressions unavailable';
+      $('[data-service-label]').textContent = message;
       $('[data-service-dot]').classList.toggle('is-ready', modelReady);
-      $('[data-service-label]').textContent = statusText;
-      $('[data-video-action="reconnect"]').hidden = data.state !== 'failed';
+      $('[data-video-action="reconnect"]').hidden = compatible && data.state !== 'failed';
     } catch (error) {
       if (!alive || error.name === 'AbortError') return;
       modelReady = false;
-      $('[data-service-label]').textContent = 'Translation server offline · start the local app with npm start';
+      $('[data-word-guide]').hidden = true;
+      $('[data-service-label]').textContent = 'Translation server offline · start the local app with npm run studio';
       $('[data-service-dot]').classList.remove('is-ready');
       $('[data-video-action="reconnect"]').hidden = false;
     }
@@ -127,7 +137,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
   }
   async function selectVideo(file, sourceType = 'upload', durationHint = null) {
     if (busy || !['idle', 'preview'].includes(captureState)) return;
-    if (!file || !file.size) return feedback('Choose a video containing a complete ASL sentence.', true);
+    if (!file || !file.size) return feedback('Choose a video containing a complete ASL action.', true);
     if (file.size > MAX_BYTES) return feedback('Choose a video smaller than 128 MiB.', true);
     if (captureState === 'preview') capture.cancel();
     cancelJob();
@@ -170,7 +180,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
       selected = { file, sourceType, duration, start: 0, end: duration, isTrimmed: false };
       $('[data-video-badge]').textContent = sourceType === 'recording' ? 'RECORDING SAVED' : 'VIDEO IMPORTED';
       updateSelection();
-      feedback(sourceType === 'recording' ? 'Recording saved. Select the complete sentence below.' : 'Video ready. Check the complete action, then translate.');
+      feedback(sourceType === 'recording' ? 'Recording saved. Select the complete action below.' : 'Video ready. Check the selected action before analysis.');
       if (sourceType === 'recording' || duration > 30) openTrim();
     } catch (error) {
       if (!alive || version !== mediaGeneration) return;
@@ -299,7 +309,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     captureBusy = state !== 'idle';
     if (state === 'preview') feedback('Camera preview is ready. Adjust your position, then choose Start recording for the 3-second countdown.');
     if (state === 'countdown') feedback('Recording starts after 3, 2, 1. Get ready to sign.');
-    if (state === 'recording') feedback('Recording now. Finish your complete sentence, then choose Save recording.');
+    if (state === 'recording') feedback('Recording now. Finish signing, then choose Save recording.');
     $('[data-record-controls]').hidden = !captureBusy;
     $('[data-record-controls]').classList.toggle('is-recording', state === 'recording');
     $('[data-video-countdown]').hidden = state !== 'countdown';
@@ -344,7 +354,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     controls();
   }
   function showJob(data) {
-    const labels = { queued: 'Waiting for the model', preparing: 'Preparing your selected clip', extracting: 'Reading hand, face and body motion', translating: 'Turning signs into English', completed: 'Translation complete', cancelled: 'Translation cancelled', failed: 'Translation could not finish' };
+    const labels = { queued: 'Waiting for the model', preparing: 'Preparing your selected clip', extracting: 'Reading hand, face and body motion', translating: 'Turning signs into English', recognizing: 'Recognizing the expression', completed: 'Analysis complete', cancelled: 'Analysis cancelled', failed: 'Analysis could not finish' };
     $('[data-job-stage]').textContent = labels[data.status] || 'Uploading video';
     const done = data.progress?.frames_done, total = data.progress?.frames_total;
     const bar = $('[data-job-progress]');
@@ -363,15 +373,27 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
       showJob(data);
       if (data.status === 'completed') {
         finishJob();
-        if (data.example_only || data.result.example_only) throw new Error('The service returned a test fixture instead of a model translation.');
         const result = data.result;
+        if (data.mode !== 'auto' || !result || data.example_only !== false || result.example_only !== false) {
+          throw new Error('The service did not return an automatic recognition result.');
+        }
+        if (result.decision === 'unknown') {
+          modelText = ''; $('[data-result-text]').value = ''; $('[data-video-result]').hidden = true;
+          $('[data-video-action="add-result"]').disabled = true;
+          $('[data-job-stage]').textContent = 'No clear result';
+          feedback('Try the complete action again with both hands in view.');
+          return;
+        }
+        if (!result.text?.trim() || !['recognized', 'translated'].includes(result.decision)) {
+          throw new Error('The service returned no usable text.');
+        }
         modelText = result.text; $('[data-result-text]').value = modelText;
         $('[data-original-output]').textContent = `Original model output: ${modelText}`;
-        $('[data-result-details]').textContent = `${result.model} · ${result.device} · ${result.selected_frames}/${result.frames} frames · ${result.timings.processing_seconds.toFixed(2)}s server processing (pose ${result.timings.pose_seconds.toFixed(2)}s, text ${result.timings.generation_seconds.toFixed(2)}s) · ${((performance.now()-submittedAt)/1000).toFixed(2)}s from Translate to result, including upload, queue and polling.`;
+        $('[data-result-details]').textContent = `${result.model} · ${result.device} · ${result.selected_frames}/${result.frames} frames · ${result.timings.processing_seconds.toFixed(2)}s server processing (pose ${result.timings.pose_seconds.toFixed(2)}s, text ${result.timings.generation_seconds.toFixed(2)}s) · ${((performance.now()-submittedAt)/1000).toFixed(2)}s from click to result, including upload, queue and polling.`;
         $('[data-video-result]').hidden = false;
         $('[data-video-action="add-result"]').disabled = false;
         $('[data-video-action="add-result"]').textContent = '✓ Add to conversation';
-        feedback('Translation ready. Review the sentence before adding it.');
+        feedback('Text ready. Review it before adding it to your conversation.');
         return;
       }
       if (data.status === 'failed' || data.status === 'cancelled') {
@@ -401,9 +423,10 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
     $('[data-video-job]').hidden = false; $('[data-job-spinner]').hidden = false;
     $('[data-video-action="cancel-job"]').hidden = false;
     showJob({ status: 'uploading' }); feedback('');
-    const form = new FormData(); form.append('video', selected.file);
+    const form = new FormData(); form.append('video', selected.file, 'clip.video');
     form.append('start_ms', (selected.start * 1000).toFixed(3)); form.append('end_ms', (selected.end * 1000).toFixed(3));
     form.append('source_type', selected.sourceType);
+    form.append('mode', 'auto');
     try {
       const data = await jsonFetch('/api/v2/translations', { method: 'POST', body: form, signal: requestAbort.signal });
       if (!alive || version !== generation) {
@@ -456,7 +479,7 @@ export function mountVideoFlow(scope, { addTranslation, notify = () => {}, captu
       case 'reconnect': serviceStatus(); break;
       case 'add-result': {
         const text = $('[data-result-text]').value.trim();
-        if (!text) return feedback('Enter the reviewed sentence first.', true);
+        if (!text) return feedback('Enter the reviewed text first.', true);
         addTranslation?.(text, { original: modelText, edited: text !== modelText });
         button.disabled = true; button.textContent = '✓ Added to conversation'; break;
       }

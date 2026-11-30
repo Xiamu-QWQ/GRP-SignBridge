@@ -54,12 +54,15 @@ class TeamSetupTests(unittest.TestCase):
 
     def test_real_check_rejects_fixtures_empty_text_and_frame_truncation(self):
         with self.assertRaises(ValueError):
-            require_real_service({"api_version": "2.0.0", "sign_language": "ASL", "example_only": True})
-        job = {"status": "completed", "example_only": False, "result": {
+            require_real_service({"api_version": "2.2.0", "sign_language": "ASL", "example_only": True})
+        job = {"status": "completed", "mode": "auto", "example_only": False, "result": {
             "example_only": False, "text": "Hello.", "frames": 42, "selected_frames": 42}}
-        self.assertEqual(check_result(job, {"frames": 42})["text"], "Hello.")
+        sample = {"frames": 42, "reference": "Hello!"}
+        self.assertEqual(check_result(job, sample)["text"], "Hello.")
+        with self.assertRaisesRegex(ValueError, "preserve the words"):
+            check_result(job, {"frames": 42, "reference": "Hello everyone."})
         for changes in [{"text": ""}, {"example_only": True}, {"selected_frames": 12}]:
             altered = json.loads(json.dumps(job))
             altered["result"].update(changes)
             with self.assertRaises(ValueError):
-                check_result(altered, {"frames": 42})
+                check_result(altered, sample)

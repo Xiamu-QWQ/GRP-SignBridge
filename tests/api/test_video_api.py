@@ -20,20 +20,22 @@ class FixtureEngine:
     example_only = True
     def __init__(self, hold=False):
         self.loaded = 0
+        self.vocabulary_status = {"available": False, "labels": [], "revision": None}
         self.hold = hold
         self.entered = threading.Event()
 
     def warmup(self):
         self.loaded += 1
 
-    def infer(self, clip, progress, cancelled):
+    def infer(self, clip, progress, cancelled, mode="auto"):
         self.entered.set()
         progress('extracting', 8, 16)
         while self.hold:
             if cancelled():
                 raise InferenceCancelled()
             time.sleep(.005)
-        return {'text': 'TEST FIXTURE', 'example_only': True,
+        return {'text': '' if mode == 'vocabulary' else 'TEST FIXTURE', 'example_only': True,
+                'decision': 'unknown' if mode == 'vocabulary' else 'translated',
                 'sign_language': 'ASL', 'text_language': 'en', 'model': 'test fixture',
                 'device': 'fixture', 'frames': 16, 'selected_frames': 16, 'token_count': 2,
                 'quality': {'missing_person_frames': 0, 'multiple_person_frames': 0, 'mean_hand_score': 0},
@@ -96,8 +98,21 @@ class VideoAPITests(unittest.TestCase):
         self.assertEqual(self.submit(start_ms=2000).status_code, 422)
         self.assertEqual(self.submit(content=b'not video').status_code, 415)
         self.assertEqual(self.submit(source_type='unknown').status_code, 422)
+        self.assertEqual(self.submit(mode='made-up').status_code, 422)
         self.assertEqual(self.submit(end_ms='NaN').status_code, 422)
         self.assertEqual(list(self.app.state.manager.root.glob('[0-9a-f]' * 32)), [])
+
+    def test_optional_vocabulary_never_falls_back_to_a_sentence_or_an_invented_word(self):
+        self.assertEqual(self.submit(mode='vocabulary').status_code, 503)
+        self.assertEqual(self.submit().json()['mode'], 'auto')
+        self.assertEqual(self.submit(mode='sentence').json()['mode'], 'sentence')
+        self.engine.vocabulary_status['available'] = True
+        job = self.terminal(self.submit(mode='vocabulary').json()['id'])
+        self.assertEqual(job['mode'], 'vocabulary')
+        self.assertEqual(job['status'], 'completed')
+        self.assertEqual(job['result']['decision'], 'unknown')
+        self.assertIsNone(job['result']['label_id'])
+        self.assertEqual(job['result']['text'], '')
 
     def test_size_is_bounded_before_multipart_parsing(self):
         response = self.client.post('/api/v2/translations', content=b'x', headers={

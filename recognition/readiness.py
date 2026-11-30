@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from recognition.vocabulary_release import BUNDLE, inference_folder, verify_installed
 
 from recognition.stage_a import DEFAULT_ASSETS, DEFAULT_RUNTIME, read_lock
 from recognition.unisign_adapter import configure_local_cache, read_sample_manifest, require_external_runtime, verify_assets, verify_upstream
@@ -49,6 +50,8 @@ def collect(runtime, assets):
     check("Runtime outside repository", lambda: str(require_external_runtime(runtime)))
     lock = read_lock()
     check("Pinned Uni-Sign source", lambda: str(verify_upstream(runtime, lock)))
+    check("Team vocabulary weights",
+          lambda: "verified project bundle" if inference_folder(runtime) == BUNDLE else verify_installed(runtime))
     check("Model, tokenizer and Stage-A video hashes", lambda: {"verified_files": len(verify_assets(assets, lock))})
     check("14 labelled public ASL sample hashes", lambda: {"verified_samples": len(read_sample_manifest(ROOT / "test_videoSample" / "manifest.json")[1])})
     def libraries():
