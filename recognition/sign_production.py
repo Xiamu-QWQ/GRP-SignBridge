@@ -35,6 +35,7 @@ FPS = 30
 TRANSITION_FRAMES = 10
 MAX_SIGNS = 16
 MAX_FRAMES = 18 * FPS
+BUNDLED_POSE_DIRECTORY = Path(__file__).resolve().parent / "avatar_poses"
 LOCAL_POSE_DIRECTORY = Path(__file__).resolve().parents[1] / "outputs" / "local-asl-poses"
 
 
@@ -170,7 +171,7 @@ class SignProduction:
         runtime = Path(runtime)
         self.english_tagger_path = tagger_path(runtime)
         self.dictionary = {}
-        for folder in (pose_directory(runtime), LOCAL_POSE_DIRECTORY):
+        for folder in (pose_directory(runtime), BUNDLED_POSE_DIRECTORY, LOCAL_POSE_DIRECTORY):
             for path in sorted(folder.glob("*.json")):
                 label = path.stem.lower()
                 if POSE_NAME.fullmatch(label) and path.is_file():

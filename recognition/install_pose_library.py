@@ -11,7 +11,7 @@ from zipfile import BadZipFile, ZipFile
 from filelock import FileLock
 
 from recognition.english_grammar import install_english_tagger
-from recognition.sign_production import POSE_NAME, pose_directory
+from recognition.sign_production import BUNDLED_POSE_DIRECTORY, POSE_NAME, pose_directory
 from recognition.unisign_adapter import require_external_runtime
 
 REVISION = "ea3dd5fd01af978622aad4a0747842a013b80c83"
@@ -22,8 +22,8 @@ POSE_SIZE = 687611767
 POSE_DIGEST = "8378a8eb9b4d3a28f65f7088f9bfe13c9e69984efcd2b8bb3357f5fbcc95f293"
 
 
-def verify(folder):
-    files = sorted(folder.glob("*.json"))
+def verify(folder, bundled_names=()):
+    files = sorted(path for path in folder.glob("*.json") if path.name not in bundled_names)
     if len(files) != POSE_COUNT or sum(path.stat().st_size for path in files) != POSE_SIZE:
         return False
     digest = sha256()
@@ -31,6 +31,18 @@ def verify(folder):
         with path.open("rb") as stream:
             digest.update(path.name.encode("utf-8") + b"\0" + file_digest(stream, "sha256").digest())
     return digest.hexdigest() == POSE_DIGEST
+
+
+def merge_bundled_poses(target, bundled):
+    for source in bundled:
+        destination = target / source.name
+        content = source.read_bytes()
+        if destination.is_file() and destination.read_bytes() == content:
+            continue
+        with TemporaryDirectory(dir=target) as staging:
+            staged = Path(staging) / source.name
+            staged.write_bytes(content)
+            staged.replace(destination)
 
 
 def extract_poses(archive, staging):
@@ -61,11 +73,14 @@ def install(runtime):
     folder = runtime / "sign-production"
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / "Pose"
+    bundled = sorted(BUNDLED_POSE_DIRECTORY.glob("*.json"))
+    bundled_names = {path.name for path in bundled}
     with FileLock(folder / "install.lock"):
         if target.exists():
-            if not verify(target):
+            if not verify(target, bundled_names):
                 raise ValueError(f"The existing pose library at {target} differs from the pinned release. "
                                  "Move it aside and rerun npm run setup, or set SIGNBRIDGE_POSES to use it explicitly.")
+            merge_bundled_poses(target, bundled)
             return target
 
         # Reuse the same upstream data if it has already been downloaded manually.
@@ -87,6 +102,9 @@ def install(runtime):
                 extract_poses(archive, staging)
             if not verify(staging):
                 raise ValueError("ASL pose library checksum mismatch.")
+            if bundled_names.intersection(path.name for path in staging.glob("*.json")):
+                raise ValueError("A bundled pose conflicts with the pinned upstream library.")
+            merge_bundled_poses(staging, bundled)
             staging.rename(target)
     return target
 

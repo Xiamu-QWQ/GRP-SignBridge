@@ -12,13 +12,13 @@
 
 常见聊天缩写可直接匹配已有动作。例如 `thx` → `THANK YOU`、`plz` → `PLEASE`、`idk` → `I NOT KNOW`。缩写按整个英文词匹配，现成的同名动作优先。
 
-`npm run setup` 会从 [固定上游版本](https://github.com/AndreaUnali/SignBridge/tree/ea3dd5fd01af978622aad4a0747842a013b80c83) 获取 `Pose/`，校验 1,917 个动作文件的 SHA-256 清单摘要并放入仓外 `<SIGNBRIDGE_RUNTIME>/sign-production/Pose`。如果已有同一份下载，安装程序会复用本机文件。可以用 `SIGNBRIDGE_POSES` 指定现有的仓外动作库。
+`npm run setup` 会从 [固定上游版本](https://github.com/AndreaUnali/SignBridge/tree/ea3dd5fd01af978622aad4a0747842a013b80c83) 获取并校验 1,917 个动作文件，再把分支自带的 [HUNGRY 姿态](../../recognition/avatar_poses/README.md) 合并到同一个仓外 `<SIGNBRIDGE_RUNTIME>/sign-production/Pose`，安装后共 1,918 个动作。已有环境会复用通过校验的上游动作。使用 `SIGNBRIDGE_POSES` 指定自定义动作库时，工作台也会自动查找分支自带的动作。
 
-本机补充动作可保存到 Git 忽略的 `outputs/local-asl-poses/`。工作台启动时会加载符合现有格式的 30 fps 姿态 JSON，按文件名匹配缺少的词，遇到同名词优先使用主动作库。以 `hungry.json` 为例，输入 `Hungry` 或 `I am hungry` 都会使用这个动作。补充文件独立于上游动作库的安装与校验。
+个人补充动作可保存到 Git 忽略的 `outputs/local-asl-poses/`。工作台启动时会加载符合现有格式的 30 fps 姿态 JSON，按文件名匹配缺少的词，同名时优先使用已安装的主库，其次是分支自带的动作。
 
 安装程序也会下载并校验 [NLTK 英文词性模型](https://github.com/nltk/nltk_data/blob/gh-pages/packages/taggers/averaged_perceptron_tagger_eng.xml)，放入仓外 `<SIGNBRIDGE_RUNTIME>/sign-production/`。已有旧版运行环境需重新执行一次 `npm run setup`。
 
-运行 `npm run studio`，在工作台切换 **Text → Video**，输入 `Thank you`，点击 **Generate video**。可在页面播放或下载 MP4。输入和临时输出在本机处理，服务完成响应后由浏览器管理视频，无云端请求。动作数据来源及使用条款参见 [WLASL](https://dxli94.github.io/WLASL/)，不随本仓再分发。
+运行 `npm run studio`，在工作台切换 **Text → Video**，输入 `I am hungry` 或 `Thank you`，点击 **Generate video**。可在页面播放或下载 MP4。输入和临时输出在本机处理，服务完成响应后由浏览器管理视频。上游动作由安装程序获取，分支自带动作的来源和条款见[动作来源](../../recognition/avatar_poses/README.md)。
 
 ## API 契约
 

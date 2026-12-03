@@ -40,18 +40,23 @@ class SignProductionGrammarTests(unittest.TestCase):
     def test_local_poses_fill_in_missing_labels_without_replacing_base_motions(self):
         with TemporaryDirectory() as work:
             root = Path(work)
-            base, local = root / "base", root / "local"
+            base, bundled, local = root / "base", root / "bundled", root / "local"
             base.mkdir()
+            bundled.mkdir()
             local.mkdir()
-            for path in (base / "happy.json", local / "happy.json", local / "hungry.json"):
+            for path in (base / "happy.json", bundled / "hungry.json", local / "happy.json",
+                         local / "hungry.json", local / "goodbye.json"):
                 path.write_text("{}", encoding="utf-8")
-            with patch("recognition.sign_production.pose_directory", return_value=base), patch(
-                "recognition.sign_production.LOCAL_POSE_DIRECTORY", local
+            with (
+                patch("recognition.sign_production.pose_directory", return_value=base),
+                patch("recognition.sign_production.BUNDLED_POSE_DIRECTORY", bundled),
+                patch("recognition.sign_production.LOCAL_POSE_DIRECTORY", local),
             ):
                 service = SignProduction(root)
             self.assertEqual(service.dictionary, {
                 "happy": base / "happy.json",
-                "hungry": local / "hungry.json",
+                "hungry": bundled / "hungry.json",
+                "goodbye": local / "goodbye.json",
             })
 
     def test_affirmative_copula_and_contractions(self):
