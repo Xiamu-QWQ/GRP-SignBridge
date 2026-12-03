@@ -30,7 +30,7 @@ def router(production):
         return AvatarStatus(
             available=available,
             renderer="local-asl-avatar",
-            message=None if available else "Install the ASL pose library and restart SignBridge.",
+            message=None if available else "Run npm run setup to install the pose library and English grammar model, then restart SignBridge.",
         )
 
     @routes.post("", response_class=Response, responses={

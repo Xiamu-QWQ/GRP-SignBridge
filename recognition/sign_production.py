@@ -6,28 +6,36 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from recognition.english_grammar import (
+    SUBJECT_COPULAS, load_english_tagger, rewrite_statement, rewrite_wh_question, tagger_path,
+)
+
 WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 POSE_NAME = re.compile(r"[a-z0-9]+(?:[ '’-][a-z0-9]+)*")
-COPULA_CLAUSE = re.compile(r"(i|you|he|she|it|we|they)(\s+(?:am|is|are)|'m|'s|'re)\s+(an?\s+)?([a-z]+)")
-SUBJECT_COPULAS = {
-    "i": {"am", "'m"},
-    "you": {"are", "'re"},
-    "he": {"is", "'s"},
-    "she": {"is", "'s"},
-    "it": {"is", "'s"},
-    "we": {"are", "'re"},
-    "they": {"are", "'re"},
+COMPACT_COPULAS = {
+    subject + copula: (subject, copula)
+    for subject, copulas in SUBJECT_COPULAS.items() for copula in copulas
 }
-STATES = {
-    "afraid", "angry", "busy", "cold", "fine", "happy", "hot", "hungry",
-    "okay", "ready", "sad", "sick", "sorry", "thirsty", "tired",
+# Match whole tokens only. Targets use existing motion labels or sign sequences.
+ABBREVIATIONS = {
+    "thx": "thank you", "tks": "thank you", "ty": "thank you", "thanks": "thank you",
+    "pls": "please", "plz": "please", "sry": "sorry",
+    "bday": "birthday", "hbd": "happy birthday",
+    "hw": "homework", "hmwk": "homework", "appt": "appointment",
+    "dr": "doctor", "doc": "doctor", "prof": "professor",
+    "msg": "message", "txt": "text", "info": "information", "pic": "picture",
+    "bc": "because", "bcs": "because", "cuz": "because",
+    "rn": "right now", "np": "no problem", "yw": "you welcome",
+    "idk": "i not know", "idc": "i not care", "nvm": "never mind",
+    "brb": "i right back", "gtg": "i have to go", "g2g": "i have to go",
+    "omw": "on my way", "fyi": "for your information",
 }
-ROLES = {"child", "doctor", "engineer", "friend", "nurse", "parent", "student", "teacher", "worker"}
 PUNCTUATION = str.maketrans("‘’＇。！？．，；：…", "'''.!?.,;:.")
 FPS = 30
 TRANSITION_FRAMES = 10
 MAX_SIGNS = 16
 MAX_FRAMES = 18 * FPS
+LOCAL_POSE_DIRECTORY = Path(__file__).resolve().parents[1] / "outputs" / "local-asl-poses"
 
 
 def pose_directory(runtime):
@@ -38,22 +46,6 @@ def pose_directory(runtime):
     if installed.is_dir():
         return installed
     return Path.home() / "Downloads" / "SignBridge-main" / "Pose"
-
-
-def compact_copulas():
-    predicates = [(state,) for state in STATES]
-    predicates.extend(("an" if role[0] in "aeiou" else "a", role) for role in ROLES)
-    forms = {}
-    for subject, copulas in SUBJECT_COPULAS.items():
-        for copula in copulas:
-            head = (subject + copula,) if copula.startswith("'") else (subject, copula)
-            for predicate in predicates:
-                words = head + predicate
-                forms["".join(words)] = words
-    return forms
-
-
-COMPACT_COPULAS = compact_copulas()
 
 
 def compact_dictionary(dictionary):
@@ -71,13 +63,25 @@ def compact_dictionary(dictionary):
     return spellings
 
 
-def expand_word(word, dictionary, spellings, max_length):
+def expand_word(word, dictionary, spellings, max_length, tag):
     if word in dictionary:
         return (word,)
-    if word in COMPACT_COPULAS:
-        return COMPACT_COPULAS[word]
     if word in spellings:
         return spellings[word] or (word,)
+    if word in ABBREVIATIONS:
+        return ABBREVIATIONS[word].split()
+    for prefix, head in COMPACT_COPULAS.items():
+        tail = word.removeprefix(prefix)
+        if tail == word or len(tail) < 2 or not tail.isascii() or not tail.isalpha():
+            continue
+        candidates = [(*head, tail)]
+        for article in ("an", "a"):
+            noun = tail.removeprefix(article)
+            if noun != tail and noun in dictionary:
+                candidates.append((*head, article, noun))
+        for tokens in reversed(candidates):
+            if rewrite_statement(list(tokens), dictionary, tag) != list(tokens):
+                return tokens
 
     # Prefer the fewest dictionary entries. If two best splits disagree, keep
     # the original input so the existing missing-motion message names it.
@@ -98,44 +102,49 @@ def expand_word(word, dictionary, spellings, max_length):
     return best.get(0, (0, None))[1] or (word,)
 
 
-def rewrite_copula(words, dictionary):
-    sentence = " ".join(words)
-    if sentence not in dictionary:
-        match = COPULA_CLAUSE.fullmatch(sentence)
-        if match:
-            subject, copula, article, predicate = match.groups()
-            if copula.strip() in SUBJECT_COPULAS[subject] and predicate in (ROLES if article else STATES):
-                return [subject, predicate]
-    return words
+def expand_clause(clause, dictionary, spellings, max_length, tag):
+    words = WORD.findall(clause)
+    if " ".join(words) in dictionary:
+        return words
+    return [
+        part for word in words
+        for part in expand_word(word, dictionary, spellings, max_length, tag)
+    ]
 
 
-def production_words(text, dictionary):
+def production_words(text, dictionary, tag):
     """Normalize punctuation, recover joined words and map supported clauses."""
     spellings = compact_dictionary(dictionary)
     max_length = max(map(len, spellings), default=0)
     sentences = re.split(r"([.!?\n]+)", text.lower().translate(PUNCTUATION))
     for index in range(0, len(sentences), 2):
         clauses = [
-            [part for word in WORD.findall(clause) for part in expand_word(word, dictionary, spellings, max_length)]
+            expand_clause(clause, dictionary, spellings, max_length, tag)
             for clause in re.split(r"[,;:]+", sentences[index])
         ]
         terminator = sentences[index + 1] if index + 1 < len(sentences) else ""
+        words = [word for clause in clauses for word in clause]
+        question = rewrite_wh_question(words, dictionary, tag)
+        if question != words:
+            yield question
+            continue
         if "?" in terminator:
-            yield from clauses
+            yield from (rewrite_wh_question(clause, dictionary, tag) for clause in clauses)
             continue
         # A pause inside a single copula clause should not stop its rewrite.
-        words = [word for clause in clauses for word in clause]
-        rewritten = rewrite_copula(words, dictionary)
+        rewritten = rewrite_statement(words, dictionary, tag)
         if rewritten != words:
             yield rewritten
         else:
-            yield from (rewrite_copula(clause, dictionary) for clause in clauses)
+            for clause in clauses:
+                question = rewrite_wh_question(clause, dictionary, tag)
+                yield question if question != clause else rewrite_statement(clause, dictionary, tag)
 
 
-def gloss_sequence(text, dictionary):
+def gloss_sequence(text, dictionary, tag=None):
     labels, missing = [], []
     longest = max((len(label.split()) for label in dictionary), default=0)
-    for words in production_words(text, dictionary):
+    for words in production_words(text, dictionary, tag):
         start = 0
         while start < len(words):
             for end in range(min(start + longest, len(words)), start, -1):
@@ -158,19 +167,23 @@ def gloss_sequence(text, dictionary):
 
 class SignProduction:
     def __init__(self, runtime):
-        folder = pose_directory(Path(runtime))
-        self.dictionary = {
-            path.stem.lower(): path
-            for path in sorted(folder.glob("*.json"))
-            if POSE_NAME.fullmatch(path.stem.lower()) and path.is_file()
-        }
+        runtime = Path(runtime)
+        self.english_tagger_path = tagger_path(runtime)
+        self.dictionary = {}
+        for folder in (pose_directory(runtime), LOCAL_POSE_DIRECTORY):
+            for path in sorted(folder.glob("*.json")):
+                label = path.stem.lower()
+                if POSE_NAME.fullmatch(label) and path.is_file():
+                    self.dictionary.setdefault(label, path)
 
     @property
     def available(self):
-        return bool(self.dictionary) and all(find_spec(name) for name in ("cv2", "numpy", "imageio_ffmpeg"))
+        return (bool(self.dictionary) and self.english_tagger_path.is_file()
+                and all(find_spec(name) for name in ("cv2", "numpy", "imageio_ffmpeg", "nltk")))
 
     def render(self, text):
-        labels = gloss_sequence(text, self.dictionary)
+        tag = load_english_tagger(self.english_tagger_path)
+        labels = gloss_sequence(text, self.dictionary, tag)
 
         import imageio_ffmpeg
         import numpy as np

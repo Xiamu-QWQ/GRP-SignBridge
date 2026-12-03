@@ -10,6 +10,7 @@ from zipfile import BadZipFile, ZipFile
 
 from filelock import FileLock
 
+from recognition.english_grammar import install_english_tagger
 from recognition.sign_production import POSE_NAME, pose_directory
 from recognition.unisign_adapter import require_external_runtime
 
@@ -95,9 +96,11 @@ def main():
     parser.add_argument("--runtime", type=Path, required=True)
     args = parser.parse_args()
     try:
-        print(f"ASL avatar pose library: {install(args.runtime)}")
+        runtime = require_external_runtime(args.runtime)
+        print(f"ASL avatar pose library: {install(runtime)}")
+        print(f"English grammar model: {install_english_tagger(runtime)}")
     except (BadZipFile, OSError, ValueError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"ASL pose setup failed: {error}\n")
+        parser.exit(1, f"ASL generation setup failed: {error}\n")
 
 
 if __name__ == "__main__":
