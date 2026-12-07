@@ -1,0 +1,5 @@
+# Layer on the Stage-A inference environment; do not replace its torch/transformers pins.
+-r requirements-video-only.txt
+imageio-ffmpeg==0.8.1
+filelock==4.2.8
+nltk==3.9.1

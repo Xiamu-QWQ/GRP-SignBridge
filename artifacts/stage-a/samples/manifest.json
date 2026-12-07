@@ -1,0 +1,49 @@
+{
+  "dataset": "How2Sign",
+  "language": "ASL",
+  "selection": "first matching public training clips with <=16 reference words; prefer distinct parent videos; selected before inference",
+  "samples": [
+    {
+      "clip_id": "--7E2sU6zP4_13-5-rgb_front.mp4",
+      "path": "samples/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "reference": "This is all the you know, take off on the idea of the acanthus leaf.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--7E2sU6zP4_13-5-rgb_front.mp4",
+      "sha256": "b6308bd9768352bea898bcbbb58251c4a1b4d653336ce415fdac4079996391fc",
+      "size": 1465544
+    },
+    {
+      "clip_id": "--8pSDeC-fg_1-5-rgb_front.mp4",
+      "path": "samples/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "reference": "My name is Dr. Art Bowler.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--8pSDeC-fg_1-5-rgb_front.mp4",
+      "sha256": "24fcc2d051e725039ed84cee454ceb4bb1c79a1c487e247dfdc060fc1d12c59f",
+      "size": 637859
+    },
+    {
+      "clip_id": "--dANj_01AU_10-5-rgb_front.mp4",
+      "path": "samples/--dANj_01AU_10-5-rgb_front.mp4",
+      "reference": "I lift it up enough to make sure that I'm comfortable.",
+      "dataset": "How2Sign",
+      "split": "train",
+      "purpose": "functional_reproduction_not_accuracy",
+      "source_labels": "Uni-Sign/data/How2Sign/labels.train",
+      "mirror": "martinctl/how2sign-asl-clips",
+      "mirror_revision": "cfe9b6482aa34d6f6bda1974a7b7cae822c16613",
+      "source_url": "https://huggingface.co/datasets/martinctl/how2sign-asl-clips/resolve/cfe9b6482aa34d6f6bda1974a7b7cae822c16613/clips/train/--dANj_01AU_10-5-rgb_front.mp4",
+      "sha256": "5f586b57a6a42a57c532c6592305bfb4ca716973fe12333b6fbc474b896d9c2b",
+      "size": 859253
+    }
+  ]
+}

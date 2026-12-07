@@ -1,0 +1,39 @@
+{
+  "template_only": true,
+  "format_version": "0.1.0-proposed",
+  "description": "Field guide only. This is not an annotated sample. Real JSONL contains records alone and lives in restricted storage.",
+  "record": {
+    "utterance_id": null,
+    "clip_id": null,
+    "sentence_id": null,
+    "annotation_kind": null,
+    "start_ms": null,
+    "end_ms": null,
+    "text_en": null,
+    "additional_references_en": [],
+    "text_zh": null,
+    "sign_language": "ASL",
+    "sign_variant_id": null,
+    "vocabulary_label_ids": [],
+    "catalog_version": null,
+    "dataset_version": null,
+    "annotation_version": null,
+    "language_review_status": "pending",
+    "language_reviewer_record_id": null,
+    "boundary_review_status": "pending",
+    "qc_notes_codes": []
+  },
+  "field_notes": {
+    "sentence_id": "Optional reference to the intended catalog meaning; never use it instead of an actual video-grounded translation.",
+    "annotation_kind": "sign, idle, non_sign, occluded or unclear; actual ASL outside the 30 core prompts remains sign.",
+    "start_ms": "Start on the current decoded video's millisecond timeline, including required meaning-bearing preparation.",
+    "end_ms": "End on the same timeline after the expression's last manual/nonmanual signal; must be greater than start_ms and within the file.",
+    "text_en": "Human translation of what the video actually expresses. Required for accepted sign training examples; not a model-generated answer or blindly copied prompt. Non-sign intervals do not automatically become empty-string translation targets.",
+    "additional_references_en": "Optional independently checked translations preserving the same meaning, including question, negation and person.",
+    "text_zh": "Optional team-facing explanation; not the current English generation target.",
+    "vocabulary_label_ids": "Only link ASL vocabulary entries that have actually been verified. An empty list does not prove zero signs or 80-word coverage.",
+    "language_reviewer_record_id": "A non-identifying reference to the actual competent ASL review; keep reviewer contact details in restricted storage.",
+    "boundary_review_status": "pending, verified or needs_correction, according to actual manual boundary review.",
+    "multi_utterance_video": "Write one record per expression or relevant quality interval; use clip_id to relate records to the same source."
+  }
+}

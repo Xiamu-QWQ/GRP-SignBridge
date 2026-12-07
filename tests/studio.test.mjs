@@ -1,10 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-
-// Import the browser module without requiring a particular package.json type.
-const source = await readFile(new URL('../dist/js/studio.js', import.meta.url), 'utf8');
-const { escapeHTML, normalizeMessage, formatTranscript, renderStudio } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+import { escapeHTML, normalizeMessage, formatTranscript, renderStudio } from '../dist/js/studio.js';
 
 test('user-supplied messages cannot become HTML in the transcript', () => {
   const hostile = `<img src=x onerror="alert('x')"> & hello`;
@@ -21,21 +17,28 @@ test('message input rejects whitespace-only and enforces the 500-character bound
   assert.equal(normalizeMessage('  Hello\nworld  '), 'Hello\nworld');
 });
 
-test('export preserves multiline content and explicitly distinguishes simulated output', () => {
+test('export preserves multiline content and distinguishes reviewed ASL from typed text', () => {
   const result = formatTranscript([
-    { time: 0, kind: 'sample', text: 'Hello' },
+    { time: 0, kind: 'translation', text: 'Hello' },
     { time: 0, kind: 'typed', text: 'One\nTwo' },
   ]);
-  assert.match(result, /SCRIPTED SAMPLE\nHello/);
+  assert.match(result, /REVIEWED ASL TRANSLATION\nHello/);
   assert.match(result, /TYPED MESSAGE\nOne\nTwo/);
-  assert.match(result, /not recognition results/);
+  assert.match(result, /machine-generated and reviewed/);
 });
 
 test('initial UI does not present unimplemented recognition or media as usable', () => {
   const html = renderStudio();
-  assert.match(html, /Sign video not connected/);
-  assert.match(html, /SCRIPTED EXAMPLE · NOT A RECOGNITION RESULT/);
-  assert.match(html, /Nothing is recorded or uploaded/);
+  assert.match(html, /data-avatar-generate[^>]*disabled/);
+  assert.match(html, /data-avatar-player[^>]*hidden/);
+  assert.match(html, /Review the signing before sharing/);
+  assert.match(html, /Preview before recording/);
+  assert.match(html, /data-video-action="start-record" hidden/);
+  assert.match(html, /data-trim-dialog/);
+  assert.match(html, /only when you choose Translate/);
+  assert.doesNotMatch(html, /signbridge-mode|Recognition mode/);
+  assert.equal((html.match(/data-video-action="analyze"/g) || []).length, 1);
   assert.match(html, /aria-selected="true"/);
-  assert.match(html, /data-camera-video[^>]*hidden/);
+  assert.match(html, /data-video-preview[^>]*hidden/);
+  assert.doesNotMatch(html, /SCRIPTED SAMPLE/);
 });

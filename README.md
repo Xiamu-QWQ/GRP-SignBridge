@@ -1,71 +1,108 @@
 # GRP SignBridge
 
-COMP2043 Software Engineering Group Project，Team202606。当前主线：**单个完整 ASL 词视频 → 识别候选 → 文字 → 用户确认**。目标词库为 80 词；实际支持范围以数据、模型和独立测试记录为准。
+## Run the complete application
 
-仓库：<https://github.com/Xiamu-QWQ/GRP-SignBridge>（私有）。导师：Kian Ming Lim。
+Team members can clone the feature branch that includes project vocabulary recognition and English-to-ASL video generation:
 
-## 从这里开始
-
-1. 阅读 [参与开发](CONTRIBUTING.md) 和 [三组协作说明](docs/team-workflow.md)。
-2. 在 Issues 领取一个可验收的小任务，从 `develop` 创建短分支。
-3. 先共同确认 [需求](docs/requirements.md)、[API](docs/api-contract.md) 和 [数据规范](data/README.md)。
-4. 通过 PR 提交实现、相应说明和实际验证；另一位成员复核后集成。
-5. 周五导师会使用 [会议模板](docs/meetings/TEMPLATE.md)，保留真实决定和行动项。
-
-新组员先读 [三组开工与 Git 操作](docs/groups/README.md)，按工作方向选择指南；所有协作者权限相同，不按人绑定小组。
-
-完整索引：[文档中心](docs/README.md)。账号记录：[成员与访问说明](docs/team-roster.md)。
-
-## 当前实际状态
-
-| 范围 | 状态 |
-| --- | --- |
-| 官网、项目/团队/进度页面、响应式和阅读偏好 | 已有实现 |
-| 工作台：本地摄像头预览、样例确认、文字消息、复制/导出 | 已有交互原型；无录制、上传或识别 |
-| 数据规范、清单、划分说明 | 已建立模板；没有研究数据或确认的词表 |
-| 预测契约与手写示例 | 已有 schema/OpenAPI；不是可调用后端或实测结果 |
-| 核心算法、训练、预测服务、真实手语素材 | 待实现 |
-| 仓库/网页/契约检查 | 已建立，检查范围见下文 |
-
-不能把脚本样例、fixture 或 80 词目标描述成识别能力。伦理材料完成不等于获批；人员采集和外部处理按实际批准开展。
-
-## 三组工作区
-
-```text
-dist/                  第一组：现有静态网站与工作台
-server.mjs             第一组：localhost 静态预览服务
-api/                   第一/三组：预测服务实现边界（待实现）
-data/                  第二组：词表、清单、来源、划分和质检规范
-recognition/           第三组：预处理、训练、评估与推理（待实现）
-contracts/             第一/三组共享：接口 schema 与手写示例
-tests/                 各模块测试、契约和仓库检查的回归用例
-docs/                  需求、架构、会议、实验、测试、决策、报告
-.github/               CI、Issue/PR 模板、审核分工与期望保护配置
+```sh
+git clone --branch feat/asl-avatar-video --single-branch https://github.com/Xiamu-QWQ/GRP-SignBridge.git
+cd GRP-SignBridge
+npm run setup
+npm run studio
 ```
 
-## 运行现有网站
+**[Open the local Studio](http://127.0.0.1:4174/#/studio)** · [Setup on a new computer](docs/team-quickstart.md) · [System architecture](docs/architecture.md) · [14 everyday ASL test videos](test_videoSample/README.md)
 
-安装 Node.js 22（最低 20）后：
+Import a public ASL clip or record yourself signing, then select **Translate video** to get an English translation. The setup command downloads the WLASL base weights and the team's ASL-20 weights from this private repository and prepares the models for sentence translation and vocabulary recognition. See [Vocabulary model setup and test results](docs/project-vocabulary.md).
+
+Before your first run, install **Node.js 20 or later (22 recommended), Python 3.12, Git, Git LFS, and curl**. Access to the private repository requires an authorized GitHub account. On each computer, `npm run setup` creates a separate Python environment outside the checkout, installs frontend and backend dependencies, pulls the required Git LFS models and samples, and prepares the pinned Uni-Sign source and verifies hashes. It also downloads and verifies the pinned 2D ASL pose library and stores it in the local runtime directory outside the checkout.
+
+The installed pose library contains 1,918 motions. Setup adds the `HUNGRY` motion bundled with this branch to the same library. To try it, enter `I am hungry` in **Text → Video**. See [motion sources and terms of use](recognition/avatar_poses/README.md).
+
+> The vocabulary branch builds on the sentence translation Studio in `feat/asl-web-video-workflow`. Start the service before opening the local link. If the port differs, use the URL printed in the terminal. The Python models require the backend to be running.
+
+| Command or workflow | What it does |
+| --- | --- |
+| `npm run setup` | Installs the full environment using the model and test asset versions pinned by the repository. |
+| `npm run doctor` | Checks the Python version, model and API dependencies, model hashes, pinned source, and FFmpeg. |
+| `npm run test:local` | Runs the local backend if needed and verifies full English outputs using real public ASL clips. It stops any temporary service it started. |
+| `npm run studio` | Starts the web app and API, then opens the browser. Keep the terminal running. |
+| Import a video | Select **Import a video**, choose an MP4 named by its English meaning from `test_videoSample/`, and select **Translate video**. |
+| Record with a camera | Select **Record with camera**, use the preview to adjust framing, and select **Start recording**. After the three-second countdown and recording, select **Save recording**, trim the video, select **Use this clip**, and then select **Translate video**. |
+| `npm run web` | Serves the static site on port 4173 without the recognition service. |
+
+The assets needed for a first run total about 2.6 GB. Allow at least 10 GB of free disk space. All Git LFS assets, including historical samples, total about 3.85 GB and can be fetched separately with `git lfs pull`. Inference uses the CPU by default. Recordings are limited to 60 seconds, and clips submitted for sentence translation are limited to 30 seconds. The setup has been tested on macOS. Setup paths are provided for Windows and Linux, with testing on those platforms still pending.
+
+---
+
+SignBridge is the COMP2043 Software Engineering Group Project for Team202606. The main goal is to translate continuous American Sign Language (ASL) video into English in segments for users to review and confirm, with an initial latency target of about 15 seconds. See the [algorithm implementation plan](docs/algorithm-plan.md). The isolated-sign pipeline remains a baseline, and the v0.1 interface defines a label-based contract. Full-clip translation is available in the local web app. Automatic segmentation of continuous video and live subtitles are still planned. The target vocabulary is 80 words. Actual coverage is documented in the dataset, model, and independent test records.
+
+[Private GitHub repository](https://github.com/Xiamu-QWQ/GRP-SignBridge) · Supervisor: Kian Ming Lim
+
+## Contributing
+
+1. Read the [contribution guide](CONTRIBUTING.md) and the [team workflow](docs/team-workflow.md).
+2. Pick a small, verifiable task from Issues and create a short-lived branch from `develop`.
+3. Agree on the [requirements](docs/requirements.md), [API contract](docs/api-contract.md), and [data guidelines](data/README.md) with the relevant team members.
+4. Submit the implementation, documentation, and verification results in a pull request. Ask another team member to review it before integration.
+5. Use the [meeting template](docs/meetings/TEMPLATE.md) for Friday supervisor meetings and record the decisions and action items.
+
+New members can start with the [team onboarding and Git guide](docs/groups/README.md) and choose the guide that fits their work. All collaborators have the same repository access and can work across groups.
+
+See the [documentation index](docs/README.md) and the [team roster and access notes](docs/team-roster.md).
+
+## Implementation status
+
+| Area | Status |
+| --- | --- |
+| Project website | Project, team, and progress pages, responsive layouts, and reading preferences are implemented. |
+| Studio video-to-text | Video import, recording with a three-second countdown, saving and trimming clips, translation review, and text chat are connected to the local ASL models. The Studio uses the team's latest blue `dist/` interface. |
+| Studio text-to-video | Short English inputs can be rendered locally as 2D ASL avatar MP4s. See the [setup and interface notes](docs/decisions/DEC-004-local-asl-avatar.md). |
+| Data specifications, manifests, and splits | Templates, public datasets, and a recognition experiment on 20 classes using team-collected data are available. The 80-word vocabulary is a future target. |
+| Prediction contract | The v0.1 label draft is retained, and the v2 API for full-clip translation is implemented. See the [video translation API](docs/video-translation-api.md). |
+| Models, training, and inference | How2Sign sentence translation and the 20-class vocabulary model share the Studio's recording and import workflow. Automatic segmentation of continuous video is pending. |
+| Automated checks | Repository, web, and contract checks are in place. See [Checks and records](#checks-and-records). |
+
+Describe recognition coverage using verified results. Scripts and fixtures illustrate behavior, and 80 words is the project target. Participant recording and external processing depend on the approvals actually in place.
+
+## Repository layout
+
+```text
+dist/                  Group 1: static website and Studio
+server.mjs             Same-origin web/API launcher; static preview uses scripts/serve-web.mjs
+test_videoSample/      Public ASL clips named by English meaning, ready to import into the Studio
+api/                   Groups 1 and 3: v2 HTTP service, queue, trimming, cancellation, and temporary media cleanup
+data/                  Group 2: vocabulary, manifests, sources, splits, and quality checks
+recognition/           Group 3: ASL file CLI, persistent models, vocabulary training, and evaluation
+contracts/             Groups 1 and 3: shared schemas and hand-written examples
+tests/                 Module, contract, and repository regression tests
+docs/                  Requirements, architecture, meetings, experiments, tests, decisions, and reports
+.github/               CI, Issue and PR templates, review responsibilities, and intended branch protection settings
+```
+
+## Run the existing website
+
+Follow the [video Studio setup guide](docs/web-video-workflow.md) to prepare the Stage A environment and install `api/requirements.txt`. With Node.js 22 (minimum 20), run:
 
 ```sh
 npm start
 ```
 
-浏览器打开 `http://127.0.0.1:4173`。不需要安装 npm 依赖；不要用 `file://` 直接打开 HTML。
+Open `http://127.0.0.1:4173` in your browser. The site requires a local HTTP server and runs without installing npm dependencies.
 
-| 页面 | 地址 |
+| Page | Route |
 | --- | --- |
-| 首页 | `#/` |
-| 项目 | `#/project` |
-| 双向工作台 | `#/studio` |
-| 里程碑 | `#/progress` |
-| 团队 | `#/team` |
+| Home | `#/` |
+| Project | `#/project` |
+| Two-way Studio | `#/studio` |
+| Milestones | `#/progress` |
+| Team | `#/team` |
 
-当前工作台的摄像头只本地预览、不录制和上传；离页会释放摄像头。样例明确标注；语音朗读由浏览器/系统支持，不承诺离线。消息只在当前工作台内存中，离开或刷新清空，需要时先导出。
+The Studio supports importing a video or recording one after a camera preview and a three-second countdown. After saving a recording, users can trim it manually. Selecting **Translate video** sends the clip to the local ASL backend. Users can edit and confirm the result before adding it to the conversation. Temporary media is deleted when a job ends, and text results expire from server memory after 15 minutes. Leaving the page releases the camera. Studio messages are stored in the current page and cleared when the user leaves or refreshes it. Export them first if needed.
 
-部署仅使用 `dist/`。学校地址、Sites 和 localhost 是独立环境，见 [部署说明](DEPLOYMENT.md)。本仓库没有自动部署流程。
+For a static preview, run `npm run web`. Uploading `dist/` to the university server serves the static pages. Full translation requires a Python backend and a suitable same-origin HTTPS deployment. The university server, Sites, and localhost are separate environments. See the [deployment guide](DEPLOYMENT.md). Deployment is manual.
 
-## 检查与记录
+## Checks and records
 
 ```sh
 npm run check
@@ -74,24 +111,24 @@ python3 scripts/check_repository.py
 python3 -m unittest discover -s tests/repository -v
 ```
 
-契约测试需先按 [CONTRIBUTING](CONTRIBUTING.md#首次使用) 安装 Python 开发依赖，然后执行：
+For contract tests, install the Python development dependencies as described in [CONTRIBUTING](CONTRIBUTING.md#首次使用), then run:
 
 ```sh
 python3 -m unittest discover -s tests/contracts -v
 ```
 
-CI 的 `Web checks`、`Repository checks`、`Contract checks` 仅说明相应自动检查是否通过，不代表真实 API、ASL 正确性、模型准确率或伦理验收。浏览器人工检查见 [QA](QA.md)；新测试与实验使用 [测试模板](docs/testing/README.md) 和 [实验模板](docs/experiments/README.md)。
+The CI jobs `Web checks`, `Repository checks`, and `Contract checks` report the results of their respective automated checks. Live API operation, ASL correctness, model accuracy, and ethics compliance each require separate evidence. See [QA](QA.md) for manual browser checks. Use the [test template](docs/testing/README.md) and the [experiment template](docs/experiments/README.md) for new records.
 
-## 分支与数据
+## Branches and data
 
-`main` 稳定发布，`develop` 日常集成；`team/web`、`team/data`、`team/ai-api` 提供三组首轮入口。日常从 `develop` 建短任务分支，经 review 合回 `develop`，阶段发布再进入 `main`。
+`main` is the stable release branch, and `develop` is the integration branch. `team/web`, `team/data`, and `team/ai-api` are starting points for the three groups. Create short-lived task branches from `develop`, merge them into `develop` after review, and integrate release milestones into `main`.
 
-当前账号不支持私有仓库强制分支保护；协作规则和 CI 已准备，但不能宣称平台强制阻止绕过，详见 [管理状态](docs/repository-admin.md)。
+The current account plan does not support enforced branch protection for this private repository. The team follows its review process and uses CI checks. See the [repository administration notes](docs/repository-admin.md).
 
-原始/处理后参与者视频、身份对照、签字材料、保密互评、模型权重和 API 密钥不进代码仓库。这里保存编号、说明和版本；实际获取、访问和撤回按 [数据治理](docs/data-governance.md) 落实。
+Keep raw and processed participant videos, identity mappings, signed documents, confidential peer assessments, and API keys outside the code repository. The authorized public assets include [Stage A models and samples](artifacts/stage-a/README.md), [earlier everyday ASL clips](data/public/how2sign-daily/README.md), and [full source clips and multi-sentence context samples](data/public/how2sign-context/README.md). Git LFS tracks the binaries. Current testing prioritizes full passages, with shorter clips retained for comparison. See the [repository architecture](docs/architecture.md) and the [algorithm code walkthrough](docs/code-flow.md). Access and withdrawal for other materials follow the [data governance policy](docs/data-governance.md).
 
-## 来源与课程交付
+## Attribution and course submission
 
-团队成员为 Zhihan Yao、Zheyu Wang、Shuyi Li、Zhinan Zheng、Yunxi Dong、Chongji Zhao。每人自己的提交和记录说明实际贡献，不以 commit 数替代贡献评价。
+The team members are Zhihan Yao, Zheyu Wang, Shuyi Li, Zhinan Zheng, Yunxi Dong, and Chongji Zhao. Individual contributions are documented through each member's work and records.
 
-第三方与辅助生成内容见 [来源说明](NOTICE.md) 和 [素材来源](ASSETS.md)。没有为所有源码和研究素材擅自授予开源许可。报告、正式纪要和测试附录按 [评分证据](docs/assessment-evidence.md) 整理；GitHub 不代替 Moodle 正式提交。
+See [NOTICE](NOTICE.md) and [asset sources](ASSETS.md) for third-party and AI-assisted material. Source code and research materials retain their applicable licensing terms. Organize the report, formal minutes, and test appendices according to the [assessment evidence guide](docs/assessment-evidence.md). Submit assessed coursework through Moodle.
